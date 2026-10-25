@@ -23,7 +23,8 @@ if (!$eventId) {
     if (function_exists('recordNotFound') && isset($db)) {
         recordNotFound($db, $_SERVER['REQUEST_URI'] ?? '/event');
     }
-    header('Location: /');
+    http_response_code(404);
+    require_once __DIR__ . '/../pages/404.php';
     exit;
 }
 
@@ -50,13 +51,20 @@ try {
     if (defined('DEBUG') && DEBUG) {
         logError('templates/events/event-detail.php', 'render enter', ['event_id' => $eventId, 'mode' => $mode]);
     }
+    // IMPORTANT : le test doit précéder toute assignation sur $event —
+    // $event['x'] = … transformerait un false en array (test inopérant).
+    if (!$event) {
+        if (function_exists('recordNotFound')) {
+            recordNotFound($db, $_SERVER['REQUEST_URI'] ?? '/event');
+        }
+        http_response_code(404);
+        require_once __DIR__ . '/../pages/404.php';
+        exit;
+    }
+
     $event['views_total'] = getEventTotalViews($db, $eventId);
     if (defined('DEBUG') && DEBUG) {
         logError('templates/events/event-detail.php', 'render views', ['event_id' => $eventId, 'views_total' => (int)($event['views_total'] ?? -1)]);
-    }
-
-    if (!$event) {
-        throw new Exception('Événement non trouvé');
     }
 
     // Vérifications d'accès pour les événements publiés
@@ -67,7 +75,9 @@ try {
         // Seuls les événements "approved" sont publics (passés ou à venir)
         // Les autres statuts : visible uniquement admin ou owner
         if ($event['status'] !== 'approved' && !$isAdmin && !$isOwner) {
-            header('Location: /');
+            // Non public pour ce visiteur : 404 (ne révèle pas l'existence de l'événement)
+            http_response_code(404);
+            require_once __DIR__ . '/../pages/404.php';
             exit;
         }
         // Incrément persistant (historique) du compteur events.view_count

@@ -63,7 +63,8 @@ try {
 
     require_once '../../includes/mailer.php';
     $mailer = new Mailer();
-    $mailer->sendVerificationEmail($input['email'], $user['name'], $token);
+    // Propager un éventuel claim en attente pour que le lien ramène sur la revendication
+    $mailer->sendVerificationEmail($input['email'], $user['name'], $token, $_SESSION['pending_claim_token'] ?? '');
 
     echo json_encode([
         'success' => true,

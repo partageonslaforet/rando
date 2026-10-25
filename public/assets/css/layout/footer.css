@@ -138,6 +138,12 @@
   border-radius: 2px;
 }
 
+.footer-legal {
+  margin-top:0rem !important;
+  font-size: .9rem;
+  
+}
+
 .hunting-dates {
   border: 1px solid var(--primary-color);
   border-left: 3px solid var(--primary-color);

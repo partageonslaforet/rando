@@ -45,6 +45,12 @@ if ($token !== '' && preg_match('/^[a-f0-9]{64}$/', $token)) {
     }
 }
 
+// Token absent/invalide/déjà utilisé : la page n'existe pas → vrai 404
+// (le message « Lien invalide » de la carte reste affiché au visiteur)
+if ($state === 'invalid') {
+    http_response_code(404);
+}
+
 // Email du compte actuellement connecté (pour vérifier la correspondance)
 $userEmail = null;
 if ($event && isset($_SESSION['user_id'])) {
@@ -53,8 +59,9 @@ if ($event && isset($_SESSION['user_id'])) {
     $userEmail = $stmt->fetchColumn() ?: null;
 }
 
-// Le lien est destiné au contact_email de l'événement : le compte connecté doit correspondre.
-// Si l'événement n'a pas de contact_email, tout compte connecté peut revendiquer (token secret = preuve).
+// Le token secret est la preuve : tout compte connecté peut revendiquer.
+// Un écart avec le contact_email destinataire est toléré (l'org peut avoir
+// créé son compte sous une autre adresse) — il est affiché et journalisé.
 $emailMismatch = $event !== null && !empty($event['contact_email']) && $userEmail !== null
     && strcasecmp($userEmail, $event['contact_email']) !== 0;
 
@@ -80,17 +87,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $state === 'claimable') {
     if (!isset($_SESSION['user_id'])) {
         $state = 'error';
         $message = 'Vous devez être connecté pour revendiquer cet événement.';
-    } elseif ($emailMismatch) {
-        // Connecté avec un autre compte que celui destinataire du lien → refus
-        $state = 'error';
-        $message = 'Vous êtes connecté avec le compte ' . $userEmail . ', mais ce lien est destiné au compte '
-                 . $event['contact_email'] . '. Déconnectez-vous puis reconnectez-vous avec le bon compte.';
-        logError('pages/claim-event.php', 'Claim refusé : compte connecté ≠ destinataire', [
-            'event_id' => $event['id'],
-            'session_email' => $userEmail,
-            'contact_email' => $event['contact_email'],
-        ]);
     } else {
+        // Compte connecté ≠ destinataire du lien : autorisé (token = preuve), journalisé pour audit.
+        if ($emailMismatch) {
+            logError('pages/claim-event.php', 'Claim : compte connecté ≠ destinataire du lien (autorisé)', [
+                'event_id' => $event['id'],
+                'session_email' => $userEmail,
+                'contact_email' => $event['contact_email'],
+            ]);
+        }
         // Transfert de propriété + invalidation du token (atomique)
         $upd = $pdo->prepare('UPDATE events SET user_id = ?, claim_token = NULL WHERE id = ? AND claim_token = ?');
         $upd->execute([$_SESSION['user_id'], $event['id'], $token]);
@@ -138,6 +143,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $state === 'claimable') {
                             ->execute([(int)$pid, $event['id']]);
                     }
                 }
+
+                // Brouillons autonomes du claimer portant le même titre + la même date :
+                // les rattacher à l'événement revendiqué (original_event_id) pour qu'ils
+                // deviennent des brouillons d'édition au lieu de futurs doublons.
+                $pdo->prepare('UPDATE draft_events SET original_event_id = ?
+                               WHERE user_id = ? AND original_event_id IS NULL
+                                 AND title = ? AND date = ?')
+                    ->execute([$event['id'], $_SESSION['user_id'], $event['title'], $event['date']]);
             } catch (Throwable $e) {
                 logError('pages/claim-event.php', 'Liaison organizer_profiles échouée (non bloquant)', [
                     'event_id' => $event['id'], 'error' => $e->getMessage(),
@@ -260,12 +273,11 @@ $reportMail = 'mailto:rando@partageonslaforet.be?subject=' . rawurlencode($repor
           <a href="<?= $reportMail ?>" class="btn-claim-link">Signaler une erreur</a>
           <?php if ($emailMismatch): ?>
             <button type="button" class="btn btn-claim-secondary" data-claim-logout>Changer de compte</button>
-          <?php else: ?>
-            <form method="post" class="m-0">
-              <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
-              <button type="submit" class="btn btn-claim-primary">C'est mon événement</button>
-            </form>
           <?php endif; ?>
+          <form method="post" class="m-0">
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
+            <button type="submit" class="btn btn-claim-primary">C'est mon événement</button>
+          </form>
         <?php elseif ($isClaimable): ?>
           <a href="<?= $reportMail ?>" class="btn-claim-link">Signaler une erreur</a>
           <button type="button" class="btn btn-claim-primary" data-claim-auth

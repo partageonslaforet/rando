@@ -62,3 +62,40 @@
     background-color: var(--danger-hover);
     color: var(--light-text);
 }
+
+/* Footer modal : boutons de largeur égale, empilés proprement sur mobile */
+#claimResultModal .modal-footer {
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+#claimResultModal .modal-footer > * {
+    margin: 0; /* Bootstrap ajoute une marge entre les enfants → gap prend le relais */
+}
+
+/* Le <form> du claim ne doit pas créer une « boîte » intermédiaire dans le flex */
+#claimResultModal .modal-footer form {
+    display: contents;
+}
+
+#claimResultModal .modal-footer .btn,
+#claimResultModal .modal-footer .btn-claim-link {
+    flex: 1 1 12rem;           /* même base → largeurs égales, wrap en dessous */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;        /* les libellés longs passent à la ligne plutôt que déborder */
+}
+
+/* Mobile : boutons pleine largeur, empilés verticalement */
+@media (max-width: 575.98px) {
+    #claimResultModal .modal-footer {
+        flex-direction: column;
+    }
+    #claimResultModal .modal-footer .btn,
+    #claimResultModal .modal-footer .btn-claim-link {
+        flex: none;
+        width: 100%;
+    }
+}

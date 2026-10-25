@@ -233,8 +233,13 @@ class Mailer {
         }
     }
 
-    public function sendVerificationEmail(string $to, string $name, string $token): bool {
+    public function sendVerificationEmail(string $to, string $name, string $token, string $claimToken = ''): bool {
         $link = rtrim(APP_URL, '/') . '/templates/auth/verify.php?token=' . urlencode($token) . '&email=' . urlencode($to);
+        // Inscription venue d'un lien de revendication : ramener l'utilisateur
+        // sur la page de claim après vérification (fonctionne aussi sur un autre appareil).
+        if ($claimToken !== '') {
+            $link .= '&claim=' . urlencode($claimToken);
+        }
         $subject = 'Vérification de votre compte - ' . APP_NAME;
 
         $vars = [

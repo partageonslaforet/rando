@@ -596,7 +596,13 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
         <!-- Événements récents -->
         <div class="card">
           <div class="card-body">
-            <h5 class="card-title mb-3"><i class="bi bi-clock-history"></i> Événements récents</h5>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <h5 class="card-title mb-0"><i class="bi bi-clock-history"></i> Événements récents</h5>
+              <button type="button" id="subscriberNotifToggle" class="btn btn-sm btn-outline-secondary"
+                      title="Couper/activer les emails envoyés aux abonnés newsletter lors d'une approbation ou modification">
+                <i class="bi bi-bell"></i> Notifs abonnés : …
+              </button>
+            </div>
             <div class="table-responsive">
               <table class="table align-middle">
                 <thead>
@@ -1671,6 +1677,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
     <script src="/assets/js/admin/mailing.js?v=<?= filemtime(__DIR__ . '/../../public/assets/js/admin/mailing.js') ?>"></script>
     <script src="/assets/js/admin/admin-dashboard.js?v=2"></script>
     <script src="/assets/js/admin/dashboard-stats.js"></script>
+    <script src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
     <script src="/assets/js/admin/dashboard-kpis.js"></script>
     <script src="/assets/js/admin/notify-organizer.js"></script>
     <script>

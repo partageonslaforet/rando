@@ -72,6 +72,11 @@ function render_footer(bool $showSponsors = false) {
                     <h6 class="footer-title mb-3">Contact</h6>
                     <p class="mb-3">Une question, une suggestion, un partenariat ?</p>
                     <a href="#" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#contactModal" aria-controls="contactModal" aria-haspopup="dialog">Nous contacter</a>
+                    <hr class="my-4">
+                    <div class="footer-legal mt-3">
+                        <a href="/pages/politique-confidentialite.php" class="text-decoration-none d-block mb-1" data-bs-toggle="modal" data-bs-target="#privacyModal" aria-controls="privacyModal" aria-haspopup="dialog">Politique de confidentialité</a>
+                        <a href="/pages/mentions-legales.php" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#legalMentionsModal" aria-controls="legalMentionsModal" aria-haspopup="dialog">Mentions légales</a>
+                    </div>
                 </div>
             </div>
 

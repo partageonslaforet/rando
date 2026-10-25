@@ -15,7 +15,8 @@ $modalFiles = [
     'subscribers' => __DIR__ . '/../modals/subscribers.php',
     'manage-subscribers' => __DIR__ . '/../modals/manage-subscribers.php',
     'subscriber-verified' => __DIR__ . '/../modals/subscriber-verified.php',
-    'guide' => __DIR__ . '/../modals/guide.php'
+    'guide' => __DIR__ . '/../modals/guide.php',
+    'legal' => __DIR__ . '/../modals/legal.php'
 ];
 
 foreach ($modalFiles as $name => $file) {

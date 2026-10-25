@@ -123,21 +123,6 @@ $showOrganizerBadge = !empty($_SESSION['user_id']) && !userHasOrganizerProfile()
                             <a href="#" class="nav-link btn-connexion" id="loginButton" data-bs-toggle="modal" data-bs-target="#loginModal">Connexion</a>
                         </li>
                     <?php endif; ?>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#guideModal" title="Guide de démarrage">
-                            <i class="bi bi-question-circle"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#contactModal" title="Nous contacter">
-                            <i class="bi bi-envelope"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link" id="themeToggle">
-                            <i class="bi bi-sun-fill"></i>
-                        </a>
-                    </li>
                 </ul>
             </div>
         </div>

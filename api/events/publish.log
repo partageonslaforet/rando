@@ -1,0 +1,190 @@
+[23-Oct-2026 11:07:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] === Début de la requête ===
+
+[2026-10-23 11:07:31] === Début de la requête ===
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 📝 draftId=95
+
+[2026-10-23 11:07:31] 📝 draftId=95
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Utilisateur connecté (ID: 2)
+
+[2026-10-23 11:07:31] ✅ Utilisateur connecté (ID: 2)
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] Draft ID: 95
+
+[2026-10-23 11:07:31] Draft ID: 95
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Données du brouillon trouvées
+
+[2026-10-23 11:07:31] ✅ Données du brouillon trouvées
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 📝 Informations de l'événement:
+
+[2026-10-23 11:07:31] 📝 Informations de l'événement:
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Titre: sfqfqf
+
+[2026-10-23 11:07:31] - Titre: sfqfqf
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Date: 2026-10-24
+
+[2026-10-23 11:07:31] - Date: 2026-10-24
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Heures d'inscription: Non définie à Non définie
+
+[2026-10-23 11:07:31] - Heures d'inscription: Non définie à Non définie
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Lieu: Non défini
+
+[2026-10-23 11:07:31] - Lieu: Non défini
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Adresse: virton
+
+[2026-10-23 11:07:31] - Adresse: virton
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] - Coordonnées: 49.5677263,5.5329559
+
+[2026-10-23 11:07:31] - Coordonnées: 49.5677263,5.5329559
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Copie des informations principales de l'événement (INSERT)
+
+[2026-10-23 11:07:31] 🔄 Copie des informations principales de l'événement (INSERT)
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Événement créé avec l'ID: 39
+
+[2026-10-23 11:07:31] ✅ Événement créé avec l'ID: 39
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Association des tags d'activité
+
+[2026-10-23 11:07:31] 🔄 Association des tags d'activité
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Tags associés
+
+[2026-10-23 11:07:31] ✅ Tags associés
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Category_id synchronisé
+
+[2026-10-23 11:07:31] ✅ Category_id synchronisé
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Copie des images
+
+[2026-10-23 11:07:31] 🔄 Copie des images
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Images copiées
+
+[2026-10-23 11:07:31] ✅ Images copiées
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Copie des contacts
+
+[2026-10-23 11:07:31] 🔄 Copie des contacts
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Contacts copiés
+
+[2026-10-23 11:07:31] ✅ Contacts copiés
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Copie des parcours
+
+[2026-10-23 11:07:31] 🔄 Copie des parcours
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Parcours copiés
+
+[2026-10-23 11:07:31] ✅ Parcours copiés
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Mise à jour du statut du brouillon
+
+[2026-10-23 11:07:31] 🔄 Mise à jour du statut du brouillon
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Statut du brouillon mis à jour
+
+[2026-10-23 11:07:31] ✅ Statut du brouillon mis à jour
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Transaction validée avec succès
+
+[2026-10-23 11:07:31] ✅ Transaction validée avec succès
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Récupération des données pour l'email
+
+[2026-10-23 11:07:31] 🔄 Récupération des données pour l'email
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Données trouvées pour l'email
+
+[2026-10-23 11:07:31] ✅ Données trouvées pour l'email
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 📝 Données de l'événement: {
+    "id": 39,
+    "title": "sfqfqf",
+    "description": "",
+    "category_id": 5,
+    "date": "2026-10-24",
+    "start_time": "09:00:00",
+    "end_time": "10:00:00",
+    "departure_time": null,
+    "departure_flexible": 0,
+    "registration_opens": null,
+    "registration_closes": null,
+    "location": null,
+    "venue": "virton",
+    "coordinates": "49.5677263,5.5329559",
+    "meeting_name": "",
+    "meeting_address": "virton",
+    "meeting_city": "Virton",
+    "meeting_coordinates": "49.5677263,5.5329559",
+    "difficulty": null,
+    "max_participants": null,
+    "status": "pending",
+    "fb_post_id": null,
+    "submitted_at": null,
+    "validated_at": null,
+    "validated_by": null,
+    "rejection_reason": null,
+    "main_image_path": null,
+    "main_image": null,
+    "user_id": 2,
+    "organizer_id": null,
+    "created_by": null,
+    "organisation": null,
+    "has_gpx": 0,
+    "gpx_path": null,
+    "gpx_downloadable": 0,
+    "view_count": 0,
+    "created_at": "2026-10-23 11:07:31",
+    "updated_at": "2026-10-23 11:07:31",
+    "is_cancelled": 0,
+    "cancelled_at": null,
+    "cancellation_reason": null,
+    "organizer_notified_at": null,
+    "claim_token": null,
+    "user_email": "jarodhc4@gmail.com"
+}
+
+[2026-10-23 11:07:31] 📝 Données de l'événement: {
+    "id": 39,
+    "title": "sfqfqf",
+    "description": "",
+    "category_id": 5,
+    "date": "2026-10-24",
+    "start_time": "09:00:00",
+    "end_time": "10:00:00",
+    "departure_time": null,
+    "departure_flexible": 0,
+    "registration_opens": null,
+    "registration_closes": null,
+    "location": null,
+    "venue": "virton",
+    "coordinates": "49.5677263,5.5329559",
+    "meeting_name": "",
+    "meeting_address": "virton",
+    "meeting_city": "Virton",
+    "meeting_coordinates": "49.5677263,5.5329559",
+    "difficulty": null,
+    "max_participants": null,
+    "status": "pending",
+    "fb_post_id": null,
+    "submitted_at": null,
+    "validated_at": null,
+    "validated_by": null,
+    "rejection_reason": null,
+    "main_image_path": null,
+    "main_image": null,
+    "user_id": 2,
+    "organizer_id": null,
+    "created_by": null,
+    "organisation": null,
+    "has_gpx": 0,
+    "gpx_path": null,
+    "gpx_downloadable": 0,
+    "view_count": 0,
+    "created_at": "2026-10-23 11:07:31",
+    "updated_at": "2026-10-23 11:07:31",
+    "is_cancelled": 0,
+    "cancelled_at": null,
+    "cancellation_reason": null,
+    "organizer_notified_at": null,
+    "claim_token": null,
+    "user_email": "jarodhc4@gmail.com"
+}
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Classe Mailer chargée
+
+[2026-10-23 11:07:31] ✅ Classe Mailer chargée
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Création de l'instance Mailer
+
+[2026-10-23 11:07:31] 🔄 Création de l'instance Mailer
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] ✅ Instance Mailer créée
+
+[2026-10-23 11:07:31] ✅ Instance Mailer créée
+[23-Oct-2026 11:07:31 Europe/Brussels] [2026-10-23 11:07:31] 🔄 Envoi de l'email à jarodhc4@gmail.com
+
+[2026-10-23 11:07:31] 🔄 Envoi de l'email à jarodhc4@gmail.com

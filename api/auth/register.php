@@ -15,6 +15,23 @@ require_once __DIR__ . '/../../includes/csrf.php';
 require_once __DIR__ . '/../../includes/rate_limit.php';
 require_once __DIR__ . '/../../logs/error.log.php';
 
+// Connecte l'utilisateur après une inscription validée par lien claim
+// (les claim_token prouve la boîte contact_email). Mêmes clés que login.php.
+function claimAutoLogin(int $userId, string $email, string $role = 'user'): void {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $userId;
+    $_SESSION['user_email'] = $email;
+    $_SESSION['user_role'] = $role;
+    $_SESSION['user'] = [
+        'id' => $userId,
+        'email' => $email,
+        'role' => $role
+    ];
+}
+
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -68,16 +85,51 @@ try {
 
     $db = getConnection();
 
+    // Lien de revendication : posséder claim_token pour contact_email prouve
+    // la boîte mail → compte auto-vérifié + connexion immédiate (pas de mail).
+    $claimEventId = null;
+    $claimToken = $input['claim_token'] ?? '';
+    if (is_string($claimToken) && strlen($claimToken) >= 8 && strlen($claimToken) <= 128) {
+        // Mémoriser le claim en cours : si le parcours bascule sur la
+        // vérification email classique, verify.php pourra ramener l'utilisateur.
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        $_SESSION['pending_claim_token'] = $claimToken;
+
+        $stmt = $db->prepare('SELECT id FROM events WHERE claim_token = ? AND contact_email = ? LIMIT 1');
+        $stmt->execute([$claimToken, $input['email']]);
+        $claimEventId = $stmt->fetchColumn() ?: null;
+        if ($claimEventId) {
+            logError('api/auth/register.php', 'Inscription via lien claim (auto-verifiee)', [
+                'email' => $input['email'], 'event_id' => $claimEventId,
+            ]);
+        }
+    }
+
     try {
         $db->beginTransaction();
 
         // Email déjà utilisé ?
-        $stmt = $db->prepare('SELECT id, email_verified, name FROM users WHERE email = ?');
+        $stmt = $db->prepare('SELECT id, email_verified, name, role FROM users WHERE email = ?');
         $stmt->execute([$input['email']]);
         $existing = $stmt->fetch();
 
         if ($existing) {
             if ((int)$existing['email_verified'] === 0) {
+                if ($claimEventId !== null) {
+                    // Token claim = preuve de la boîte : compte vérifié + connecté
+                    $db->prepare('UPDATE users SET email_verified = 1, updated_at = NOW() WHERE id = ?')
+                        ->execute([$existing['id']]);
+                    $db->commit();
+                    claimAutoLogin((int)$existing['id'], $input['email'], $existing['role'] ?? 'user');
+                    echo json_encode([
+                        'success' => true,
+                        'auto_login' => true,
+                        'message' => 'Compte vérifié et connecté — la revendication peut continuer.'
+                    ]);
+                    exit;
+                }
                 // Le compte existe mais n'est pas vérifié : renvoyer le mail de confirmation
                 $token = bin2hex(random_bytes(32));
                 $tokenHash = hash('sha256', $token);
@@ -90,7 +142,7 @@ try {
                 require_once __DIR__ . '/../../includes/mailer.php';
                 $mailer = new Mailer();
                 $name = !empty($existing['name']) ? $existing['name'] : $input['name'];
-                $mailSent = $mailer->sendVerificationEmail($input['email'], $name, $token);
+                $mailSent = $mailer->sendVerificationEmail($input['email'], $name, $token, $claimToken);
                 logError('api/auth/register.php', 'Renvoi mail verification (compte non verifie)', ['sent' => $mailSent, 'email' => $input['email']]);
             } else {
                 // Réponse neutre : ne pas révéler l'existence du compte
@@ -106,15 +158,27 @@ try {
         }
 
         $hashedPassword = password_hash($input['password'], PASSWORD_DEFAULT);
+        $autoVerified = $claimEventId !== null;
 
-        // Insertion du compte non confirmé
+        // Insertion du compte (vérifié d'office si inscription via lien claim)
         $stmt = $db->prepare('
             INSERT INTO users (email, password, name, email_verified, is_active, role, created_at, updated_at)
-            VALUES (?, ?, ?, 0, 1, "user", NOW(), NOW())
+            VALUES (?, ?, ?, ?, 1, "user", NOW(), NOW())
         ');
-        $stmt->execute([$input['email'], $hashedPassword, $input['name']]);
+        $stmt->execute([$input['email'], $hashedPassword, $input['name'], $autoVerified ? 1 : 0]);
         $userId = (int) $db->lastInsertId();
-        logError('api/auth/register.php', 'User cree', ['user_id' => $userId, 'email' => $input['email']]);
+        logError('api/auth/register.php', 'User cree', ['user_id' => $userId, 'email' => $input['email'], 'auto_verified' => $autoVerified]);
+
+        if ($autoVerified) {
+            $db->commit();
+            claimAutoLogin($userId, $input['email']);
+            echo json_encode([
+                'success' => true,
+                'auto_login' => true,
+                'message' => 'Compte créé et connecté — la revendication peut continuer.'
+            ]);
+            exit;
+        }
 
         // Jeton brut (connu uniquement du mail)
         $token = bin2hex(random_bytes(32));
@@ -132,7 +196,7 @@ try {
         // Envoi de l'e-mail de confirmation
         require_once __DIR__ . '/../../includes/mailer.php';
         $mailer = new Mailer();
-        $mailSent = $mailer->sendVerificationEmail($input['email'], $input['name'], $token);
+        $mailSent = $mailer->sendVerificationEmail($input['email'], $input['name'], $token, $claimToken);
         logError('api/auth/register.php', 'Resultat envoi mail verification', ['sent' => $mailSent, 'email' => $input['email']]);
 
     } catch (PDOException $e) {

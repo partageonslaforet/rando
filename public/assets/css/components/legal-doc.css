@@ -1,0 +1,180 @@
+/**
+ * localisation: public/assets/css/components/legal-doc.css
+ * Role: Styles des documents légaux (politique de confidentialité, mentions légales).
+ *       Scopé sous .legal-doc — chargé globalement via templates/modals/legal.php
+ *       car les modales #privacyModal/#legalMentionsModal existent sur toutes les pages.
+ * Usage: utilisé par templates/legal/*-content.php, pages/politique-confidentialite.php,
+ *        pages/mentions-legales.php et templates/modals/legal.php.
+ * A jour au: 2026-10-25
+ */
+
+.legal-doc {
+    max-width: 52rem;
+    margin-inline: auto;
+    color: var(--dark-green);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.legal-doc h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--primary-color, #2e7d32);
+    margin-bottom: 0.25rem;
+}
+
+/* En-tête de page (icône + titre) — même look que l'icône des modales
+   (.auth-modal .auth-icon dans connexion.css). Masqué dans les modales. */
+.legal-page-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.legal-page-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 50%, transparent);
+    border-radius: 14px;
+    color: var(--primary-color, #2e7d32);
+    font-size: 1.5rem;
+}
+
+.legal-page-head .legal-updated {
+    margin-bottom: 0;
+}
+
+.legal-doc .legal-updated {
+    color: var(--text-muted, #6c757d);
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.legal-doc h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+}
+
+.legal-doc h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.legal-doc ul {
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.legal-doc li {
+    margin-bottom: 0.3rem;
+}
+
+.legal-doc a {
+    color: var(--primary-color, #2e7d32);
+    text-decoration: none;
+}
+
+.legal-doc a:hover {
+    text-decoration: underline;
+}
+
+/* Tableau des sous-traitants */
+.legal-doc .legal-table-wrap {
+    overflow-x: auto;
+    margin-top: 0.75rem;
+}
+
+.legal-doc .legal-table {
+    width: 100%;
+    font-size: 0.85rem;
+    border-collapse: collapse;
+}
+
+.legal-doc .legal-table th,
+.legal-doc .legal-table td {
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border-color, #dee2e6);
+    vertical-align: middle;
+    text-align: left;
+}
+
+.legal-doc .legal-table thead th {
+    background: var(--surface, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Note de bas de tableau */
+.legal-doc .legal-note {
+    color: var(--dark-green);
+    font-size: 0.8rem;
+}
+
+/* Lien croisé vers l'autre document */
+.legal-doc .legal-see-also {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, #dee2e6);
+}
+
+/* --------------------------------------------------------------------------
+   Chrome des modales légales (#privacyModal, #legalMentionsModal).
+   Elles reprennent le layout .auth-modal (connexion.css) : icône + titre +
+   intro. Les surcharges ci-dessous n'adaptent que ce qui diffère pour un
+   document long. Tout le style propre aux modales légales vit ici.
+   -------------------------------------------------------------------------- */
+
+/* connexion.css impose .auth-modal .modal-dialog { max-width: 470px } —
+   trop étroit pour un document : élargissement. */
+.legal-modal .modal-dialog {
+    max-width: 800px !important;
+}
+
+.legal-modal .modal-body {
+    padding: 0.5rem 1rem 1rem;
+}
+
+/* Le modal-title + l'intro jouent déjà le rôle de titre : on masque tout
+   l'en-tête de page du contenu partagé (affiché sur les pages dédiées). */
+.legal-modal .legal-page-head {
+    display: none;
+}
+
+.legal-modal .legal-doc {
+    font-size: 0.9rem;
+}
+
+.legal-modal .legal-doc h2 {
+    margin-top: 1.75rem;
+}
+
+/* Bloc d'actions en fin de body (lien vers la page dédiée + bouton Fermer) */
+.legal-modal .legal-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, #dee2e6);
+}
+
+.legal-modal .legal-page-link {
+    color: var(--primary-color, #2e7d32);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.legal-modal .legal-page-link:hover {
+    text-decoration: underline;
+}

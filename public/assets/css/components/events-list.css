@@ -175,6 +175,8 @@
 }
 
 .meta-views {
+    display: none !important; /* masqué : JS le force en inline (events-list.php) */
+    /*display: inline-flex;*/
     color: var(--text-muted);
     font-size: 0.8rem;
     white-space: nowrap;

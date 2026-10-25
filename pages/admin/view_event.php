@@ -66,7 +66,8 @@ try {
     $event = $stmt->fetch();
 
     if (!$event) {
-        header('Location: /pages/admin/events.php?error=event_not_found');
+        http_response_code(404);
+        include __DIR__ . '/../../templates/pages/404.php';
         exit();
     }
 
@@ -119,7 +120,8 @@ try {
     $builder = new EventDisplayBuilder($pdo);
     $eventDisplay = $builder->build('published', $eventId);
     if (!$eventDisplay) {
-        header('Location: /pages/admin/events.php?error=event_not_found');
+        http_response_code(404);
+        include __DIR__ . '/../../templates/pages/404.php';
         exit();
     }
 
@@ -209,6 +211,11 @@ include __DIR__ . '/../../templates/layouts/header.php';
                         </button>
                         <?php endif; ?>
                     </div>
+                    <hr class="my-2">
+                    <button type="button" id="subscriberNotifToggle" class="btn btn-sm btn-outline-secondary w-100"
+                            title="Couper/activer les emails envoyés aux abonnés newsletter lors d'une approbation ou modification">
+                        <i class="bi bi-bell"></i> Notifs abonnés : …
+                    </button>
                 </div>
             </div>
         </aside>
@@ -385,6 +392,7 @@ function editViaModal(eventId) {
 
 <!-- Actions admin (confirmations et toasts) -->
 <script src="/assets/js/admin/admin-actions.js?v=3"></script>
+<script src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
 
 <?php
 include __DIR__ . '/../../templates/layouts/footer.php';

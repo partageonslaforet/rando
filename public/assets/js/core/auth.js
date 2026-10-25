@@ -133,7 +133,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         email: formData.get('email'),
                         password: formData.get('password'),
                         password_confirm: formData.get('password_confirm'),
-                        csrf_token: formData.get('csrf_token')
+                        csrf_token: formData.get('csrf_token'),
+                        // Posé par claim-event.js quand l'inscription part d'un lien de revendication
+                        claim_token: event.target.dataset.claimToken || null
                     })
                 });
 

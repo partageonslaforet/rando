@@ -4,12 +4,29 @@
  *       revendication) si elle est présente dans la page.
  * Fallback: si bootstrap est absent, la modal reste masquée — le contenu de
  *           la carte en arrière-plan affiche déjà le même message.
+ * Claim+register: le claim_token est transmis à register.php via
+ *           dataset.claimToken → compte auto-vérifié + session créée → après
+ *           reload, la revendication est re-soumise automatiquement
+ *           (flag sessionStorage 'claimAutoSubmit').
  */
 (function () {
   'use strict';
 
   const el = document.getElementById('claimResultModal');
   if (!el || typeof bootstrap === 'undefined' || !bootstrap.Modal) return;
+
+  const claimToken = new URLSearchParams(window.location.search).get('token');
+
+  // Reprise après inscription via le lien claim : la session existe déjà
+  // (auto-login côté register.php) → on soumet directement la revendication.
+  if (claimToken && sessionStorage.getItem('claimAutoSubmit') === '1') {
+    sessionStorage.removeItem('claimAutoSubmit');
+    const claimForm = el.querySelector('form[method="post"]');
+    if (claimForm) {
+      claimForm.submit();
+      return;
+    }
+  }
 
   const claimModal = bootstrap.Modal.getOrCreateInstance(el);
   claimModal.show();
@@ -32,19 +49,42 @@
       }, { once: true });
       claimModal.hide();
 
-      // Après une inscription réussie, recharge la page : le compte existe désormais,
-      // le bouton basculera automatiquement sur « Se connecter ».
-      // Délai ~2s pour laisser le toast « e-mail de confirmation envoyé » visible.
+      // Après une inscription réussie, recharge la page : la session est créée
+      // par register.php (claim_token = preuve de la boîte mail) et la
+      // revendication est re-soumise automatiquement (claimAutoSubmit).
       if (targetId === 'registerModal') {
         let submitted = false;
         const form = target.querySelector('#registerForm');
+
+        // Transmet le claim_token : le serveur auto-vérifie + connecte le compte
+        if (form && claimToken) form.dataset.claimToken = claimToken;
         if (form) form.addEventListener('submit', () => { submitted = true; });
+
         target.addEventListener('hidden.bs.modal', () => {
           const err = target.querySelector('#registerError');
           const failed = err && err.style.display === 'block';
-          if (submitted && !failed) setTimeout(() => window.location.reload(), 2000);
+          if (submitted && !failed) {
+            if (claimToken) sessionStorage.setItem('claimAutoSubmit', '1');
+            setTimeout(() => window.location.reload(), 2000);
+          }
           submitted = false;
         });
+
+        // La modale reste ouverte sur « Bienvenue ! » après inscription :
+        // on la referme seul pour enchaîner reload → claim automatique.
+        const successPanel = target.querySelector('#registerSuccess');
+        if (successPanel) {
+          const observer = new MutationObserver(() => {
+            if (!successPanel.classList.contains('is-hidden')) {
+              observer.disconnect();
+              setTimeout(() => {
+                const m = bootstrap.Modal.getInstance(target);
+                if (m) m.hide();
+              }, 1800);
+            }
+          });
+          observer.observe(successPanel, { attributes: true, attributeFilter: ['class'] });
+        }
       }
     });
   }

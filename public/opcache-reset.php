@@ -23,7 +23,7 @@ $files = [
     __DIR__ . '/../templates/modals/create-event.php',
     __DIR__ . '/../templates/components/header/header.php',
     __DIR__ . '/../templates/components/footer/footer.php',
-    __DIR__ . '/../templates/seo/sitemap.php',
+    __DIR__ . '/../seo/sitemap.php',
     __DIR__ . '/../pages/user/my-events.php',
     __DIR__ . '/../api/events/participants.php',
     __DIR__ . '/../api/events/events-counts.php',

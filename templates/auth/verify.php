@@ -60,10 +60,33 @@ try {
     $db->commit();
 
     // Connexion automatique après vérification et redirection vers le profil
+    // (mêmes clés que login.php / claimAutoLogin pour cohérence avec check-auth et les helpers)
+    session_regenerate_id(true);
     $_SESSION['user_id'] = (int) $row['id'];
     $_SESSION['user_email'] = $row['email'];
     $_SESSION['user_role'] = $row['role'];
     $_SESSION['user_name'] = $row['name'];
+    $_SESSION['user'] = [
+        'id'    => (int) $row['id'],
+        'email' => $row['email'],
+        'role'  => $row['role'],
+    ];
+
+    // Reprendre une revendication en cours : token dans l'URL du mail
+    // (marche sur un autre appareil) ou en session (même navigateur).
+    $pendingClaim = '';
+    if (preg_match('/^[a-f0-9]{64}$/', $_GET['claim'] ?? '')) {
+        $pendingClaim = $_GET['claim'];
+    } elseif (preg_match('/^[a-f0-9]{64}$/', $_SESSION['pending_claim_token'] ?? '')) {
+        $pendingClaim = $_SESSION['pending_claim_token'];
+    }
+    unset($_SESSION['pending_claim_token']);
+
+    if ($pendingClaim !== '') {
+        addFlashMessage('success', 'Compte vérifié ! Finalisez la revendication.');
+        header('Location: /pages/claim-event.php?token=' . urlencode($pendingClaim));
+        exit();
+    }
 
     addFlashMessage('success', 'Votre compte a été vérifié avec succès !');
     header('Location: /pages/user/profile.php');

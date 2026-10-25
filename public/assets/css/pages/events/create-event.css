@@ -308,7 +308,7 @@ input[type="time"]:focus {
 } */
 
 .btn:hover{
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     color: var(--light-text) !important;
 }
 
@@ -318,7 +318,7 @@ input[type="time"]:focus {
 #submitButton {
     border-color: var(--primary-color) !important;
     color: var(--primary-color) !important;
-    box-shadow: 0 4px 6px color-mix(in srgb, var(--info) 20%, transparent);
+    box-shadow: 0 4px 6px color-mix(in srgb, var(--green-dark) 20%, transparent);
     background-color: transparent !important;
     margin-top: 1rem;
 }
@@ -326,7 +326,7 @@ input[type="time"]:focus {
 .btn-primary:hover {
     background: var(--primary-color-background);
     transform: translateY(-2px);
-    box-shadow: 0 6px 8px color-mix(in srgb, var(--info) 30%, transparent);
+    box-shadow: 0 6px 8px color-mix(in srgb, var(--green-dark) 30%, transparent);
     color: var(--light-text)
 }
 
@@ -336,7 +336,7 @@ input[type="time"]:focus {
     background: var(--primary-color) !important;
     color: var(--light-text) !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 8px color-mix(in srgb, var(--info) 30%, transparent);
+    box-shadow: 0 6px 8px color-mix(in srgb, var(--green-dark) 30%, transparent);
 }
 
 /* Navigation principale du formulaire */
@@ -1065,7 +1065,7 @@ input[type="time"]:focus {
     width: 20px;
     height: 20px;
     border: 2px solid var(--surface);
-    border-top: 2px solid var(--info);
+    border-top: 2px solid var(--green-dark);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin-right: 10px;
@@ -1550,7 +1550,7 @@ input[type="time"]:focus {
 
 .loading-text {
     font-size: 1.2rem;
-    color: var(--info);
+    color: var(--green-dark);
     margin-top: 1rem;
 }
 

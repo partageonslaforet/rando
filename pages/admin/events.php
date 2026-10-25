@@ -152,8 +152,12 @@ error_log("Header chargé avec succès dans events");
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
 <div class="container mt-5 pt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <h1>Gestion des Événements</h1>
+        <button type="button" id="subscriberNotifToggle" class="btn btn-sm btn-outline-secondary"
+                title="Couper/activer les emails envoyés aux abonnés newsletter lors d'une approbation ou modification">
+            <i class="bi bi-bell"></i> Notifs abonnés : …
+        </button>
     </div>
 
     <div class="table-responsive">
@@ -278,7 +282,8 @@ error_log("Header chargé avec succès dans events");
                 <?php endforeach; ?>
             </tbody>
         </table>
-    </div>
+    </d src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
+<scriptiv>
 </div>
 
 <script src="/assets/js/admin/notify-organizer.js"></script>

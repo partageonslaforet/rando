@@ -227,6 +227,19 @@ class Subscribers {
      */
     public function notifyEvent($eventId, string $context = 'auto', array $changedFields = []) {
         $result = ['sent' => 0, 'skipped' => 0, 'type' => 'new'];
+
+        // Kill-switch admin : présence du fichier = notifications abonnés désactivées
+        // (tests en prod, maintenance). Bascule via api/admin/notifications/subscriber-toggle.php
+        $offFlag = dirname(__DIR__, 2) . '/config/subscriber-notifications.off';
+        if (file_exists($offFlag)) {
+            if (function_exists('logError')) {
+                logError('Subscribers.php', 'notifyEvent: notifications désactivées (kill-switch)', [
+                    'event_id' => $eventId, 'context' => $context,
+                ]);
+            }
+            $result['disabled'] = true;
+            return $result;
+        }
         try {
             // Événement (on ne notifie que s'il est approuvé)
             $stmt = $this->pdo->prepare(

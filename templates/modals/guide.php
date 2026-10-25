@@ -37,7 +37,7 @@
                             <li>Créer votre événement</li>
                             <li>Enregistrer en brouillon ou publier</li>
                         </ol>
-                        <img src="/assets/img/guide/step1-welcome.png" alt="Page d'accueil du site" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step1-welcome.png" alt="Page d'accueil du site" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                     <div class="guide-step" data-step="2">
@@ -48,7 +48,7 @@
                             <li>Votre <strong>adresse e-mail</strong></li>
                             <li>Un <strong>mot de passe</strong> de 8 caractères minimum</li>
                         </ul>
-                        <img src="/assets/img/guide/step2-register.png" alt="Modale d'inscription" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step2-register.png" alt="Modale d'inscription" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                     <div class="guide-step" data-step="3">
@@ -58,7 +58,7 @@
                             <li>Pensez à vérifier vos <strong>courriers indésirables (spam)</strong></li>
                             <li>Sans cette confirmation, vous ne pourrez pas vous connecter</li>
                         </ul>
-                        <img src="/assets/img/guide/step3-email.png" alt="E-mail de confirmation" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step3-email.png" alt="E-mail de confirmation" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                     <div class="guide-step" data-step="4">
@@ -68,7 +68,7 @@
                             <li>Optionnel mais <strong>fortement recommandé</strong> pour la visibilité</li>
                             <li>La pastille <span class="org-badge">!</span> dans le menu vous rappelle de le créer</li>
                         </ul>
-                        <img src="/assets/img/guide/step4-organizer.png" alt="Onglet organisateur du profil" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step4-organizer.png" alt="Onglet organisateur du profil" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                     <div class="guide-step" data-step="5">
@@ -79,7 +79,7 @@
                             <li><strong>2. Parcours</strong> : un ou plusieurs parcours — importez un <strong>fichier GPX</strong> pour remplir automatiquement distance et dénivelé</li>
                             <li><strong>3. Photos et aperçu</strong> : photo de couverture + galerie, puis vérifiez le rendu</li>
                         </ul>
-                        <img src="/assets/img/guide/step5-create-event.png" alt="Formulaire de création d'événement" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step5-create-event.png" alt="Formulaire de création d'événement" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                     <div class="guide-step" data-step="6">
@@ -90,7 +90,7 @@
                             <li><strong>Après publication</strong> : vous pouvez <strong>modifier ou annuler</strong> votre événement à tout moment depuis <strong>Mes Événements</strong> — les participants inscrits sont prévenus automatiquement</li>
                         </ul>
                         <p>C'est parti ! Retrouvez ce guide à tout moment via l'icône <i class="bi bi-question-circle"></i> dans la barre du haut.</p>
-                        <img src="/assets/img/guide/step6-publish.png" alt="Boutons brouillon et publication" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
+                        <img src="/assets/images/guide/step6-publish.png" alt="Boutons brouillon et publication" class="guide-screenshot" loading="lazy" onerror="this.classList.add('d-none')">
                     </div>
 
                 </div>

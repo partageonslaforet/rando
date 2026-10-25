@@ -2,7 +2,7 @@
 
 /* Hero */
 .dash-hero {
-  background: var(--primary-color);
+  background: var(--primary-color-background);
   border: 1px solid var(--border-green);
   border-radius: 16px;
   padding: 24px;
@@ -82,7 +82,12 @@
 .dash-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 10px; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { border-radius: 999px; padding: 6px 12px; border: 1px solid var(--border-green); background: var(--light-text); font-weight: 600; cursor: pointer; white-space: nowrap; }
-.pill.active { background: var(--primary-color); color: var(--light-text); border-color: var(--primary-color); }
+.pill.active {
+   background: var(--primary-color-background);
+   color: var(--light-text);
+   border-color: var(--primary-color);
+}
+
 .pill .pill-count {
   display: inline-block;
   min-width: 1.5em;
@@ -223,7 +228,7 @@ td.actions-cell .btn {
 }
 
 .dash-sidenav .nav-link.active {
-  background: var(--primary-color);
+  background: var(--primary-color-background);
   color: var(--light-text);
 }
 

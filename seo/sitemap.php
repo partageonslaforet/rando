@@ -1,9 +1,9 @@
 <?php
 /**
- * localisation: templates/seo/sitemap.php
+ * localisation: seo/sitemap.php
  * Role: Génération dynamique du sitemap XML
  * Usage: Route /sitemap.xml
- * Dépendances: $pdo, APP_URL
+ * Dépendances: getConnection() (config/database.php), APP_URL
  */
 
 if (headers_sent()) {
@@ -29,6 +29,20 @@ $urls[] = [
     'lastmod' => date('Y-m-d'),
     'changefreq' => 'daily',
     'priority' => '0.9'
+];
+
+// Pages légales (contenu statique, indexable)
+$urls[] = [
+    'loc' => $baseUrl . '/pages/politique-confidentialite.php',
+    'lastmod' => date('Y-m-d'),
+    'changefreq' => 'yearly',
+    'priority' => '0.3'
+];
+$urls[] = [
+    'loc' => $baseUrl . '/pages/mentions-legales.php',
+    'lastmod' => date('Y-m-d'),
+    'changefreq' => 'yearly',
+    'priority' => '0.3'
 ];
 
 try {
