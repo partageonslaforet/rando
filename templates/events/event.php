@@ -96,10 +96,10 @@ require_once '../templates/layouts/header.php';
         <div class="col-md-4 text-md-end">
             <?php if (isLoggedIn()): ?>
                 <?php if ($event['organizer_id'] === $_SESSION['user_id']): ?>
-                    <a href="/templates/events/edit-event.php?id=<?php echo $eventId; ?>" 
-                       class="btn btn-outline-primary me-2">
+                    <button type="button" class="btn btn-outline-primary me-2"
+                            onclick="editEventAsDraft(<?php echo (int) $eventId; ?>)">
                         <i class="bi bi-pencil"></i> Modifier
-                    </a>
+                    </button>
                 <?php else: ?>
                     <form action="/api/events/participants.php" method="POST" class="d-inline-block">
                         <input type="hidden" name="action" 
@@ -324,9 +324,9 @@ require_once '../templates/layouts/header.php';
 </div>
 
 <?php if (!empty($event['gpx_file'])): ?>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha384-VzLXTJGPSyTLX6d96AxgkKvE/LRb7ECGyTxuwtpjHnVWVZs2gp5RDjeM/tgBnVdM" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha384-RFZC58YeKApoNsIbBxf4z6JJXmh+geBSgkCQXFyh+4tiFSJmJBt+2FbjxW7Ar16M" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js" integrity="sha384-FlFKgUqOEwuywgVc0+0QrDWcRsIzuyedLe+yUpC1jG4WgtdhJGvWf9mKm6GShpJv" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Initialiser la carte
@@ -385,5 +385,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+<script src="/assets/js/events/event-page.js?v=<?= @filemtime(__DIR__ . '/../../public/assets/js/events/event-page.js') ?: 1 ?>"></script>
 
 <?php require_once '../templates/layouts/footer.php'; ?>

@@ -12,7 +12,7 @@
   }
 
   function renderOrganizations(rows) {
-    const sorted = sortRows(rows, sort.field || 'name', sort.asc);
+    const sorted = sort.field ? sortRows(rows, sort.field, sort.asc) : sortRows(rows, 'created_at', false);
     const pageSize = 10;
     const total = sorted.length;
     const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -115,7 +115,7 @@
 
   function sortRows(rows, field, asc) {
     const dir = asc ? 1 : -1;
-    return rows.slice().sort(function (a, b) {
+    return rows.toSorted(function (a, b) {
       return dir * compareValues(a[field], b[field]);
     });
   }
@@ -194,7 +194,7 @@
         html += `<tr><td>${escapeHtml(r.title)}</td><td>${escapeHtml(r.organizer_name)}</td><td>${formatDate(r.start_date)}</td><td>${escapeHtml(r.status)}</td>`;
         if (isPending) {
           html += `<td class="text-end">`;
-          html += `<a href="/templates/events/edit-event.php?id=${parseInt(r.id)}" class="btn btn-sm btn-outline-primary me-1" title="Modifier" onclick="try{sessionStorage.setItem('adminEdit','1')}catch(_){}"><i class="bi bi-pencil"></i></a>`;
+          html += `<button type="button" class="btn btn-sm btn-outline-primary me-1" data-kpi-action="edit" data-event-id="${parseInt(r.id)}" title="Modifier"><i class="bi bi-pencil"></i></button>`;
           html += `<button type="button" class="btn btn-sm btn-success me-1" data-kpi-action="approve" data-event-id="${parseInt(r.id)}" title="Approuver"><i class="bi bi-check-lg"></i></button>`;
           html += `<button type="button" class="btn btn-sm btn-warning me-1" data-kpi-action="reject" data-event-id="${parseInt(r.id)}" title="Refuser"><i class="bi bi-x-lg"></i></button>`;
           html += `<button type="button" class="btn btn-sm btn-danger" data-kpi-action="delete" data-event-id="${parseInt(r.id)}" title="Supprimer"><i class="bi bi-trash"></i></button>`;
@@ -347,6 +347,28 @@
             // eslint-disable-next-line no-undef
             new bootstrap.Modal(catModal).show();
           }
+          return;
+        }
+
+        if (action === 'edit') {
+          try { sessionStorage.setItem('adminEdit','1'); } catch (_) {}
+          fetch('/api/events/create_draft_from_event.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event_id: parseInt(id, 10) })
+          })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+              if (data && data.success && data.draft_id) {
+                window.location.href = '/?create=1&draft_id=' + encodeURIComponent(data.draft_id);
+              } else {
+                alert((data && data.message) || 'Impossible de préparer la modification.');
+              }
+            })
+            .catch(function (e) {
+              console.error('[dashboard-kpis] Erreur create_draft_from_event:', e);
+              alert('Erreur réseau lors de la préparation de la modification.');
+            });
           return;
         }
 

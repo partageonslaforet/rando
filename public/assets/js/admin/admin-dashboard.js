@@ -94,7 +94,8 @@
     rows.forEach(r => tbody.appendChild(r));
   }
 
-  // Filtrage combiné type + recherche pour « Emails envoyés »
+  // Filtrage combiné type + statut + recherche pour « Emails envoyés »
+  let sentEmailsFailOnly = false;
   function applySentEmailsFilter() {
     const table = document.getElementById('sentEmailsTable');
     if (!table) return;
@@ -105,8 +106,9 @@
 
     table.querySelectorAll('tbody tr[data-type]').forEach(row => {
       const matchType = type === '' || row.getAttribute('data-type') === type;
+      const matchFail = !sentEmailsFailOnly || row.getAttribute('data-mail-status') !== 'ok';
       const matchSearch = q === '' || (row.getAttribute('data-search') || '').includes(q);
-      row.style.display = (matchType && matchSearch) ? '' : 'none';
+      row.style.display = (matchType && matchFail && matchSearch) ? '' : 'none';
     });
   }
 
@@ -142,11 +144,31 @@
     const sentSearch = document.getElementById('sentEmailsSearch');
     if (sentSearch) sentSearch.addEventListener('input', applySentEmailsFilter);
 
+    // Bouton « Échecs » : bascule le filtre statut
+    const sentFailBtn = document.getElementById('sentEmailsFailBtn');
+    if (sentFailBtn) {
+      sentFailBtn.addEventListener('click', function () {
+        sentEmailsFailOnly = !sentEmailsFailOnly;
+        this.classList.toggle('active', sentEmailsFailOnly);
+        this.classList.toggle('btn-danger', sentEmailsFailOnly);
+        this.classList.toggle('btn-outline-danger', !sentEmailsFailOnly);
+        applySentEmailsFilter();
+      });
+    }
+
     // Sidebar
     document.querySelectorAll('.dash-sidenav .nav-link[data-target]').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
-        activateSection(link.getAttribute('data-target'));
+        const target = link.getAttribute('data-target');
+        // « Emails envoyés » : liste rendue côté serveur -> recharger la page
+        // pour afficher les envois récents (le hash réactive la section au chargement).
+        if (target === 'section-sent-emails') {
+          window.location.hash = target;
+          window.location.reload();
+          return;
+        }
+        activateSection(target);
       });
     });
 

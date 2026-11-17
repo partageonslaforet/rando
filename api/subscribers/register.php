@@ -122,6 +122,32 @@ try {
         logError('subscribers/register.php', 'Exception PHPMailer', ['error' => $e->getMessage()]);
     }
 
+    // Notification admin : nouvel abonné (best-effort)
+    try {
+        // Résoudre les noms de catégories choisies
+        $categoryNames = [];
+        if (!empty($categoryIds)) {
+            $pdo = getConnection();
+            $ph = implode(',', array_fill(0, count($categoryIds), '?'));
+            $catStmt = $pdo->prepare("SELECT name FROM event_categories WHERE id IN ($ph)");
+            $catStmt->execute($categoryIds);
+            $categoryNames = $catStmt->fetchAll(PDO::FETCH_COLUMN);
+        }
+        $adminTo = defined('CONTACT_TO_EMAIL') ? CONTACT_TO_EMAIL : 'rando@partageonslaforet.be';
+        (new Mailer())->sendAdminRegistrationEmail($adminTo, 'subscriber', [
+            'title' => $email,
+            'fields' => [
+                'Email' => $email,
+                'Fréquence' => $frequency === 'weekly' ? 'Hebdomadaire' : 'Immédiate',
+                'Catégories' => !empty($categoryNames) ? implode(', ', $categoryNames) : (string)count($categoryIds) . ' catégorie(s)',
+            ],
+        ]);
+    } catch (\Throwable $e) {
+        if (function_exists('logError')) {
+            logError('subscribers/register.php', 'Notif admin nouvel abonne echouee', ['error' => $e->getMessage()]);
+        }
+    }
+
     http_response_code(201);
     echo json_encode([
         'success' => true,

@@ -8,7 +8,7 @@
 function render_calendar($pdo) {
     ?>
     <!-- FullCalendar Dependencies -->
-    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js" integrity="sha384-WfE/vOHqht3KDj6FvpwQUf3UxEPUHoGJ3w1yZ8rhpLWnVigt8HjXL2zXqtcfS7mf" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <link href="/assets/css/vendor/fullcalendar.min.css" rel="stylesheet">
 
     <!-- Conteneur du calendrier -->

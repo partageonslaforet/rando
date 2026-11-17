@@ -19,7 +19,7 @@ function render_hero_section() {
                         placeholder="Rechercher un événement ou une organisation..." 
                         name="search"
                         value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>">
-                    <button class="btn btn-outline-secondary" type="button" id="searchButton">
+                    <button class="btn btn-outline-secondary" type="button" id="searchButton" title="Rechercher" aria-label="Rechercher">
                         <i class="bi bi-search"></i>
                     </button>
                     <button class="btn btn-outline-secondary reset-button" type="button" title="Réinitialiser la recherche">
@@ -35,6 +35,9 @@ function render_hero_section() {
                         Créer un Événement
                     </a>
                 <?php endif; ?>
+                <button type="button" class="btn btn-subscribe" data-bs-toggle="modal" data-bs-target="#subscribersModal" title="S'abonner aux nouveaux événements">
+                    <i class="bi bi-bell"></i> S'abonner
+                </button>
             </div>
         </div>
     </section>

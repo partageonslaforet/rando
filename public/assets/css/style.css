@@ -210,7 +210,8 @@ body {
     position: relative;
     height: 75vh;
     min-height: 500px;
-    background-image: url('/assets/images/main-hero.jpg');
+    background-image: image-set(url('/assets/images/main-hero.webp') type('image/webp'), url('/assets/images/main-hero.jpg') type('image/jpeg'));
+    background-image: url('/assets/images/main-hero.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -308,6 +309,16 @@ body {
     box-shadow: 0 4px 12px color-mix(in srgb, #000 15%, transparent);
 }
 
+.hero-search-container .btn-subscribe {
+    background-color: color-mix(in srgb, var(--light-text) 15%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.hero-search-container .btn-subscribe:hover {
+    background-color: color-mix(in srgb, var(--light-text) 25%, transparent);
+}
+
 .slogan {
     font-size: 1.25rem !important;
     text-align: center;
@@ -336,6 +347,11 @@ body {
         margin-top: 7rem!important;
         padding: 0 !important;
         font-size: 1.5rem !important;
+    }
+
+    .hero-search-container .input-group,
+    .hero-search-container > .btn {
+        width: 100%;
     }
 
     .navbar-toggler {
@@ -387,6 +403,18 @@ body {
     .hero-content {
         margin-left: 10% !important;
         margin-right: 10% !important;
+    }
+
+    .hero-search-container {
+        flex-wrap: wrap;
+    }
+
+    .hero-search-container .input-group {
+        flex: 1 1 100%;
+    }
+
+    .hero-search-container > .btn {
+        flex: 1;
     }
 
     .map-container {
@@ -1496,7 +1524,7 @@ h3 {
 .toast.text-bg-success,
 .toast.bg-success,
 .text-bg-success {
-    background: color-mix(in srgb, var(--primary-color) 50%, transparent) !important;
+    background: color-mix(in srgb, var(--primary-color) 90%, transparent) !important;
     color: var(--light-text) !important;
     border: 1px solid var(--border-green) !important;
 }

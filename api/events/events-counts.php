@@ -342,7 +342,9 @@ try {
             exit;
 
         } catch (PDOException $e) {
-            error_log("Erreur SQL: " . $e->getMessage());
+            if (function_exists('logError')) {
+                logError('api/events-counts', 'Erreur SQL', ['error' => $e->getMessage()]);
+            }
             throw $e;
         }
     }
@@ -361,8 +363,6 @@ try {
             'trace' => $trace
         ]);
     }
-    error_log("Erreur dans events.php: " . $msg . " | " . $file . ":" . $line);
-    error_log("Trace: " . $trace);
 
     http_response_code(500);
     echo json_encode([

@@ -707,7 +707,7 @@ function updateGpxLegend() {
     if (!legendContent) return;
 
     // Vider la légende
-    legendContent.innerHTML = '';
+    legendContent.replaceChildren();
 
     // Ajouter chaque parcours à la légende
     Object.keys(window.currentGpxLayers).forEach((index) => {
@@ -779,6 +779,26 @@ function addRoute() {
                     </select>
                 </div>
             </div>
+            <div class="row g-3 route-times">
+                <div class="col-6">
+                    <label class="form-label">Début des inscriptions</label>
+                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][registration_opens]" placeholder="00:00">
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Fin des inscriptions</label>
+                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][registration_closes]" placeholder="00:00">
+                </div>
+                <div class="col-6">
+                    <label class="form-label route-departure-label">Heure de départ</label>
+                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][departure_time]" placeholder="00:00">
+                </div>
+                <div class="col-6 d-flex align-items-end">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input route-departure-flexible" type="checkbox" id="depFlex${newIndex}" name="routes[${newIndex}][departure_flexible]" value="1">
+                        <label class="form-check-label" for="depFlex${newIndex}">Départ libre (jusqu'à l'heure indiquée)</label>
+                    </div>
+                </div>
+            </div>
             <div class="row g-3 parcours">
                 <div class="col-12">
                     <label class="form-label">GPX <small class="form-text text-muted">(Importer un GPX rempli automatiquement la distance et le dénivelé)</small></label>
@@ -823,26 +843,6 @@ function addRoute() {
             <div class="mb-2">
                 <label class="form-label">Description du parcours</label>
                 <textarea class="form-control" name="routes[${newIndex}][description]" rows="3"></textarea>
-            </div>
-            <div class="row g-3 route-times">
-                <div class="col-6">
-                    <label class="form-label">Début des inscriptions</label>
-                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][registration_opens]" placeholder="00:00">
-                </div>
-                <div class="col-6">
-                    <label class="form-label">Fin des inscriptions</label>
-                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][registration_closes]" placeholder="00:00">
-                </div>
-                <div class="col-6">
-                    <label class="form-label route-departure-label">Heure de départ</label>
-                    <input type="text" class="form-control route-time-input" name="routes[${newIndex}][departure_time]" placeholder="00:00">
-                </div>
-                <div class="col-6 d-flex align-items-end">
-                    <div class="form-check mb-2">
-                        <input class="form-check-input route-departure-flexible" type="checkbox" id="depFlex${newIndex}" name="routes[${newIndex}][departure_flexible]" value="1">
-                        <label class="form-check-label" for="depFlex${newIndex}">Départ libre (jusqu'à l'heure indiquée)</label>
-                    </div>
-                </div>
             </div>
         </div>`;
 
@@ -1854,7 +1854,7 @@ function toRad(degrees) {
 function showGlobalErrors(errors) {
     const container = document.getElementById('globalErrorContainer');
     const list = container.querySelector('ul');
-    list.innerHTML = '';
+    list.replaceChildren();
     
     errors.forEach(error => {
         const li = document.createElement('li');

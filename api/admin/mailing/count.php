@@ -18,7 +18,36 @@ requireAdminApi();
 
 try {
     $db = getConnection();
-    $count = (int) $db->query('SELECT COUNT(*) FROM mailing_contacts WHERE status = 1')->fetchColumn();
+    $source = trim((string) ($_GET['source'] ?? ''));
+    if ($source === 'cal2027') {
+        // Même filtre que send.php : email présent dans calendrier_2027 + exclusion inscrits
+        $count = (int) $db->query(
+            'SELECT COUNT(*) FROM mailing_contacts mc
+              WHERE mc.status = 1
+                AND EXISTS (SELECT 1 FROM calendrier_2027 cal WHERE cal.email = mc.email)
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)'
+        )->fetchColumn();
+    } elseif ($source === 'cal2027_new') {
+        // Même filtre que send.php : email calendrier jamais contacté + exclusion inscrits
+        $count = (int) $db->query(
+            'SELECT COUNT(*) FROM mailing_contacts mc
+              WHERE mc.status = 1
+                AND EXISTS (SELECT 1 FROM calendrier_2027 cal WHERE cal.email = mc.email)
+                AND NOT EXISTS (SELECT 1 FROM mailing_logs l WHERE l.email = mc.email AND l.is_test = 0)
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)'
+        )->fetchColumn();
+    } elseif ($source !== '') {
+        // Même filtre que send.php : source + exclusion des inscrits (users)
+        $st = $db->prepare(
+            'SELECT COUNT(*) FROM mailing_contacts mc
+              WHERE mc.status = 1 AND mc.source = ?
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)'
+        );
+        $st->execute([$source]);
+        $count = (int) $st->fetchColumn();
+    } else {
+        $count = (int) $db->query('SELECT COUNT(*) FROM mailing_contacts WHERE status = 1')->fetchColumn();
+    }
     sendJsonResponse(true, 'ok', ['count' => $count]);
 } catch (Throwable $e) {
     if (function_exists('logError')) {

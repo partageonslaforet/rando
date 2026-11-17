@@ -1,7 +1,7 @@
 <?php
 /**
  * Helpers partagés des endpoints mailing (admin).
- * Réponse JSON + garde admin + parsing du CSV calendrier clubs.
+ * Réponse JSON + garde admin.
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -33,108 +33,19 @@ function requireAdminApi() {
     }
 }
 
-/**
- * Extrait les adresses email valides d'une cellule brute.
- * Gère : cellule multi-emails séparés par espaces, junk autour de l'email,
- * trailing "." / ";" et normalise en minuscules (dédoublonnage).
- */
-function extractMailingEmails(string $raw): array {
-    $emails = [];
-    foreach (preg_split('/\s+/u', $raw) as $tok) {
-        $tok = trim($tok, " \t\n\r\0\x0B.;");
-        if ($tok === '' || stripos($tok, '@') === false) {
-            continue;
-        }
-        $tok = strtolower($tok);
-        if (filter_var($tok, FILTER_VALIDATE_EMAIL)) {
-            $emails[$tok] = $tok;
-        }
-    }
-    return array_values($emails);
-}
-
-/**
- * Parse le CSV calendrier (séparateur ';', colonnes fixes :
- * 0 Statut | 1 Date | 2 Lieu | 3 Type | 4 Club | 5 Responsable | 6 Téléphone | 7 Email).
- * Retourne rows (affichage preview, avec flag) + contacts (emails uniques prêts à insérer)
- * + stats. Les lignes parasites (ni club ni email) sont ignorées.
- * Un club à plusieurs emails → une entrée par email.
- */
-function parseMailingCsv(string $path): array {
-    $rows = [];
-    $contacts = [];
-    $stats = ['total' => 0, 'no_email' => 0, 'invalid' => 0, 'emails' => 0, 'file_dupes' => 0];
-
-    $raw = @file_get_contents($path);
-    if ($raw === false) {
-        return compact('rows', 'contacts', 'stats');
-    }
-    // Le fichier est normalement UTF-8 ; fallback Windows-1252 si besoin.
-    if (!mb_check_encoding($raw, 'UTF-8')) {
-        $raw = mb_convert_encoding($raw, 'UTF-8', 'Windows-1252');
-    }
-
-    $seen = [];
-    $lineNo = 0;
-    foreach (preg_split('/\r\n|\r|\n/', $raw) as $line) {
-        $lineNo++;
-        if (trim($line) === '') {
-            continue;
-        }
-        if ($lineNo === 1 && stripos($line, 'Club') !== false) {
-            continue; // ligne d'en-tête
-        }
-        $f        = str_getcsv($line, ';');
-        $club     = trim($f[4] ?? '');
-        $rawEmail = trim($f[7] ?? '');
-        if ($club === '' && $rawEmail === '') {
-            continue; // ligne parasite (continuation de note, vide…)
-        }
-        $stats['total']++;
-
-        $base = [
-            'club'    => mb_substr($club, 0, 160),
-            'contact' => mb_substr(trim($f[5] ?? ''), 0, 160),
-            'phone'   => mb_substr(trim($f[6] ?? ''), 0, 60),
-            'lieu'    => mb_substr(trim($f[2] ?? ''), 0, 160),
-            'type'    => mb_substr(trim($f[3] ?? ''), 0, 80),
-        ];
-        $emails = extractMailingEmails($rawEmail);
-
-        if ($rawEmail === '' || stripos($rawEmail, '@') === false) {
-            $stats['no_email']++;
-            $rows[] = $base + ['line' => $lineNo, 'email' => '', 'flag' => 'no_email'];
-            continue;
-        }
-        if (empty($emails)) {
-            $stats['invalid']++;
-            $rows[] = $base + ['line' => $lineNo, 'email' => $rawEmail, 'flag' => 'invalid'];
-            continue;
-        }
-
-        foreach ($emails as $email) {
-            $flag = 'ok';
-            if (isset($seen[$email])) {
-                $flag = 'duplicate';
-                $stats['file_dupes']++;
-            }
-            $seen[$email] = true;
-            $contacts[$email] = $base + ['email' => $email]; // dernière occurrence gagne
-            $rows[] = $base + ['line' => $lineNo, 'email' => $email, 'flag' => $flag];
-        }
-    }
-
-    $stats['emails'] = count($contacts);
-    return ['rows' => $rows, 'contacts' => array_values($contacts), 'stats' => $stats];
-}
-
 /** Remplace les placeholders {club} {contact} {lieu} {type} dans un texte. */
 function mailingPersonalize(string $text, array $contact): string {
+    $eventDate = '';
+    if (!empty($contact['event_date'])) {
+        $ts = strtotime((string) $contact['event_date']);
+        $eventDate = $ts ? date('d/m/Y', $ts) : (string) $contact['event_date'];
+    }
     return strtr($text, [
-        '{club}'    => $contact['club'] ?? '',
-        '{contact}' => $contact['contact_name'] ?? '',
-        '{lieu}'    => $contact['lieu'] ?? '',
-        '{type}'    => $contact['type'] ?? '',
+        '{club}'       => $contact['club'] ?? '',
+        '{contact}'    => $contact['contact_name'] ?? '',
+        '{lieu}'       => $contact['lieu'] ?? '',
+        '{type}'       => $contact['type'] ?? '',
+        '{event_date}' => $eventDate,
     ]);
 }
 

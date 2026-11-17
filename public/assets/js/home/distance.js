@@ -219,7 +219,7 @@
 
         // Saisie libre : Enter ou blur → géocode
         origin.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); resolveTypedAddress(); }
+            if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); resolveTypedAddress(); }
         });
         origin.addEventListener('blur', () => {
             // Ne pas géocoder si le contenu correspond déjà au lieu courant

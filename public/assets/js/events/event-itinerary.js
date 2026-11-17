@@ -64,12 +64,12 @@
         return Math.round(m) + ' m';
     }
 
+    let durationFormatter;
     function formatDuration(s) {
+        durationFormatter ??= new Intl.DurationFormat('fr', { style: 'short' });
         const min = Math.round(s / 60);
-        if (min < 60) return min + ' min';
-        const h = Math.floor(min / 60);
-        const m = min % 60;
-        return m ? h + ' h ' + String(m).padStart(2, '0') : h + ' h';
+        if (min < 1) return '0 min';
+        return durationFormatter.format({ hours: Math.floor(min / 60), minutes: min % 60 });
     }
 
     async function geocode(query) {

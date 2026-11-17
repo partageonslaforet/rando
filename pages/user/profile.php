@@ -248,7 +248,7 @@ require_once __DIR__ . '/../../templates/layouts/header-solid.php';
                                 <div class="form-group">
                                     <label for="currentPassword" class="form-label">Mot de passe actuel</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                                        <input type="password" class="form-control" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
                                         <button class="btn btn-outline-secondary toggle-password" type="button" data-target="currentPassword" aria-label="Afficher le mot de passe">
                                             <i class="bi bi-eye" aria-hidden="true"></i>
                                         </button>
@@ -259,7 +259,7 @@ require_once __DIR__ . '/../../templates/layouts/header-solid.php';
                                 <div class="form-group">
                                     <label for="newPassword" class="form-label">Nouveau mot de passe</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="newPassword" name="newPassword" required>
+                                        <input type="password" class="form-control" id="newPassword" name="newPassword" autocomplete="new-password" required>
                                         <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword" aria-label="Afficher le mot de passe">
                                             <i class="bi bi-eye" aria-hidden="true"></i>
                                         </button>

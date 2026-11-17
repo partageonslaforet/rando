@@ -84,9 +84,66 @@ try {
 
     // --- Campagne réelle ---
     $db = getConnection();
-    $contacts = $db->query('SELECT id, club, contact_name, email, lieu, type FROM mailing_contacts WHERE status = 1 ORDER BY id ASC')->fetchAll();
+
+    // Source explicite du payload, sinon celle enregistrée sur la campagne
+    $source = trim((string) ($payload['source'] ?? ''));
+    if ($source === '' && $campaignId) {
+        $stc = $db->prepare('SELECT source FROM mailing_campaigns WHERE id = ?');
+        $stc->execute([$campaignId]);
+        $source = trim((string) ($stc->fetchColumn() ?: ''));
+    }
+
+    if ($source === 'cal2027') {
+        // Cible calendrier : tout contact dont l'email figure dans calendrier_2027
+        // (organisateurs initiale + cal2027 confondus) — exclut les inscrits (users)
+        $contacts = $db->query(
+            'SELECT mc.id, mc.club, mc.contact_name, mc.email, mc.lieu, mc.type
+               FROM mailing_contacts mc
+              WHERE mc.status = 1
+                AND EXISTS (SELECT 1 FROM calendrier_2027 cal WHERE cal.email = mc.email)
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)
+              ORDER BY mc.id ASC'
+        )->fetchAll();
+    } elseif ($source === 'cal2027_new') {
+        // « Nouveaux organisateurs » : email dans calendrier_2027
+        // JAMAIS contacté (aucun log non-test) — exclut les inscrits (users)
+        $contacts = $db->query(
+            'SELECT mc.id, mc.club, mc.contact_name, mc.email, mc.lieu, mc.type
+               FROM mailing_contacts mc
+              WHERE mc.status = 1
+                AND EXISTS (SELECT 1 FROM calendrier_2027 cal WHERE cal.email = mc.email)
+                AND NOT EXISTS (SELECT 1 FROM mailing_logs l WHERE l.email = mc.email AND l.is_test = 0)
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)
+              ORDER BY mc.id ASC'
+        )->fetchAll();
+    } elseif ($source !== '') {
+        // Ciblage par provenance — exclut les emails déjà inscrits (users)
+        $stmt = $db->prepare(
+            'SELECT mc.id, mc.club, mc.contact_name, mc.email, mc.lieu, mc.type
+               FROM mailing_contacts mc
+              WHERE mc.status = 1 AND mc.source = ?
+                AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email)
+              ORDER BY mc.id ASC'
+        );
+        $stmt->execute([$source]);
+        $contacts = $stmt->fetchAll();
+    } else {
+        $contacts = $db->query('SELECT id, club, contact_name, email, lieu, type FROM mailing_contacts WHERE status = 1 ORDER BY id ASC')->fetchAll();
+    }
+
+    // Sélection explicite du périmètre filtré côté Contacts : quand ids est fourni,
+    // les destinataires sont l'intersection de la cible campagne et des contacts
+    // cochés dans le filtre actuel (évite les envois aux contacts hors filtre).
+    $ids = array_filter(array_map('intval', (array) ($payload['ids'] ?? [])), function ($i) { return $i > 0; });
+    if (!empty($ids)) {
+        $contacts = array_values(array_filter($contacts, function ($ct) use ($ids) {
+            return in_array((int) $ct['id'], $ids, true);
+        }));
+    }
     if (empty($contacts)) {
-        sendJsonResponse(false, 'Aucun contact abonné');
+        sendJsonResponse(false, $source !== ''
+            ? 'Aucun contact abonné pour la cible « ' . $source . ' »'
+            : 'Aucun contact abonné');
     }
     if (count($contacts) > 500) {
         sendJsonResponse(false, 'Campagne refusée : plus de 500 destinataires');

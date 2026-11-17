@@ -132,6 +132,8 @@ th[data-sort] { cursor: pointer; white-space: nowrap; }
     max-width: 340px !important;
     width: 340px !important;
     white-space: nowrap !important;
+  }
+  .kpi-table-orgs td:nth-child(4) {
     font-size: 1rem;
   }
   .kpi-table-orgs .kpi-col-phone { width: 340px; }

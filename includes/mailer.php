@@ -342,6 +342,33 @@ class Mailer {
         return $this->sendHtml($to, $subject, $body, '', 'event_pending_admin');
     }
 
+    /**
+     * Notifie l'admin d'une nouvelle inscription (user, organisation ou abonné).
+     * @param string $to   Destinataire admin (CONTACT_TO_EMAIL)
+     * @param string $type 'user' | 'organization' | 'subscriber'
+     * @param array  $data ['title' => string, 'fields' => [label => value], 'admin_link' => ?string]
+     */
+    public function sendAdminRegistrationEmail(string $to, string $type, array $data): bool {
+        $subjects = [
+            'user'         => 'Nouvel utilisateur inscrit',
+            'organization' => 'Nouvelle organisation créée',
+            'subscriber'   => 'Nouvel abonné aux notifications',
+        ];
+
+        $vars = [
+            'brand' => defined('APP_NAME') ? APP_NAME : 'Partageons la Forêt',
+            'type'  => $type,
+            'data'  => $data,
+        ];
+        ob_start();
+        extract($vars, EXTR_SKIP);
+        include __DIR__ . '/../templates/emails/admin_new_registration.php';
+        $body = ob_get_clean();
+
+        $subject = ($subjects[$type] ?? $subjects['user']) . ' - ' . APP_NAME;
+        return $this->sendHtml($to, $subject, $body, '', 'admin_registration_' . $type);
+    }
+
     public function sendEventApprovedEmail(string $to, array $event): bool {
         $title = $event['title'] ?? 'Votre événement';
         $eventId = (int)($event['id'] ?? 0);

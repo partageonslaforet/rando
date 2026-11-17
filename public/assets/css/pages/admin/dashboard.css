@@ -226,12 +226,14 @@
 
 /* Zébrage : une ligne sur 2 en vert pâle — liste des contacts mailing */
 /* Appliqué sur les td : Bootstrap pose un --bs-table-bg sur chaque cellule qui masque le fond du tr */
-#section-mailing-contacts .table tbody tr:nth-child(even) td {
+#mailingTableModal .table tbody tr.zebra-odd td {
     background-color: var(--surface-green);
 }
 
-#section-mailing-contacts .table tbody tr:hover td {
-    background: color-mix(in srgb, var(--primary-color) 8%, var(--surface-green));
+#mailingTableModal .table tbody tr:hover td, 
+#calRemindModal .table tbody tr:not(.cal-remind-urgent):not(.cal-remind-critical):hover td  {
+    background: color-mix(in srgb, var(--primary-color) 70%, var(--surface-green));
+    color: white
 }
 
 .tab-content .table tbody tr:last-child td,
@@ -387,7 +389,7 @@
     border: 1px solid var(--border-green);
     border-radius: 16px;
     box-shadow: var(--shadow-md);
-    background-color: var(--border-green);
+    background-color: var(--surface);
 }
 
 .modal-header {
@@ -705,3 +707,30 @@
 
 .mailing-run-item:last-child { border-bottom: none; }
 .mailing-run-item.is-error strong { color: var(--danger-color); }
+
+/* ===== Modales admin (overlay + cartes) ===== */
+.modal-overlay       { position:fixed; inset:0; z-index:1050; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; padding:1rem; }
+.modal-overlay-top   { z-index:1060; }
+.modal-card-sm       { max-width:480px; width:100%; }
+.modal-card-md       { max-width:640px; width:100%; max-height:90vh; overflow:auto; }
+.modal-card-lg       { width:80%; max-width:80%; max-height:80%; display:flex; flex-direction:column; }
+.modal-card-xl       { width:80%; max-width:80%; height:80%; display:flex; flex-direction:column; }
+.modal-card-preview  { max-width:760px; width:100%; height:90vh; display:flex; flex-direction:column; }
+.modal-body-fill     { flex:1; min-height:0; overflow:auto; }
+.modal-body-stretch  { flex:1; min-height:0; }
+.modal-note          { font-size:.9rem; }
+.preview-frame       { border:0; width:100%; height:100%; }
+
+/* ===== Utilitaires remplaçant les styles inline ===== */
+.form-select-auto    { width:auto; }
+.col-eye             { width:32px; }
+.error-note          { max-width:320px; white-space:normal; }
+.search-input        { max-width:240px; }
+.truncate-180        { max-width:180px; }
+.truncate-220        { max-width:220px; }
+.match-progress      { width:56px; height:8px; }
+.last-sent           { font-size:.8em; }
+
+/* ===== Rappels organisateurs : seuils d'urgence ===== */
+#calRemindCard tr.cal-remind-urgent td   { background-color:orange; }
+#calRemindCard tr.cal-remind-critical td { background-color:#990047; color:#fff; }

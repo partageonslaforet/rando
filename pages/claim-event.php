@@ -295,7 +295,7 @@ $reportMail = 'mailto:rando@partageonslaforet.be?subject=' . rawurlencode($repor
 </div>
 
 <!-- Bundle Bootstrap requis pour la modal (non chargé par le composant header) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <!-- contact.js : expose la fonction globale showToast() utilisée par auth.js (sinon fallback alert() natif) -->
 <script src="/assets/js/core/contact.js"></script>
 <!-- auth.js : soumission AJAX des formulaires #loginModal / #registerModal (inclus via layouts/modals.php dans le header) -->

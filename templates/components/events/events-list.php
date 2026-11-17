@@ -196,7 +196,7 @@ if (!function_exists('render_events_list')) {
             const el = document.getElementById('events-summary');
             if (!el) return;
             const parts = buildFiltersSummaryParts();
-            if (!parts.length) { el.innerHTML = ''; return; }
+            if (!parts.length) { el.replaceChildren(); return; }
             const iconFor = (p) => {
                 if (p.type === 'period') return 'bi-calendar-event';
                 if (p.type === 'date') return 'bi-calendar3';
@@ -248,7 +248,7 @@ if (!function_exists('render_events_list')) {
                 const title = document.querySelector('.events-list-title');
                 const count = document.querySelector('.events-list-count');
 
-                container.innerHTML = '';
+                container.replaceChildren();
 
                 if (!events || events.length === 0) {
                     if (header) header.style.display = 'none';
@@ -272,17 +272,13 @@ if (!function_exists('render_events_list')) {
                 };
 
                 // Regrouper par jour (clé YYYY-MM-DD)
-                const byDate = events.reduce((acc, e) => {
-                    const key = String(e.date).split(/[T ]/)[0];
-                    (acc[key] || (acc[key] = [])).push(e);
-                    return acc;
-                }, {});
+                const byDate = Object.groupBy(events, e => String(e.date).split(/[T ]/)[0]);
 
                 // Trier les dates croissantes
                 const sortedDays = Object.keys(byDate).sort();
 
                 // Vider puis insérer sections par jour et leurs cartes
-                container.innerHTML = '';
+                container.replaceChildren();
 
                 sortedDays.forEach(dayKey => {
                     const sectionHeader = document.createElement('div');
@@ -381,7 +377,7 @@ if (!function_exists('render_events_list')) {
 
                         const catsWrap = eventElement.querySelector('.summary-card-footer .meta-categories');
                         if (catsWrap) {
-                            catsWrap.innerHTML = '';
+                            catsWrap.replaceChildren();
                             const iconFallback = {
                                 hiking: 'bi-person-walking',
                                 marche: 'bi-person-walking',
@@ -442,7 +438,7 @@ if (!function_exists('render_events_list')) {
                             nav.className = 'mt-3';
                             container.appendChild(nav);
                         }
-                        nav.innerHTML = '';
+                        nav.replaceChildren();
                         if (!pagination || !pagination.total_pages || pagination.total_pages <= 1) return;
 
                         const ul = document.createElement('ul');

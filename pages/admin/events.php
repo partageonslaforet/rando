@@ -149,7 +149,7 @@ error_log("Header chargé avec succès dans events");
 ?>
 
 <!-- Ajouter Font Awesome -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <div class="container mt-5 pt-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">

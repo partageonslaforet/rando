@@ -8,9 +8,43 @@
 window.currentFilters = window.currentFilters || {
     period: null,
     category: null,
-    search: null
+    search: null,
+    dateFilter: null
 };
 const currentFilters = window.currentFilters;
+if (!('dateFilter' in currentFilters)) currentFilters.dateFilter = null;
+
+// Plage [debut, fin] incluse pour une cle data-datefilter (bloc temporel fin)
+function dateFilterRange(key) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    switch (key) {
+        case 'weekend': {
+            // Samedi+dimanche du week-end courant (ou prochain en semaine)
+            const dow = today.getDay(); // 0=dimanche, 6=samedi
+            const sat = new Date(today);
+            if (dow === 0) sat.setDate(sat.getDate() - 1);            // dimanche → samedi veille
+            else if (dow !== 6) sat.setDate(sat.getDate() + (6 - dow)); // lun–ven → samedi prochain
+            const sun = new Date(sat);
+            sun.setDate(sun.getDate() + 1);
+            return [sat, sun];
+        }
+        case 'next3m': {
+            const end = new Date(today);
+            end.setMonth(end.getMonth() + 3);
+            return [today, end];
+        }
+        case 'year':
+            return [today, new Date(today.getFullYear(), 11, 31)];
+        default: {
+            if (typeof key === 'string' && key.startsWith('month:')) {
+                const [y, m] = key.slice(6).split('-').map(Number);
+                if (y && m) return [new Date(y, m - 1, 1), new Date(y, m, 0)]; // mois entier
+            }
+            return null;
+        }
+    }
+}
 
 // Chargement des événements depuis l'API
 async function loadEvents() {
@@ -76,6 +110,13 @@ async function filterEvents() {
             button.classList.toggle('btn-primary', isActive);
             button.classList.toggle('btn-light', !isActive);
         });
+
+        document.querySelectorAll('[data-datefilter]').forEach(button => {
+            const isActive = button.dataset.datefilter === currentFilters.dateFilter;
+            button.classList.toggle('active', isActive);
+            button.classList.toggle('btn-primary', isActive);
+            button.classList.toggle('btn-light', !isActive);
+        });
         
         // 4. Appliquer les autres filtres
         filteredEvents = filteredEvents.filter(event => applyFilters(event, currentFilters));
@@ -121,6 +162,15 @@ function applyFilters(event, filters) {
         const eventCategories = event.category_ids || (event.category_id ? [event.category_id] : []);
         const result = eventCategories.includes(parseInt(filters.category));
         if (!result) return false;
+    }
+
+    // Filtre temporel fin (bloc B) : plage de dates incluse
+    if (filters.dateFilter) {
+        const range = dateFilterRange(filters.dateFilter);
+        if (range) {
+            const day = new Date(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
+            if (day < range[0] || day > range[1]) return false;
+        }
     }
 
     if (filters.search) {
@@ -215,6 +265,28 @@ function updateCounters(allEvents) {
         button.classList.toggle('active', categoryId === currentFilters.category);
         button.classList.toggle('disabled', count === 0);
     });
+
+    // 3. Compteurs du filtre temporel fin : scope = période ∩ catégorie
+    const eventsForDateFilter = eventsInPeriod.filter(event => {
+        if (!currentFilters.category || currentFilters.category === 'all') return true;
+        const ids = event.category_ids || (event.category_id ? [event.category_id] : []);
+        return ids.includes(parseInt(currentFilters.category));
+    });
+
+    document.querySelectorAll('[data-datefilter]').forEach(button => {
+        const range = dateFilterRange(button.dataset.datefilter);
+        const count = range ? eventsForDateFilter.reduce((n, event) => {
+            const d = new Date(event.date);
+            const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+            return n + (day >= range[0] && day <= range[1] ? 1 : 0);
+        }, 0) : 0;
+        const isActive = button.dataset.datefilter === currentFilters.dateFilter;
+        const badge = button.querySelector('.badge');
+        if (badge) badge.textContent = count;
+        button.classList.toggle('active', isActive);
+        // Une pill active reste cliquable pour se désélectionner même à 0
+        button.classList.toggle('disabled', count === 0 && !isActive);
+    });
 }
 
 // Mise à jour de l'interface
@@ -243,8 +315,8 @@ async function updateUI(filteredEvents, eventsForMap) {
     if (currentFilters.category && currentFilters.category !== 'all') apiFilters.category = currentFilters.category;
     if (currentFilters.search) apiFilters.search = currentFilters.search;
 
-    // Le filtre distance n'existe pas côté API : rendu client de la liste filtrée
-    if (currentFilters.distance) {
+    // Le filtre distance et le filtre temporel fin n'existent pas côté API : rendu client de la liste filtrée
+    if (currentFilters.distance || currentFilters.dateFilter) {
         if (window.eventListFunctions && typeof window.eventListFunctions.updateEventsList === 'function') {
             window.eventListFunctions.updateEventsList(filteredEvents || []);
         }
@@ -335,6 +407,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
+    // 3bis. Écouteurs pour le filtre temporel fin (bloc B)
+    document.querySelectorAll('[data-datefilter]').forEach(button => {
+        button.addEventListener('click', async () => {
+            if (button.classList.contains('disabled')) return;
+            
+            const value = button.dataset.datefilter;
+            currentFilters.dateFilter = value === currentFilters.dateFilter ? null : value;
+            await filterEvents();
+        });
+    });
+
     // 4. Écouteurs pour la recherche
     const searchInput = document.getElementById('searchInput');
     const resetButton = document.querySelector('.reset-button');
@@ -346,9 +429,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const handleSearch = async () => {
             const term = (searchInput.value || '').trim();
             currentFilters.search = term;
-            // Forcer le filtre période "À venir" et vider la catégorie
+            // Forcer le filtre période "À venir" et vider la catégorie + le filtre temporel
             currentFilters.period = 'upcoming';
             currentFilters.category = null;
+            currentFilters.dateFilter = null;
 
             // Lance le filtrage + mise à jour UI (paginée)
             const results = await filterEvents();
@@ -421,6 +505,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentFilters.period = null;
             currentFilters.category = null;
             currentFilters.search = null;
+            currentFilters.dateFilter = null;
             
             // Définir la date sélectionnée
             currentFilters.selectedDate = day.getAttribute('data-date');

@@ -364,12 +364,36 @@ try {
 
     // Contacts de publipostage (tolérant si la table n'est pas encore déployée)
     $mailingContacts = [];
+    $mailingSources  = [];
     try {
-        $mailingContacts = $pdo->query('SELECT id, club, contact_name, email, phone, lieu, type, status FROM mailing_contacts ORDER BY club ASC, email ASC')->fetchAll();
+        $mailingContacts = $pdo->query("SELECT mc.id, mc.club, mc.contact_name, mc.email, mc.phone, mc.lieu, mc.type, mc.source, mc.status, EXISTS (SELECT 1 FROM calendrier_2027 cal WHERE cal.email = mc.email) AS in_cal2027, (SELECT MAX(l.sent_at) FROM mailing_logs l WHERE l.email = mc.email AND l.is_test = 0) AS last_sent, EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email AND u.id IN (SELECT op2.user_id FROM organizer_profiles op2 WHERE op2.user_id IS NOT NULL)) AS user_linked_match, EXISTS (SELECT 1 FROM users u WHERE u.email = mc.email) AS user_email_match, EXISTS (SELECT 1 FROM users u WHERE REPLACE(u.name, '-', ' ') = REPLACE(mc.contact_name, '-', ' ') OR REPLACE(TRIM(CONCAT_WS(' ', u.first_name, u.last_name)), '-', ' ') = REPLACE(mc.contact_name, '-', ' ')) AS user_name_match, EXISTS (SELECT 1 FROM organizer_profiles op WHERE op.email = mc.email AND op.user_id IS NOT NULL) AS orga_linked_match, EXISTS (SELECT 1 FROM organizer_profiles op WHERE op.email = mc.email) AS orga_email_match, EXISTS (SELECT 1 FROM organizer_profiles op WHERE REPLACE(op.name, '-', ' ') = REPLACE(mc.club, '-', ' ')) AS orga_name_match FROM mailing_contacts mc ORDER BY mc.club ASC, mc.email ASC")->fetchAll();
+        // Listes = appartenances : un contact peut être dans 'initiale' ET 'cal2027'
+        $mailingSources = array_values(array_unique(array_filter(array_column($mailingContacts, 'source'))));
+        sort($mailingSources);
+        foreach ($mailingContacts as &$mc) {
+            $ms = [];
+            if (!empty($mc['source'])) $ms[] = $mc['source'];
+            if (!empty($mc['in_cal2027']) && !in_array('cal2027', $ms, true)) $ms[] = 'cal2027';
+            $mc['memberships'] = $ms;
+        }
+        unset($mc);
     } catch (PDOException $e) {
         logError('pages/admin/dashboard.php', 'mailing_contacts unavailable', ['error' => $e->getMessage()]);
     }
     $mailingActiveCount = count(array_filter($mailingContacts, fn($c) => !empty($c['status'])));
+    // Le tableau rend une ligne par appartenance (initiale + cal2027 = 2 lignes) : 206 ≠ 119 contacts
+    $mailingRowCount = array_sum(array_map(
+        fn($c) => max(1, count($c['memberships'] ?? [])),
+        $mailingContacts
+    ));
+
+    // Événements calendrier 2027 à venir (bloc « Rappels organisateurs », envoi manuel)
+    $calReminders = [];
+    try {
+        $calReminders = $pdo->query("SELECT id, event_date, lieu, type, club, responsable, email, reminder_sent_at, DATEDIFF(event_date, CURDATE()) AS days_left FROM calendrier_2027 WHERE email IS NOT NULL AND email != '' AND event_date >= CURDATE() ORDER BY event_date ASC")->fetchAll();
+    } catch (PDOException $e) {
+        logError('pages/admin/dashboard.php', 'calendrier_2027 unavailable', ['error' => $e->getMessage()]);
+    }
 
     // Historique des envois (tolérant si la table n'est pas encore déployée)
     $mailingLogs = [];
@@ -381,7 +405,7 @@ try {
 
     $mailingCampaigns = [];
     try {
-        $mailingCampaigns = $pdo->query('SELECT id, subject, body, updated_at, created_at FROM mailing_campaigns ORDER BY updated_at DESC, created_at DESC')->fetchAll();
+        $mailingCampaigns = $pdo->query('SELECT id, subject, body, source, updated_at, created_at FROM mailing_campaigns ORDER BY updated_at DESC, created_at DESC')->fetchAll();
     } catch (PDOException $e) {
         logError('pages/admin/dashboard.php', 'mailing_campaigns unavailable', ['error' => $e->getMessage()]);
     }
@@ -583,6 +607,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
           <a href="#" class="nav-link nav-sub" data-target="section-sponsors-stats"><i class="bi bi-graph-up me-1"></i> Statistiques</a>
           <div class="nav-parent"><i class="bi bi-envelope me-1"></i> Mailing</div>
           <a href="#" class="nav-link nav-sub" data-target="section-mailing-contacts"><i class="bi bi-people me-1"></i> Contacts</a>
+          <a href="#" class="nav-link nav-sub" data-target="section-mailing-reminders"><i class="bi bi-bell me-1"></i> Rappels organisateurs</a>
           <a href="#" class="nav-link nav-sub" data-target="section-mailing-campaign"><i class="bi bi-send me-1"></i> Campagne</a>
           <a href="#" class="nav-link nav-sub" data-target="section-mailing-history"><i class="bi bi-clock-history me-1"></i> Historique</a>
           <a href="#" class="nav-link nav-sub" data-target="section-sent-emails"><i class="bi bi-envelope-paper me-1"></i> Emails envoyés</a>
@@ -776,7 +801,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                       <td><?= htmlspecialchars($s['name']) ?></td>
                       <td>
                         <?php if (!empty($s['link_url'])): ?>
-                          <a href="<?= htmlspecialchars($s['link_url']) ?>" target="_blank" rel="noopener" class="d-inline-block text-truncate" style="max-width:180px"><?= htmlspecialchars($s['link_url']) ?></a>
+                          <a href="<?= htmlspecialchars($s['link_url']) ?>" target="_blank" rel="noopener" class="d-inline-block text-truncate truncate-180"><?= htmlspecialchars($s['link_url']) ?></a>
                         <?php else: ?>—<?php endif; ?>
                       </td>
                       <td><?= (int)$s['position'] ?></td>
@@ -936,7 +961,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                       <td data-sort-value="<?= strtotime($click['clicked_at']) ?>"><?= htmlspecialchars(date('H:i:s', strtotime($click['clicked_at']))) ?></td>
                       <td data-sort-value="<?= htmlspecialchars($click['context'] === 'event' ? ($click['event_title'] ?? 'Événement') : 'Footer') ?>">
                         <?php if ($click['context'] === 'event' && !empty($click['event_title'])): ?>
-                          <a href="/event/<?= (int) $click['event_id'] ?>" class="d-inline-block text-truncate" style="max-width:220px"
+                          <a href="/event/<?= (int) $click['event_id'] ?>" class="d-inline-block text-truncate truncate-220"
                              title="Événement : <?= htmlspecialchars($click['event_title']) ?>">
                             <i class="bi bi-calendar-event"></i> <?= htmlspecialchars($click['event_title']) ?>
                           </a>
@@ -1002,66 +1027,105 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
 
       <!-- Section Contacts mailing -->
       <section id="section-mailing-contacts" class="d-none" data-section>
-        <div class="card mb-3">
-          <div class="card-header bg-white py-3">
-            <h5 class="mb-0"><i class="bi bi-file-earmark-spreadsheet"></i> Importer un fichier CSV</h5>
-          </div>
-          <div class="card-body">
-            <div class="d-flex gap-2 align-items-center flex-wrap">
-              <input type="file" id="mailingCsvFile" accept=".csv,text/csv" class="form-control" style="max-width:340px">
-              <button type="button" id="mailingAnalyzeBtn" class="btn btn-primary"><i class="bi bi-search"></i> Analyser</button>
-            </div>
-            <div class="form-text mt-1">Format attendu : <code>Statut;Date;Lieu;Type;Club;Responsable;Téléphone;Adresse / e-mail</code> (séparateur <code>;</code>).</div>
-
-            <div id="mailingPreview" class="d-none mt-3">
-              <div class="alert alert-info py-2" id="mailingPreviewStats"></div>
-              <div class="table-responsive" style="max-height:320px;overflow:auto">
-                <table class="table table-sm align-middle">
-                  <thead>
-                    <tr><th style="width:32px"><input type="checkbox" class="form-check-input" id="importCheckAll" checked title="Tout sélectionner / désélectionner"></th><th>Ligne</th><th>Club</th><th>Responsable</th><th>Lieu</th><th>Type</th><th>Email</th><th>Statut</th></tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-              <button type="button" id="mailingImportBtn" class="btn btn-success mt-2"><i class="bi bi-upload"></i> Importer</button>
-            </div>
+        <div class="card">
+          <div class="card-body py-3 text-center">
+            <button type="button" id="mailingOpenTable" class="btn btn-primary"><i class="bi bi-table"></i> Ouvrir le carnet de contacts</button>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0"><i class="bi bi-people"></i> Contacts (<?= count($mailingContacts) ?> — <?= (int) $mailingActiveCount ?> abonnés)</h5>
+      <!-- Modale : carnet de contacts (tableau complet) -->
+      <div id="mailingTableModal" class="d-none modal-overlay">
+        <div class="card modal-card-xl">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0"><i class="bi bi-people"></i> Contacts : <span id="mailingRowsTotal"><?= (int) $mailingRowCount ?></span> lignes (<span id="mailingUniqueCount"><?= count($mailingContacts) ?></span> emails uniques) — <span id="mailingActiveCount"><?= (int) $mailingActiveCount ?></span> sélectionnés</h5>
+            <div class="d-flex gap-2 align-items-center">
+              <button type="button" id="mailingSyncSources" class="btn btn-sm btn-outline-primary" title="Met à jour le carnet depuis les sources déclarées (mailing_sync_sources : champs modifiés + nouveaux contacts)">
+                <i class="bi bi-arrow-repeat"></i> Synchroniser sources
+              </button>
+              <button type="button" id="mailingTableClose" class="btn-close" aria-label="Fermer"></button>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-body modal-body-fill">
             <div class="table-responsive">
               <table class="table align-middle sortable-table">
                 <thead>
                   <tr>
-                    <th style="width:32px" title="Cocher pour utiliser ce contact dans l'aperçu"><i class="bi bi-eye"></i></th>
+                    <th data-sort><input type="checkbox" id="checkAllAbonne" class="form-check-input me-1" title="Tout cocher/décocher (toutes pages)">Sélection <i class="bi bi-caret-up sort-icon text-muted"></i></th>
+                    <th data-sort>Source <i class="bi bi-caret-up sort-icon text-muted"></i></th>
+                    <th class="col-eye" title="Cocher pour utiliser ce contact dans l'aperçu"><i class="bi bi-eye"></i></th>
                     <th data-sort>Club <i class="bi bi-caret-up sort-icon text-muted"></i></th>
                     <th data-sort>Responsable <i class="bi bi-caret-up sort-icon text-muted"></i></th>
                     <th data-sort>Email <i class="bi bi-caret-up sort-icon text-muted"></i></th>
-                    <th data-sort>Téléphone <i class="bi bi-caret-up sort-icon text-muted"></i></th>
+                    <th data-sort class="d-none">Téléphone <i class="bi bi-caret-up sort-icon text-muted"></i></th>
                     <th data-sort>Lieu <i class="bi bi-caret-up sort-icon text-muted"></i></th>
                     <th data-sort>Type <i class="bi bi-caret-up sort-icon text-muted"></i></th>
-                    <th data-sort><input type="checkbox" id="checkAllAbonne" class="form-check-input me-1" title="Tout cocher/décocher la page affichée">Abonné <i class="bi bi-caret-up sort-icon text-muted"></i></th>
+                    <th data-sort title="3 = inscrit lié à une fiche orga, 2 = email inscrit, 1 = nom du responsable proche d'un utilisateur">User <i class="bi bi-caret-up sort-icon text-muted"></i></th>
+                    <th data-sort title="3 = fiche orga liée à un compte, 2 = email fiche orga, 1 = nom orga proche du club">Orga <i class="bi bi-caret-up sort-icon text-muted"></i></th>
                     <th class="actions-col">Actions</th>
+                  </tr>
+                  <tr class="mailing-col-filters">
+                    <td></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="1" placeholder="Source…" aria-label="Filtrer par source"></td>
+                    <td></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="3" placeholder="Club…" aria-label="Filtrer par club"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="4" placeholder="Responsable…" aria-label="Filtrer par responsable"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="5" placeholder="Email…" aria-label="Filtrer par email"></td>
+                    <td class="d-none"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="7" placeholder="Lieu…" aria-label="Filtrer par lieu"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="8" placeholder="Type…" aria-label="Filtrer par type"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="9" placeholder="0-3" aria-label="Filtrer par compte utilisateur" title="3 = inscrit lié à une fiche orga, 2 = email inscrit, 1 = nom proche"></td>
+                    <td><input type="search" class="form-control form-control-sm col-search" data-col="10" placeholder="0-3" aria-label="Filtrer par fiche organisateur" title="3 = fiche liée à un compte, 2 = email fiche, 1 = nom proche du club"></td>
+                    <td></td>
                   </tr>
                 </thead>
                 <tbody id="mailingContactsBody">
-                  <?php foreach ($mailingContacts as $mc): ?>
-                    <tr>
-                      <td class="text-center"><input type="radio" name="previewContact" class="form-check-input preview-contact" data-id="<?= (int) $mc['id'] ?>" title="Utiliser ce contact pour l'aperçu"></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['club']) ?>"><?= htmlspecialchars($mc['club']) ?></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['contact_name'] ?? '') ?>"><?= htmlspecialchars($mc['contact_name'] ?? '—') ?></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['email']) ?>"><?= htmlspecialchars($mc['email']) ?></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['phone'] ?? '') ?>"><?= htmlspecialchars($mc['phone'] ?? '—') ?></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['lieu'] ?? '') ?>"><?= htmlspecialchars($mc['lieu'] ?? '—') ?></td>
-                      <td data-sort-value="<?= htmlspecialchars($mc['type'] ?? '') ?>"><?= htmlspecialchars($mc['type'] ?? '—') ?></td>
+                  <?php foreach ($mailingContacts as $mc):
+                      // Une ligne par appartenance : initiale + cal2027 = 2 lignes
+                      $rowSources = !empty($mc['memberships']) ? $mc['memberships'] : [''];
+                      // Correspondances : compte utilisateur (0-3) et fiche organisateur (0-3)
+                      $userLevel = 0;
+                      $userLabel = '';
+                      if (!empty($mc['user_linked_match'])) { $userLevel = 3; $userLabel = 'Utilisateur inscrit lié à une fiche organisateur'; }
+                      elseif (!empty($mc['user_email_match'])) { $userLevel = 2; $userLabel = 'Email d\'un utilisateur inscrit'; }
+                      elseif (!empty($mc['user_name_match'])) { $userLevel = 1; $userLabel = 'Nom du responsable proche d\'un utilisateur'; }
+                      $orgaLevel = 0;
+                      $orgaLabel = '';
+                      if (!empty($mc['orga_linked_match'])) { $orgaLevel = 3; $orgaLabel = 'Fiche organisateur liée à un compte'; }
+                      elseif (!empty($mc['orga_email_match'])) { $orgaLevel = 2; $orgaLabel = 'Email d\'une fiche organisateur'; }
+                      elseif (!empty($mc['orga_name_match'])) { $orgaLevel = 1; $orgaLabel = 'Nom d\'organisation proche du club'; }
+                      foreach ($rowSources as $rowSrc): ?>
+                    <tr data-sources="<?= htmlspecialchars($rowSrc) ?>" data-last-sent="<?= !empty($mc['last_sent']) ? '1' : '' ?>">
                       <td data-sort-value="<?= (int) $mc['status'] ?>">
                         <div class="form-check form-switch">
                           <input type="checkbox" class="form-check-input toggle-mailing" data-id="<?= (int) $mc['id'] ?>" <?= $mc['status'] ? 'checked' : '' ?>>
                         </div>
+                      </td>
+                      <td data-sort-value="<?= htmlspecialchars($rowSrc) ?>"><?= $rowSrc !== '' ? '<span class="badge text-bg-light border">' . htmlspecialchars($rowSrc) . '</span>' : '—' ?></td>
+                      <td class="text-center"><input type="radio" name="previewContact" class="form-check-input preview-contact" data-id="<?= (int) $mc['id'] ?>" title="Utiliser ce contact pour l'aperçu"></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['club']) ?>"><?= htmlspecialchars($mc['club']) ?></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['contact_name'] ?? '') ?>"><?= htmlspecialchars($mc['contact_name'] ?? '—') ?></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['email']) ?>"><?= htmlspecialchars($mc['email']) ?><?= !empty($mc['last_sent']) ? ' <span class="text-muted last-sent" title="Dernier envoi le ' . htmlspecialchars($mc['last_sent']) . '">✉ ' . date('d/m', strtotime($mc['last_sent'])) . '</span>' : '' ?></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['phone'] ?? '') ?>" class="d-none"><?= htmlspecialchars($mc['phone'] ?? '—') ?></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['lieu'] ?? '') ?>"><?= htmlspecialchars($mc['lieu'] ?? '—') ?></td>
+                      <td data-sort-value="<?= htmlspecialchars($mc['type'] ?? '') ?>"><?= htmlspecialchars($mc['type'] ?? '—') ?></td>
+                      <td data-sort-value="<?= $userLevel ?>">
+                        <?php if ($userLevel > 0): ?>
+                          <div class="progress match-progress" role="progressbar" title="<?= htmlspecialchars($userLabel) ?>" aria-label="<?= htmlspecialchars($userLabel) ?>">
+                            <div class="progress-bar <?= [1 => 'bg-danger', 2 => 'bg-warning', 3 => 'bg-success'][$userLevel] ?>" style="width:<?= [1 => 33, 2 => 66, 3 => 100][$userLevel] ?>%"></div>
+                          </div>
+                        <?php else: ?>
+                          <span class="text-muted">—</span>
+                        <?php endif; ?>
+                      </td>
+                      <td data-sort-value="<?= $orgaLevel ?>">
+                        <?php if ($orgaLevel > 0): ?>
+                          <div class="progress match-progress" role="progressbar" title="<?= htmlspecialchars($orgaLabel) ?>" aria-label="<?= htmlspecialchars($orgaLabel) ?>">
+                            <div class="progress-bar <?= [1 => 'bg-danger', 2 => 'bg-warning', 3 => 'bg-success'][$orgaLevel] ?>" style="width:<?= [1 => 33, 2 => 66, 3 => 100][$orgaLevel] ?>%"></div>
+                          </div>
+                        <?php else: ?>
+                          <span class="text-muted">—</span>
+                        <?php endif; ?>
                       </td>
                       <td class="actions-cell">
                         <button type="button" class="btn btn-sm btn-outline-primary email-mailing" data-id="<?= (int) $mc['id'] ?>" data-email="<?= htmlspecialchars($mc['email']) ?>" title="Envoyer un email">
@@ -1072,17 +1136,118 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                         </button>
                       </td>
                     </tr>
-                  <?php endforeach; ?>
+                  <?php endforeach; endforeach; ?>
                   <?php if (empty($mailingContacts)): ?>
-                    <tr><td colspan="9" class="text-center text-muted py-4">Aucun contact — importez un CSV ci-dessus.</td></tr>
+                    <tr><td colspan="12" class="text-center text-muted py-4">Aucun contact — importez un CSV ci-dessus.</td></tr>
                   <?php endif; ?>
                 </tbody>
               </table>
             </div>
-            <nav id="mailingContactsPager" class="mt-2" aria-label="Pagination des contacts"></nav>
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <label for="mailingSourceFilter" class="form-label mb-0 small text-muted">Liste</label>
+              <select id="mailingSourceFilter" class="form-select form-select-sm form-select-auto">
+                <option value="" selected>Toutes</option>
+                <?php foreach (array_unique(array_merge($mailingSources, ['cal2027'])) as $ms): ?>
+                  <option value="<?= htmlspecialchars($ms) ?>"><?= htmlspecialchars($ms) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <label for="mailingSentFilter" class="form-label mb-0 small text-muted">Envoi</label>
+              <select id="mailingSentFilter" class="form-select form-select-sm form-select-auto">
+                <option value="" selected>Tous</option>
+                <option value="never">Jamais contactés</option>
+                <option value="sent">Déjà contactés</option>
+              </select>
+              <label for="mailingPageSize" class="form-label mb-0 small text-muted">Par page</label>
+              <select id="mailingPageSize" class="form-select form-select-sm form-select-auto">
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+              </select>
+              <nav id="mailingContactsPager" class="flex-grow-1" aria-label="Pagination des contacts"></nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Rappels organisateurs : événements calendrier 2027 à venir (envoi manuel) -->
+      <section id="section-mailing-reminders" class="d-none" data-section>
+        <div class="card">
+          <div class="card-body py-3 text-center">
+            <button type="button" id="calRemindOpen" class="btn btn-primary"><i class="bi bi-table"></i> Ouvrir les rappels</button>
           </div>
         </div>
       </section>
+
+      <!-- Modale : rappels organisateurs -->
+      <div id="calRemindModal" class="d-none modal-overlay">
+        <div class="card modal-card-lg" id="calRemindCard">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0"><i class="bi bi-bell"></i> Rappels organisateurs — calendrier 2027 <span class="text-muted fw-normal">(<?= count($calReminders) ?> événement<?= count($calReminders) > 1 ? 's' : '' ?> à venir)</span></h5>
+            <button type="button" class="btn-close" aria-label="Fermer"></button>
+          </div>
+          <div class="card-body modal-body-fill">
+            <?php if (empty($calReminders)): ?>
+              <p class="text-muted mb-0">Aucun événement à venir dans le calendrier 2027.</p>
+            <?php else: ?>
+              <div class="row g-2 mb-3 align-items-end">
+                <div class="col-lg-5">
+                  <label for="calRemindCampaign" class="form-label fw-semibold small">Campagne</label>
+                  <select id="calRemindCampaign" class="form-select form-select-sm">
+                    <option value="">— choisir une campagne —</option>
+                    <?php foreach ($mailingCampaigns as $cp): ?>
+                      <option value="<?= (int) $cp['id'] ?>"><?= htmlspecialchars($cp['subject']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="col-lg-7">
+                  <div class="form-text mt-0">L'objet et le message sont repris de la campagne choisie. Placeholders disponibles : <code>{contact}</code> <code>{club}</code> <code>{lieu}</code> <code>{type}</code> <code>{event_date}</code></div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" id="calRemindAll" class="form-check-input" title="Tout cocher/décocher"></th>
+                      <th>Date</th>
+                      <th>J-?</th>
+                      <th>Lieu</th>
+                      <th>Type</th>
+                      <th>Club</th>
+                      <th>Responsable</th>
+                      <th>Email</th>
+                      <th>Rappel</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <?php foreach ($calReminders as $ce): ?>
+                      <?php $ceClass = $ce['days_left'] < 40 ? 'cal-remind-critical' : ($ce['days_left'] < 50 ? 'cal-remind-urgent' : ''); ?>
+                      <tr class="<?= $ceClass ?>">
+                        <td><input type="checkbox" class="form-check-input cal-remind-cb" data-id="<?= (int) $ce['id'] ?>" <?= ($ce['days_left'] <= 45 && empty($ce['reminder_sent_at'])) ? 'checked' : '' ?>></td>
+                        <td class="text-nowrap"><?= htmlspecialchars(date('d/m/Y', strtotime($ce['event_date']))) ?></td>
+                        <td class="text-nowrap">J-<?= (int) $ce['days_left'] ?></td>
+                        <td><?= htmlspecialchars($ce['lieu'] ?? '—') ?></td>
+                        <td><?= htmlspecialchars($ce['type'] ?? '—') ?></td>
+                        <td><?= htmlspecialchars($ce['club'] ?? '—') ?></td>
+                        <td><?= htmlspecialchars($ce['responsable'] ?? '—') ?></td>
+                        <td class="text-nowrap"><?= htmlspecialchars($ce['email']) ?></td>
+                        <td class="rappel-cell"><?= !empty($ce['reminder_sent_at']) ? '<span class="badge bg-success" title="' . htmlspecialchars($ce['reminder_sent_at']) . '">✉ ' . date('d/m', strtotime($ce['reminder_sent_at'])) . '</span>' : '<span class="text-muted">—</span>' ?></td>
+                        <td><button type="button" class="btn btn-sm btn-outline-success cal-remind-one" data-id="<?= (int) $ce['id'] ?>" title="Envoyer le rappel à cet organisateur"><i class="bi bi-send"></i></button></td>
+                      </tr>
+                    <?php endforeach; ?>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-3">
+                <button type="button" id="calRemindSend" class="btn btn-sm btn-success"><i class="bi bi-send"></i> Envoyer aux sélectionnés (<span id="calRemindCount">0</span>)</button>
+                <span class="text-muted small">Pré-cochés : événements à J-45 ou moins, pas encore rappelés.</span>
+              </div>
+              <div id="calRemindResult" class="alert d-none mt-3 mb-0"></div>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
 
       <!-- Section Campagne mailing -->
       <section id="section-mailing-campaign" class="d-none" data-section>
@@ -1098,10 +1263,10 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                 <ul class="list-group">
                   <?php foreach ($mailingCampaigns as $cp): ?>
                     <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
-                      <span class="text-truncate"><?= htmlspecialchars($cp['subject']) ?></span>
+                      <span class="text-truncate"><?= htmlspecialchars($cp['subject']) ?><?= !empty($cp['source']) ? ' <span class="badge text-bg-light border ms-1">' . htmlspecialchars($cp['source']) . '</span>' : '' ?></span>
                       <span class="btn-group btn-group-sm flex-shrink-0">
                         <button type="button" class="btn btn-outline-secondary campaign-edit" data-id="<?= (int) $cp['id'] ?>" title="Charger pour modifier"><i class="bi bi-pencil"></i></button>
-                        <button type="button" class="btn btn-outline-success campaign-send" data-id="<?= (int) $cp['id'] ?>" title="Envoyer à tous les abonnés"><i class="bi bi-send"></i></button>
+                        <button type="button" class="btn btn-outline-success campaign-send" data-id="<?= (int) $cp['id'] ?>" title="Envoyer à la cible"><i class="bi bi-send"></i></button>
                         <button type="button" class="btn btn-outline-danger campaign-delete" data-id="<?= (int) $cp['id'] ?>" title="Supprimer"><i class="bi bi-trash"></i></button>
                       </span>
                     </li>
@@ -1162,13 +1327,16 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
           <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
             <h5 class="mb-0"><i class="bi bi-envelope-paper"></i> Emails envoyés <?= !empty($sentEmails) ? '(' . count($sentEmails) . ')' : '' ?></h5>
             <div class="d-flex gap-2">
-              <select id="sentEmailsTypeFilter" class="form-select form-select-sm" style="width:auto">
+              <button type="button" id="sentEmailsFailBtn" class="btn btn-sm btn-outline-danger" title="N'afficher que les envois en échec">
+                <i class="bi bi-x-octagon"></i> Échecs
+              </button>
+              <select id="sentEmailsTypeFilter" class="form-select form-select-sm form-select-auto">
                 <option value="">Tous les types</option>
                 <?php foreach (array_unique(array_column($sentEmails, 'type')) as $t): ?>
                   <option value="<?= htmlspecialchars($t) ?>"><?= htmlspecialchars($t) ?></option>
                 <?php endforeach; ?>
               </select>
-              <input type="search" id="sentEmailsSearch" class="form-control form-control-sm" placeholder="Destinataire ou objet…" style="max-width:240px">
+              <input type="search" id="sentEmailsSearch" class="form-control form-control-sm search-input" placeholder="Destinataire ou objet…">
             </div>
           </div>
           <div class="card-body">
@@ -1186,6 +1354,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                 <tbody>
                   <?php foreach ($sentEmails as $m): ?>
                     <tr data-type="<?= htmlspecialchars($m['type']) ?>"
+                        data-mail-status="<?= htmlspecialchars($m['status'] ?? '') ?>"
                         data-search="<?= htmlspecialchars(mb_strtolower(($m['recipient'] ?? '') . ' ' . ($m['subject'] ?? ''))) ?>">
                       <td class="text-nowrap text-muted" data-sort-value="<?= strtotime($m['sent_at']) ?>"><?= htmlspecialchars(date('d/m/Y H:i', strtotime($m['sent_at']))) ?></td>
                       <td data-sort-value="<?= htmlspecialchars($m['recipient']) ?>"><?= htmlspecialchars($m['recipient']) ?></td>
@@ -1196,6 +1365,9 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                           <span class="badge bg-success">Envoyé</span>
                         <?php else: ?>
                           <span class="badge bg-danger" title="<?= htmlspecialchars($m['error'] ?? 'Échec') ?>">Échec</span>
+                          <?php if (!empty($m['error'])): ?>
+                            <div class="small text-danger mt-1 error-note"><?= htmlspecialchars($m['error']) ?></div>
+                          <?php endif; ?>
                         <?php endif; ?>
                       </td>
                     </tr>
@@ -1211,15 +1383,16 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
       </section>
 
       <!-- Modale : confirmation d'envoi d'une campagne -->
-      <div id="mailingSendModal" class="d-none" style="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:1rem">
-        <div class="card" style="max-width:480px;width:100%">
+      <div id="mailingSendModal" class="d-none modal-overlay">
+        <div class="card modal-card-sm">
           <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-send"></i> Envoyer la campagne</h5>
             <button type="button" id="mailingSendClose" class="btn-close" aria-label="Fermer"></button>
           </div>
           <div class="card-body">
-            <p class="mb-2">Vous allez envoyer l'email <strong id="mailingSendSubject"></strong> à <strong><span id="mailingSendCount">0</span> abonné(s)</strong>.</p>
-            <p class="text-muted mb-0" style="font-size:.9rem">Chaque destinataire recevra un email personnalisé ({club}, {contact}, {lieu}, {type}). Un délai de 0,5 s est appliqué entre les envois.</p>
+            <p class="mb-2">Vous allez envoyer l'email <strong id="mailingSendSubject"></strong> à <strong><span id="mailingSendCount">0</span> contact(s)</strong>.</p>
+            <p id="mailingSendScope" class="d-none mb-2 text-warning-emphasis modal-note"></p>
+            <p class="text-muted mb-0 modal-note">Chaque destinataire recevra un email personnalisé ({club}, {contact}, {lieu}, {type}). Un délai de 0,5 s est appliqué entre les envois.</p>
           </div>
           <div class="card-footer bg-white py-3 d-flex justify-content-end gap-2">
             <button type="button" id="mailingSendCancel" class="btn btn-outline-secondary">Annuler</button>
@@ -1228,9 +1401,42 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
         </div>
       </div>
 
+      <!-- Modale : confirmation générique (synchronisation, etc.) -->
+      <div id="mailingConfirmModal" class="d-none modal-overlay">
+        <div class="card modal-card-sm">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0" id="mailingConfirmTitle"></h5>
+            <button type="button" id="mailingConfirmClose" class="btn-close" aria-label="Fermer"></button>
+          </div>
+          <div class="card-body">
+            <p class="mb-0" id="mailingConfirmMessage"></p>
+          </div>
+          <div class="card-footer bg-white py-3 d-flex justify-content-end gap-2">
+            <button type="button" id="mailingConfirmCancel" class="btn btn-outline-secondary">Annuler</button>
+            <button type="button" id="mailingConfirmOk" class="btn btn-primary">Confirmer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modale : message d'information (résultat de synchro, erreurs) -->
+      <div id="mailingInfoModal" class="d-none modal-overlay">
+        <div class="card modal-card-sm">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0" id="mailingInfoTitle"></h5>
+            <button type="button" id="mailingInfoClose" class="btn-close" aria-label="Fermer"></button>
+          </div>
+          <div class="card-body">
+            <div id="mailingInfoBody" class="small mb-0"></div>
+          </div>
+          <div class="card-footer bg-white py-3 d-flex justify-content-end">
+            <button type="button" id="mailingInfoOk" class="btn btn-primary">OK</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Modale : envoi d'email à un contact -->
-      <div id="contactMailModal" class="d-none" style="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:1rem">
-        <div class="card" style="max-width:640px;width:100%;max-height:90vh;overflow:auto">
+      <div id="contactMailModal" class="d-none modal-overlay">
+        <div class="card modal-card-md">
           <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-envelope"></i> Email à <span id="contactMailTo"></span></h5>
             <button type="button" id="contactMailClose" class="btn-close" aria-label="Fermer"></button>
@@ -1263,8 +1469,8 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
       </div>
 
       <!-- Modale : nouvelle campagne -->
-      <div id="campaignModal" class="d-none" style="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:1rem">
-        <div class="card" style="max-width:640px;width:100%;max-height:90vh;overflow:auto">
+      <div id="campaignModal" class="d-none modal-overlay">
+        <div class="card modal-card-md">
           <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-envelope-paper"></i> <span id="campaignModalTitle">Nouvelle campagne</span></h5>
             <button type="button" id="campaignModalClose" class="btn-close" aria-label="Fermer"></button>
@@ -1279,6 +1485,16 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
               <label for="campaignModalBody" class="form-label fw-semibold">Message</label>
               <textarea id="campaignModalBody" class="form-control" rows="8"></textarea>
               <div class="form-text">Placeholders : <code>{club}</code> <code>{contact}</code> <code>{lieu}</code> <code>{type}</code></div>
+            </div>
+            <div class="mb-3">
+              <label for="campaignModalSource" class="form-label fw-semibold">Cible</label>
+              <select id="campaignModalSource" class="form-select">
+                <option value="">Tous les contacts</option>
+                <?php foreach ($mailingSources as $ms): ?>
+                  <option value="<?= htmlspecialchars($ms) ?>"><?= htmlspecialchars($ms) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="form-text">Restreindre l'envoi à une provenance (ex. <code>cal2027</code> = emails du calendrier 2027). Les inscrits du site sont exclus.</div>
             </div>
             <div class="row g-2 align-items-end mb-3">
               <div class="col-md-7">
@@ -1300,14 +1516,14 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
       </div>
 
       <!-- Modale : aperçu de l'email rendu (iframe) -->
-      <div id="mailingPreviewModal" class="d-none" style="position:fixed;inset:0;z-index:1060;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:1rem">
-        <div class="card" style="max-width:760px;width:100%;height:90vh;display:flex;flex-direction:column">
+      <div id="mailingPreviewModal" class="d-none modal-overlay modal-overlay-top">
+        <div class="card modal-card-preview">
           <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-eye"></i> Aperçu de l'email <span id="mailingPreviewInfo" class="text-muted fs-6 fw-normal ms-2"></span></h5>
             <button type="button" id="mailingPreviewClose" class="btn-close" aria-label="Fermer"></button>
           </div>
-          <div class="card-body p-0" style="flex:1;min-height:0">
-            <iframe id="mailingPreviewFrame" title="Aperçu email" style="border:0;width:100%;height:100%"></iframe>
+          <div class="card-body p-0 modal-body-stretch">
+            <iframe id="mailingPreviewFrame" title="Aperçu email" class="preview-frame"></iframe>
           </div>
         </div>
       </div>
@@ -1665,7 +1881,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js" integrity="sha384-vxc713BCZYoMxC6DlBK6K4M+gLAS8+63q7TtgB2+KZVn8GNafLKZCJ7Wk2S6ZEl1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="/assets/js/admin/categories.js"></script>
     <script src="/assets/js/admin/sponsors.js"></script>
     <script src="/assets/js/admin/sponsor-stats.js"></script>
@@ -1675,7 +1891,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
       window.MAILING_ACTIVE_COUNT = <?= (int) $mailingActiveCount ?>;
     </script>
     <script src="/assets/js/admin/mailing.js?v=<?= filemtime(__DIR__ . '/../../public/assets/js/admin/mailing.js') ?>"></script>
-    <script src="/assets/js/admin/admin-dashboard.js?v=2"></script>
+    <script src="/assets/js/admin/admin-dashboard.js?v=<?= filemtime(__DIR__ . '/../../public/assets/js/admin/admin-dashboard.js') ?>"></script>
     <script src="/assets/js/admin/dashboard-stats.js"></script>
     <script src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
     <script src="/assets/js/admin/dashboard-kpis.js"></script>
@@ -1743,4 +1959,5 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
     </script>
 
 </div>
+    <?php include __DIR__ . '/../../templates/layouts/footer.php'; ?>
     <?php include __DIR__ . '/../../templates/layouts/footer.php'; ?>

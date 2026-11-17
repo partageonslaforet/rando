@@ -32,7 +32,7 @@ require_once __DIR__ . '/../../includes/csrf.php'; ?>
                     <div class="mb-3">
                         <label for="password" class="form-label">Mot de passe</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="password" name="password" required minlength="8" placeholder="8 caractères minimum">
+                            <input type="password" class="form-control" id="password" name="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
                             <button class="btn toggle-password" type="button" data-target="password" aria-label="Afficher le mot de passe">
                                 <i class="bi bi-eye"></i>
                             </button>
@@ -42,7 +42,7 @@ require_once __DIR__ . '/../../includes/csrf.php'; ?>
                     <div class="mb-3">
                         <label for="password_confirm" class="form-label">Confirmer le mot de passe</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="password_confirm" name="password_confirm" required minlength="8">
+                            <input type="password" class="form-control" id="password_confirm" name="password_confirm" autocomplete="new-password" required minlength="8">
                             <button class="btn toggle-password" type="button" data-target="password_confirm" aria-label="Afficher le mot de passe">
                                 <i class="bi bi-eye"></i>
                             </button>

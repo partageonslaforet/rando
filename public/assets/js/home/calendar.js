@@ -75,14 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
     
             // Grouper les événements par date
-            const eventsByDate = events.reduce((acc, event) => {
-                const date = event.date.split(' ')[0];
-                if (!acc[date]) {
-                    acc[date] = [];
-                }
-                acc[date].push(event);
-                return acc;
-            }, {});
+            const eventsByDate = Object.groupBy(events, event => event.date.split(' ')[0]);
     
     
             // Créer les événements du calendrier avec les badges groupés

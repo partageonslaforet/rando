@@ -38,7 +38,7 @@ if (strpos($_SERVER['REQUEST_URI'] ?? '', 'reset-password.php') !== false) {
                     <div class="mb-3">
                         <label for="resetPassword" class="form-label">Nouveau mot de passe</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="resetPassword" name="password" required minlength="8" placeholder="8 caractères minimum">
+                            <input type="password" class="form-control" id="resetPassword" name="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
                             <button class="btn toggle-password" type="button" data-target="resetPassword" aria-label="Afficher le mot de passe">
                                 <i class="bi bi-eye"></i>
                             </button>
@@ -48,7 +48,7 @@ if (strpos($_SERVER['REQUEST_URI'] ?? '', 'reset-password.php') !== false) {
                     <div class="mb-3">
                         <label for="resetPasswordConfirm" class="form-label">Confirmer</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="resetPasswordConfirm" name="password_confirm" required minlength="8">
+                            <input type="password" class="form-control" id="resetPasswordConfirm" name="password_confirm" autocomplete="new-password" required minlength="8">
                             <button class="btn toggle-password" type="button" data-target="resetPasswordConfirm" aria-label="Afficher le mot de passe">
                                 <i class="bi bi-eye"></i>
                             </button>

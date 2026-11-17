@@ -27,6 +27,7 @@ try {
 include __DIR__ . '/components/hero-section/hero-section.php';
 include __DIR__ . '/components/filters/temporal.php';
 include __DIR__ . '/components/filters/categories.php';
+include __DIR__ . '/components/filters/date-filter.php';
 include __DIR__ . '/components/filters/distance.php';
 include __DIR__ . '/components/calendar/calendar.php';
 include __DIR__ . '/components/map/leaflet-map.php';
@@ -50,6 +51,9 @@ include __DIR__ . '/components/sponsors/sponsor-strip.php';
                     render_temporal_filters($pdo);
                     render_category_filters($pdo);
                     ?>
+                </div>
+                <div class="filters">
+                    <?php render_date_filters(); ?>
                 </div>
                 <div class="filters">
                     <?php render_distance_filter(); ?>

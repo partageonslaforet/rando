@@ -28,7 +28,7 @@ require_once __DIR__ . '/../../includes/csrf.php'; ?>
                     <div class="mb-3">
                         <label for="loginPassword" class="form-label">Mot de passe</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="loginPassword" name="password" required placeholder="••••••••">
+                            <input type="password" class="form-control" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••">
                             <button class="btn toggle-password" type="button" data-target="loginPassword" aria-label="Afficher le mot de passe">
                                 <i class="bi bi-eye"></i>
                             </button>

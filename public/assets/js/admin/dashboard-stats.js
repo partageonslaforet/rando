@@ -54,7 +54,7 @@
 
   function sortRows(rows, field, asc) {
     const dir = asc ? 1 : -1;
-    return rows.slice().sort(function (a, b) {
+    return rows.toSorted(function (a, b) {
       return dir * compareValues(a[field], b[field]);
     });
   }
@@ -351,7 +351,7 @@
     ipDetailHtml = '';
     body.innerHTML = '<div class="text-center py-4"><div class="spinner-border" role="status"><span class="visually-hidden">Chargement...</span></div></div>';
     const footer = document.getElementById('statsModalFooter');
-    if (footer) footer.innerHTML = '';
+    if (footer) footer.replaceChildren();
 
     try {
       const url = '/api/admin/stats-detail.php?type=' + encodeURIComponent(type)

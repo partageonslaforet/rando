@@ -357,16 +357,31 @@ function openRejectModal(eventId) {
     modal.show();
 }
 
-// Ouvrir l'éditeur direct sans créer de brouillon
-function editViaModal(eventId) {
+// Éditer l'événement via un brouillon (formulaire moderne, même flux que les utilisateurs)
+async function editViaModal(eventId) {
     try { sessionStorage.setItem('adminEdit','1'); } catch(_) {}
-    window.location.href = `/templates/events/edit-event.php?id=${encodeURIComponent(eventId)}`;
+    try {
+        const res = await fetch('/api/events/create_draft_from_event.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event_id: eventId })
+        });
+        const data = await res.json();
+        if (data && data.success && data.draft_id) {
+            window.location.href = '/?create=1&draft_id=' + encodeURIComponent(data.draft_id);
+        } else {
+            alert((data && data.message) || 'Impossible de préparer la modification.');
+        }
+    } catch (e) {
+        console.error('[view_event] Erreur create_draft_from_event:', e);
+        alert('Erreur réseau lors de la préparation de la modification.');
+    }
 }
 </script>
 
 <!-- Scripts d'affichage de l'événement (carte, traces GPX) -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js" integrity="sha384-FlFKgUqOEwuywgVc0+0QrDWcRsIzuyedLe+yUpC1jG4WgtdhJGvWf9mKm6GShpJv" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/assets/js/events/event-display.js?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/js/events/event-display.js') ?: 1 ?>"></script>
 
 <!-- Modale de confirmation & Toasts -->

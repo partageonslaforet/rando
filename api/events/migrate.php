@@ -37,8 +37,6 @@ function out(string $msg, array $ctx = []): void {
     }
     if (function_exists('logError')) {
         logError('migrate', $msg, $ctx);
-    } else {
-        error_log('migrate: ' . $msg . ' ' . json_encode($ctx));
     }
 }
 

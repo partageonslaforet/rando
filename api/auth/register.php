@@ -171,6 +171,21 @@ try {
 
         if ($autoVerified) {
             $db->commit();
+            // Notification admin : nouvel utilisateur (best-effort)
+            try {
+                require_once __DIR__ . '/../../includes/mailer.php';
+                $adminTo = defined('CONTACT_TO_EMAIL') ? CONTACT_TO_EMAIL : 'rando@partageonslaforet.be';
+                (new Mailer())->sendAdminRegistrationEmail($adminTo, 'user', [
+                    'title' => $input['name'],
+                    'fields' => [
+                        'Nom' => $input['name'],
+                        'Email' => $input['email'],
+                        'Inscription via lien de revendication' => 'oui',
+                    ],
+                ]);
+            } catch (\Throwable $e) {
+                logError('api/auth/register.php', 'Notif admin nouvel utilisateur echouee', ['error' => $e->getMessage(), 'user_id' => $userId]);
+            }
             claimAutoLogin($userId, $input['email']);
             echo json_encode([
                 'success' => true,
@@ -198,6 +213,21 @@ try {
         $mailer = new Mailer();
         $mailSent = $mailer->sendVerificationEmail($input['email'], $input['name'], $token, $claimToken);
         logError('api/auth/register.php', 'Resultat envoi mail verification', ['sent' => $mailSent, 'email' => $input['email']]);
+
+        // Notification admin : nouvel utilisateur (best-effort)
+        try {
+            $adminTo = defined('CONTACT_TO_EMAIL') ? CONTACT_TO_EMAIL : 'rando@partageonslaforet.be';
+            $mailer->sendAdminRegistrationEmail($adminTo, 'user', [
+                'title' => $input['name'],
+                'fields' => [
+                    'Nom' => $input['name'],
+                    'Email' => $input['email'],
+                    'Inscription via lien de revendication' => 'non',
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            logError('api/auth/register.php', 'Notif admin nouvel utilisateur echouee', ['error' => $e->getMessage(), 'user_id' => $userId]);
+        }
 
     } catch (PDOException $e) {
         $db->rollBack();

@@ -162,10 +162,14 @@ try {
         if ($routes) {
             $parIns = $db->prepare('INSERT INTO draft_parcours (event_id, name, category_id, distance, elevation_gain, description, gpx_file, gpx_downloadable, price, registration_opens, registration_closes, departure_time, departure_flexible) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
             foreach ($routes as $r) {
+                // Fallback : hériter de la catégorie de l'événement si le parcours n'en a pas
+                $routeCat = isset($r['category_id']) && $r['category_id'] !== null
+                    ? (int)$r['category_id']
+                    : (!empty($event['category_id']) ? (int)$event['category_id'] : null);
                 $parIns->execute([
                     $draftId,
                     $r['name'] ?? null,
-                    isset($r['category_id']) ? (int)$r['category_id'] : null,
+                    $routeCat,
                     $r['distance'] ?? null,
                     $r['elevation_gain'] ?? null,
                     $r['description'] ?? null,

@@ -52,6 +52,33 @@ try {
         $logoPath = $organizerProfile->uploadLogo($_FILES['logo'], $result);
     }
 
+    // Notification admin : nouvelle organisation (création uniquement, best-effort)
+    if ($profile_id === null) {
+        try {
+            require_once __DIR__ . '/../../includes/mailer.php';
+            require_once __DIR__ . '/../../logs/error.log.php';
+            $userEmail = $_SESSION['user']['email'] ?? ($_SESSION['user_email'] ?? null);
+            $adminTo = defined('CONTACT_TO_EMAIL') ? CONTACT_TO_EMAIL : 'rando@partageonslaforet.be';
+            $adminLink = defined('APP_URL') ? rtrim(APP_URL, '/') . '/pages/admin/dashboard.php' : '';
+            (new Mailer())->sendAdminRegistrationEmail($adminTo, 'organization', [
+                'title' => $profileData['name'],
+                'fields' => array_filter([
+                    'Nom' => $profileData['name'],
+                    'Email contact' => $profileData['email'],
+                    'Téléphone' => $profileData['phone'],
+                    'Site web' => $profileData['website'],
+                    'Adresse' => $profileData['address'],
+                    'Compte utilisateur' => $userEmail,
+                ]),
+                'admin_link' => $adminLink,
+            ]);
+        } catch (\Throwable $e) {
+            if (function_exists('logError')) {
+                logError('api/organization-profil/update_profile.php', 'Notif admin nouvelle organisation echouee', ['error' => $e->getMessage()]);
+            }
+        }
+    }
+
     // Invalider le cache de la pastille header : l'utilisateur a désormais un profil
     $_SESSION['has_organizer_profile'] = true;
 

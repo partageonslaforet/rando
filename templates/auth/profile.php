@@ -133,7 +133,7 @@ include '../../templates/layouts/header.php';
                     </div>
                     <div class="mb-3">
                         <label for="editPassword" class="form-label">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
-                        <input type="password" class="form-control" id="editPassword" name="password" minlength="8">
+                        <input type="password" class="form-control" id="editPassword" name="password" autocomplete="new-password" minlength="8">
                     </div>
                 </div>
                 <div class="modal-footer">
