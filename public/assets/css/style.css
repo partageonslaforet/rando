@@ -1,5 +1,14 @@
 /* Variables globales et styles de base du site. */
 
+/* font-display: swap pour bootstrap-icons (le CSS du CDN ne le définit pas ;
+   style.css étant chargé après, cette déclaration @font-face l'emporte) */
+@font-face {
+    font-family: "bootstrap-icons";
+    src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/fonts/bootstrap-icons.woff2?7141511ac37f13e1a387fb9fc6646256") format("woff2"),
+         url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/fonts/bootstrap-icons.woff?7141511ac37f13e1a387fb9fc6646256") format("woff");
+    font-display: swap;
+}
+
 /* ---- Utilitaires globaux ---- */
 /* État initial masqué (le JS affiche via style.display, qui prime) */
 .is-hidden { display: none; }
@@ -13,13 +22,16 @@
 
 :root {
     /* ── Charte : vert forêt = marque ── */
-    --primary-color: #3A8A3D;
+    --primary-color: #2F7A33; /* WCAG AA : couleur unie obligatoire (utilisée en color:), le dégradé = --primary-color-background */
     --primary-hover: #2d6c2f;
     --primary-color-background: linear-gradient(90deg, rgba(46, 107, 56, 0.95), rgba(78, 152, 89, 0.85));
     
     /* ── Danger : magenta ── */
     --danger-color: #990047;
     --danger-hover: #7d003a;
+
+    /* ── Secondaire : magenta dégradé ── */
+    --secondary-color-background: linear-gradient(90deg, rgba(153, 0, 71, 0.95), rgba(185, 45, 104, 0.85));
 
     /* ── Vert foncé : titres / textes de marque ── */
     --green-dark: #2c3e2d;
@@ -36,7 +48,7 @@
 
     /* ── Neutres ── */
     --text-color: #333;
-    --text-muted: #6c757d;
+    --text-muted: #616a72; /* WCAG AA : 4,5:1+ sur fonds clairs (était #6c757d, 3,9:1 sur teinte) */
     --gray-dark: #444;
     --gray-light: #adb5bd;
     --light-text: #fff;
@@ -231,7 +243,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: color-mix(in srgb, #000 50%, transparent);
+    background: color-mix(in srgb, #000 30%, transparent);
 }
 
 .hero-content {
@@ -295,7 +307,7 @@ body {
 
 .hero-search-container .btn {
     border-radius: 10px;
-    background-color: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
     border: none;
     transition: all 0.3s ease;
@@ -304,7 +316,7 @@ body {
 }
 
 .hero-search-container .btn:hover {
-    background-color: var(--primary-color);
+    background: var(--primary-color-background);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px color-mix(in srgb, #000 15%, transparent);
 }
@@ -1229,7 +1241,7 @@ body.dark-theme .hero-search-container .form-control::placeholder {
     display: block !important;
     margin: 1rem auto !important;
     min-width: 200px !important;
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border: none !important;
     color: var(--light-text) !important;
 }
@@ -1388,7 +1400,7 @@ body.dark-theme .modal a:hover {
 
 /* Login button in navbar */
 .navbar .nav-item a[href="#"][data-bs-target="#loginModal"] {
-    /*background-color: var(--primary-color);*/
+    /*background: var(--primary-color-background);*/
     border-radius: 10px;
     padding: 0.5rem 1rem;
     color: var(--light-text) !important;
@@ -1754,4 +1766,39 @@ body.dark-theme .calendar-container {
 
 .form-check-label, .form-label {
     color: var(--green-dark);
+}
+
+/* Bouton vert dégradé — classe utilitaire pour les nouveaux boutons */
+.btn-primary-gradient {
+    background: var(--primary-color-background) !important;
+}
+
+/* Rappel d'abonnement : CTA dégradé avec texte clair */
+#subscribeReminderModal .btn-primary-gradient {
+    color: var(--light-text);
+    border: none;
+}
+
+/* Kill-switch « Notifs abonnés » (admin) : vert Valider si ON, rouge Refuser si OFF */
+#subscriberNotifToggle.btn-success {
+    background: var(--primary-color-background);
+    border-color: var(--primary-color);
+    color: var(--light-text);
+}
+#subscriberNotifToggle.btn-success:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--light-text);
+}
+#subscriberNotifToggle.btn-danger {
+    background: var(--secondary-color-background);
+    border-color: var(--danger-color);
+    color: var(--light-text);
+    border-radius: 15px;
+}
+#subscriberNotifToggle.btn-danger:hover {
+    background: var(--secondary-color-background);
+    border-color: var(--danger-color);
+    color: var(--light-text);
+    border-radius: 15px;
 }

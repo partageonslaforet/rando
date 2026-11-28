@@ -293,6 +293,13 @@ async function handleMainImageUpload(event) {
             throw new Error(result.message || 'Erreur lors de l\'upload');
         }
 
+        // Le fichier a été envoyé mais le serveur ne l'a pas enregistré :
+        // avertir au lieu de faire croire que tout s'est bien passé.
+        if (!result.mainImage) {
+            console.warn('[mainImage] fichier envoyé mais ignoré côté serveur');
+            showToast('L\'image de couverture n\'a pas pu être enregistrée — probablement trop lourde pour le serveur.', 'warning');
+        }
+
         updateDraftId(result.draftId);
         updateMainImagePreview(result);
         updateSecondaryImagesPreview(result);
@@ -307,7 +314,7 @@ async function handleMainImageUpload(event) {
         }
 
     } catch (error) {
-        console.error('❌ Erreur:', error);
+        console.error('[mainImage] échec upload:', error);
         showToast(error.message || 'Erreur lors de l\'upload de l\'image', 'error');
     }
 }
@@ -351,6 +358,13 @@ async function handleSecondaryImagesUpload(event) {
         const result = await response.json();
         if (!result.success) {
             throw new Error(result.message || 'Erreur lors de l\'upload');
+        }
+
+        // Le serveur peut rejeter silencieusement des fichiers (limite PHP) :
+        // avertir si moins d'images enregistrées que de fichiers envoyés.
+        if ((result.secondaryImages || []).length < files.length) {
+            console.warn('[secondaryImages] ' + files.length + ' envoyés, ' + (result.secondaryImages || []).length + ' enregistrés');
+            showToast('Certaines images n\'ont pas pu être enregistrées — probablement trop lourdes pour le serveur.', 'warning');
         }
 
         updateDraftId(result.draftId);

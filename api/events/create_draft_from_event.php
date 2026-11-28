@@ -57,12 +57,12 @@ try {
         user_id, title, description, date, start_time, end_time,
         registration_opens, registration_closes,
         location, venue, coordinates, meeting_name, meeting_address, meeting_coordinates,
-        organisation, organizer_id, created_at, updated_at
+        organisation, organizer_id, info_url, created_at, updated_at
     ) VALUES (
         :user_id, :title, :description, :date, :start_time, :end_time,
         :registration_opens, :registration_closes,
         :location, :venue, :coordinates, :meeting_name, :meeting_address, :meeting_coordinates,
-        :organisation, :organizer_id, NOW(), NOW()
+        :organisation, :organizer_id, :info_url, NOW(), NOW()
     )");
 
     $ins->execute([
@@ -83,6 +83,7 @@ try {
         ':meeting_coordinates' => $event['meeting_coordinates'] ?? null,
         ':organisation' => $event['organisation'] ?? null,
         ':organizer_id' => isset($event['organizer_id']) ? (int)$event['organizer_id'] : null,
+        ':info_url' => $event['info_url'] ?? null,
     ]);
 
     $draftId = (int)$db->lastInsertId();

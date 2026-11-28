@@ -23,6 +23,13 @@
         } catch (e) {
             console.warn('Routes GPX invalides', e);
         }
+        // Compat : ancien format (URLs simples) et nouveau ({url, name})
+        routes = (Array.isArray(routes) ? routes : []).map(function (r, i) {
+            const fallbackName = 'Parcours ' + (i + 1);
+            if (typeof r === 'string') return { url: r, name: fallbackName };
+            if (r && typeof r === 'object') return { url: r.url || '', name: r.name || fallbackName };
+            return { url: '', name: fallbackName };
+        }).filter(function (r) { return r.url !== ''; });
 
         const routeMap = L.map(routeMapContainer);
         window.routeMap = routeMap;
@@ -30,44 +37,116 @@
             attribution: '© OpenStreetMap contributors'
         }).addTo(routeMap);
 
+        const legendContainer = article.querySelector('#routeMapLegend');
         const bounds = L.latLngBounds();
-        window._routeGpxPolylines = [];
+        // {poly|null, name, color, url, visible, item} — index aligné sur routes (et donc sur la couleur)
+        const routeTracks = [];
+        let tempPoly = null; // trace isolée hors légende (fallback showTrackOnMap)
 
-        if (Array.isArray(routes) && routes.length > 0) {
-            let remaining = routes.length;
-            routes.forEach(function (gpxUrl, index) {
-                if (!gpxUrl) {
-                    remaining--;
-                    return;
+        function removeTempPoly() {
+            if (tempPoly && routeMap.hasLayer(tempPoly)) routeMap.removeLayer(tempPoly);
+            tempPoly = null;
+        }
+
+        function setTrackVisible(track, visible) {
+            track.visible = visible;
+            if (track.poly) {
+                const onMap = routeMap.hasLayer(track.poly);
+                if (visible && !onMap) track.poly.addTo(routeMap);
+                else if (!visible && onMap) routeMap.removeLayer(track.poly);
+            }
+            if (track.item) {
+                track.item.classList.toggle('is-off', !visible);
+                const icon = track.item.querySelector('.route-legend-icon');
+                if (icon) icon.className = 'bi ' + (visible ? 'bi-eye' : 'bi-eye-slash') + ' route-legend-icon';
+            }
+        }
+
+        // Recadre la carte sur l'ensemble des traces visibles (rien si toutes masquées)
+        function fitVisibleBounds() {
+            const b = L.latLngBounds();
+            let any = false;
+            routeTracks.forEach(function (t) {
+                if (t.visible && t.poly) {
+                    b.extend(t.poly.getBounds());
+                    any = true;
                 }
-                const color = COLORS[index % COLORS.length];
-                fetchGpxPoints(gpxUrl).then(function (points) {
-                    const poly = drawGpxLine(routeMap, points, color);
+            });
+            if (any) routeMap.fitBounds(b, { padding: [20, 20] });
+        }
+
+        // Entrées de légende créées dans l'ordre des parcours (avant chargement GPX)
+        routes.forEach(function (route, index) {
+            const color = COLORS[index % COLORS.length];
+            const track = { poly: null, name: route.name, color: color, url: route.url, visible: true, item: null };
+            routeTracks.push(track);
+
+            if (legendContainer) {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'route-legend-item is-loading';
+                item.title = 'Afficher/masquer ce parcours';
+                item.innerHTML =
+                    '<span class="route-legend-swatch" style="background:' + color + '"></span>' +
+                    '<span class="route-legend-name">' + escapeHtml(route.name) + '</span>' +
+                    '<i class="bi bi-eye route-legend-icon"></i>';
+                item.addEventListener('click', function () {
+                    if (!track.poly) return; // trace pas encore chargée
+                    removeTempPoly();
+                    setTrackVisible(track, !track.visible);
+                    fitVisibleBounds();
+                });
+                legendContainer.appendChild(item);
+                track.item = item;
+            }
+        });
+
+        if (routes.length > 0) {
+            let remaining = routes.length;
+            routes.forEach(function (route, index) {
+                const track = routeTracks[index];
+                fetchGpxPoints(route.url).then(function (points) {
+                    const poly = drawGpxLine(routeMap, points, track.color);
                     if (poly) {
+                        track.poly = poly;
                         bounds.extend(poly.getBounds());
-                        window._routeGpxPolylines.push(poly);
+                        if (!track.visible) routeMap.removeLayer(poly); // isolé entre-temps
+                    }
+                    if (track.item) {
+                        track.item.classList.remove('is-loading');
+                        if (!poly) {
+                            track.item.classList.add('is-off');
+                            track.item.disabled = true;
+                            track.item.title = 'Trace indisponible';
+                        }
                     }
                     remaining--;
-                    if (remaining === 0 && window._routeGpxPolylines.length > 0) {
+                    if (remaining === 0 && routeTracks.some(function (t) { return t.poly; })) {
                         routeMap.fitBounds(bounds, { padding: [20, 20] });
                     }
                 });
             });
         }
 
+        // Bouton « Voir » des fiches parcours : isole la trace et zoome dessus,
+        // en gardant la légende synchronisée. Fallback temporaire si non chargée.
         window.showTrackOnMap = function (gpxUrl) {
             if (!gpxUrl || !window.routeMap) return;
-
-            (window._routeGpxPolylines || []).forEach(function (layer) {
-                if (layer) window.routeMap.removeLayer(layer);
-            });
-            window._routeGpxPolylines = [];
-
+            // Descendre la page jusqu'à la section « Carte des parcours » (titre + carte)
+            const scrollTarget = routeMapContainer.closest('.event-section') || routeMapContainer;
+            scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const match = routeTracks.find(function (t) { return t.url === gpxUrl && t.poly; });
+            removeTempPoly();
+            if (match) {
+                routeTracks.forEach(function (t) { setTrackVisible(t, t === match); });
+                window.routeMap.fitBounds(match.poly.getBounds(), { padding: [30, 30] });
+                return;
+            }
+            routeTracks.forEach(function (t) { setTrackVisible(t, false); });
             fetchGpxPoints(gpxUrl).then(function (points) {
-                const poly = drawGpxLine(window.routeMap, points, '#990047', 3, 0.7);
-                if (poly) {
-                    window._routeGpxPolylines.push(poly);
-                    window.routeMap.fitBounds(poly.getBounds(), { padding: [30, 30] });
+                tempPoly = drawGpxLine(window.routeMap, points, '#990047', 3, 0.7);
+                if (tempPoly) {
+                    window.routeMap.fitBounds(tempPoly.getBounds(), { padding: [30, 30] });
                 }
             });
         };
@@ -144,9 +223,12 @@
         }
 
         if (coords) {
-            L.marker(coords, { icon: window.eventPinIcon })
+            const venueLabel = article.dataset.venue || article.dataset.location || 'Lieu de rendez-vous';
+            const marker = L.marker(coords, { icon: window.eventPinIcon, title: venueLabel })
                 .addTo(map)
-                .bindPopup(escapeHtml(article.dataset.venue || article.dataset.location || 'Lieu de rendez-vous'));
+                .bindPopup(escapeHtml(venueLabel));
+            const pinEl = marker.getElement();
+            if (pinEl) pinEl.setAttribute('aria-label', 'Épingle : ' + venueLabel);
             map.setView(coords, 13);
         }
 

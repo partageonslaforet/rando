@@ -58,8 +58,8 @@
    Titre du menu
    ---------------------------------------------------------------- */
 .profile-sidebar-title {
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -71,7 +71,7 @@
    ---------------------------------------------------------------- */
 .profile-hero {
     background: var(--profile-hero-bg);
-    border: 1px solid var(--border-green);
+    border: var(--border-subtle);
     border-radius: var(--profile-radius);
     padding: 1.25rem;
     margin-bottom: 1.25rem;
@@ -147,7 +147,7 @@
     .profile-hero {
         padding: 1.75rem 1.75rem;
         margin-bottom: 2rem;
-        border-color: var(--border-green) !important;
+        border: var(--border-subtle) !important;
     }
 
     .profile-avatar {
@@ -169,7 +169,7 @@
 .profile-main {
     order: 1;
     background: var(--light-text);
-    border: 1px solid var(--border-green);
+    border: var(--border-subtle);
     border-radius: var(--profile-radius);
     padding: 1.25rem var(--profile-gutter);
     box-shadow: 0 2px 10px color-mix(in srgb, #000 4%, transparent);
@@ -201,7 +201,7 @@
     .profile-main {
         flex: 1;
         padding: 2rem;
-        border: 1px solid var(--border-green) !important;
+        border: var(--border-subtle) !important;
     }
 }
 
@@ -230,8 +230,8 @@
     gap: 0.5rem;
     color: var(--text-muted)!important;
     text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 700;
     padding: 0.65rem 1rem;
     border-radius: 10px;
     background: transparent;
@@ -271,11 +271,6 @@
     flex-shrink: 0;
 }
 
-.form-control {
-    border-color: var(--border-green)!important;
-}
-
-
 @media (min-width: 768px) and (max-width: 1023px) {
     .profile-menu {
         flex-wrap: wrap;
@@ -285,7 +280,6 @@
     .profile-menu-item {
         flex: 1 1 auto;
         justify-content: center;
-        font-size: 0.95rem;
         padding: 0.7rem 1rem;
     }
 }
@@ -296,7 +290,7 @@
         gap: 0.35rem;
         overflow: visible;
         background: var(--light-text);
-        border: 1px solid var(--border-green) !important;
+        border: var(--border-subtle) !important;
         border-radius: var(--profile-radius);
         padding: 0.75rem;
         box-shadow: 0 2px 10px color-mix(in srgb, #000 4%, transparent);
@@ -359,7 +353,7 @@
 .form-label {
     display: block;
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--green-dark);
     margin-bottom: 0.4rem;
 }
@@ -367,19 +361,20 @@
 .form-control {
     display: block;
     width: 100%;
-    border: 1px solid var(--border-green);
+    border: var(--border-subtle);
     border-radius: 10px;
     padding: 0.85rem 1rem;
     font-size: 1rem;
     color: var(--green-dark);
-    background: var(--light-text);
+    background: var(--surface-green);
     transition: border-color 0.2s, box-shadow 0.2s;
     min-height: 48px;
 }
 
 .form-control:focus {
+    border-width: 2px;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 15%, transparent);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--primary-color) 25%, transparent);
     outline: none;
 }
 
@@ -402,8 +397,8 @@
 
 .input-group .btn {
     border-radius: 0 10px 10px 0;
-    background: var(--light-text) !important;
-    border: 1px solid var(--border-green) !important;
+    background: var(--surface-green) !important;
+    border: var(--border-subtle) !important;
     border-left-color: transparent !important;
     color: var(--text-muted) !important;
     min-width: 48px;
@@ -442,7 +437,7 @@
     cursor: pointer;
     text-align: center;
     transition: background 0.2s, transform 0.2s;
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
     min-height: 48px;
     white-space: normal;
@@ -459,7 +454,7 @@
 }
 
 .organizer-profiles .btn-group .btn {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
     border-radius: 8px !important;
@@ -492,7 +487,7 @@
    Cartes organisateur
    ---------------------------------------------------------------- */
 .organizer-profiles .card {
-    border: 1px solid var(--border-green);
+    border: var(--border-subtle);
     border-radius: 12px;
     background: var(--light-text);
     margin-bottom: 1rem;
@@ -530,44 +525,6 @@
     object-fit: cover;
 }
 
-
-/* ----------------------------------------------------------------
-   Aperçu logo dans le modal
-   ---------------------------------------------------------------- */
-.logo-preview-container {
-    text-align: center;
-    margin-bottom: 1rem;
-    padding: 1rem;
-    border: 1px dashed var(--border-green);
-    border-radius: 12px;
-    background: var(--surface-green);
-}
-
-.logo-preview-container .image-container {
-    position: relative;
-    display: inline-block;
-}
-
-#logo_preview {
-    max-width: 200px;
-    max-height: 200px;
-    object-fit: contain;
-    margin-bottom: 1rem;
-    border-radius: 8px;
-}
-
-.logo-preview-container .btn-remove {
-    position: absolute;
-    top: 0;
-    right: 5px;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-size: 1.5rem;
-    color: var(--danger-color);
-    z-index: 1;
-}
 
 /* ----------------------------------------------------------------
    Surcharge logo vert sur la page profil
@@ -610,7 +567,6 @@ header .navbar-brand .logo-text {
     }
 
     .profile-menu-item {
-        font-size: 0.85rem;
         padding: 0.55rem 0.8rem;
     }
 
@@ -642,117 +598,8 @@ header .navbar-brand .logo-text {
     }
 }
 
-/* ---------------------------------------------------------------
-   Header doux pour la modale Organisateur
-   --------------------------------------------------------------- */
-#organizerModal .organizer-modal {
-    border-radius: 16px;
-    overflow: hidden;
-    background-color: var(--border-green);
-}
-
-#organizerModal .modal-hero {
-    padding: 16px 2rem;
-}
-
-#organizerModal .modal-breadcrumb {
-    color: var(--text-muted);
-    font-size: .9rem;
-    margin: 0 0 6px;
-}
-
-#organizerModal .modal-title-hero {
-    margin: 0 0 4px;
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-#organizerModal .modal-subtitle {
-    color: var(--text-muted);
-    margin: 0;
-}
-
-/* Empêche le scroll horizontal dans la modale */
-#organizerModal .modal-body {
-    overflow-x: hidden;
-    padding-left: 2rem;
-    padding-right: 2rem;
-}
-
-#organizerProfileForm{
-    overflow-y: auto;
-}
-
 .profile-details{
     margin-top: 1rem;
-}
-
-/* ---------------------------------------------------------------
-   Footer du popup Organisateur: responsive boutons
-   --------------------------------------------------------------- */
-#organizerModal .modal-footer {
-    gap: 10px;
-}
-
-/* Annule le style global .modal .btn-primary (width:100%, margin-bottom:1rem) */
-#organizerModal .modal-footer .btn {
-    width: 100%;
-    margin: 0;
-}
-
-@media (min-width: 768px) {
-    #organizerModal .modal-footer .btn {
-        width: auto;
-    }
-}
-
-/* Couleurs spécifiques des boutons de la modale organisateur */
-#organizerModal .modal-footer .btn-save {
-    background-color: var(--primary-color) !important;
-    border-color: var(--primary-color) !important;
-    color: var(--light-text) !important;
-}
-
-#organizerModal .modal-footer .btn-save:hover {
-    background-color: var(--primary-hover) !important;
-    border-color: var(--primary-hover) !important;
-}
-
-#organizerModal .modal-footer .btn-cancel {
-    background-color: var(--danger-color) !important;
-    border-color: var(--danger-color) !important;
-    color: var(--light-text) !important;
-}
-
-#organizerModal .modal-footer .btn-cancel:hover {
-    background-color: var(--danger-hover) !important;
-    border-color: var(--danger-hover) !important;
-}
-
-/* ---------------------------------------------------------------
-   Champs requis & feedback (identique à "Créer un événement")
-   --------------------------------------------------------------- */
-.required-field::after {
-    content: " *";
-    color: var(--danger-color) !important;
-    font-weight: bold;
-}
-
-#organizerModal .invalid-feedback {
-    display: none;
-    color: var(--danger-color);
-    font-size: 0.875rem;
-    margin-top: 0.5rem;
-}
-
-#organizerModal .form-control.is-invalid ~ .invalid-feedback,
-#organizerModal form.was-validated .form-control:invalid ~ .invalid-feedback {
-    display: block;
-}
-
-#organizerModal .form-control.is-invalid,
-#organizerModal form.was-validated .form-control:invalid {
-    border-color: var(--danger-color) !important;
 }
 
 /* Bandeau incitation profil organisateur — charte #990047 à 50 % */

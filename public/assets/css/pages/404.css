@@ -60,7 +60,7 @@ body.page-404 {
 }
 
 .page-404 .btn-404-primary {
-    background-color: var(--primary-color, #3A8A3D);
+    background: var(--primary-color-background);
     border: 1px solid var(--primary-color, #3A8A3D);
     color: #fff;
 }

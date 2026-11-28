@@ -61,16 +61,8 @@ function render_map(PDO $pdo) {
     window.allEvents = <?= json_encode($locations, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
     window.currentFilters = {};  // Filtres par défaut
     </script>
-    <?php if (!defined('PLF_LEAFLET_CDN_EMITTED')) { define('PLF_LEAFLET_CDN_EMITTED', true); ?>
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <!-- Regroupement des marqueurs -->
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <?php } ?>
-    <?php if (!defined('PLF_MAP_JS_EMITTED')) { define('PLF_MAP_JS_EMITTED', true); ?>
-    <!-- Notre script de carte -->
-    <script src="<?= APP_URL ?>/assets/js/home/map.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/home/map.js') ?: 1 ?>"></script>
-    <?php } ?>
+    <!-- Leaflet, MarkerCluster et map.js sont chargés au scroll
+         par /assets/js/core/lazy-mount.js (voir scripts.php) -->
     <?php
 }
 

@@ -141,7 +141,7 @@
 
 .nav-tabs .nav-link.active {
     color: var(--light-text);
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 25%, transparent);
 }
@@ -183,7 +183,7 @@
 
 .btn-group .btn-outline-primary:hover,
 .btn-group .btn-outline-primary.active {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }
@@ -306,7 +306,7 @@
 }
 
 .btn-success {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }
@@ -334,13 +334,13 @@
 }
 
 .btn-outline-primary:hover {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }
 
 .btn-primary {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }
@@ -450,7 +450,7 @@
 }
 
 /* #categoryModal .btn-primary {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
 }
 

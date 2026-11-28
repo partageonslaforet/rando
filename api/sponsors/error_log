@@ -1,0 +1,1205 @@
+[22-Oct-2026 17:37:49 UTC] Initialisation de la session
+[22-Oct-2026 17:37:49 UTC] Session initialisée avec ID: cdcea8cc4b31ebf79ce86e182eabbbd6
+[22-Oct-2026 17:37:49 UTC] Session data: Array
+(
+)
+
+[22-Oct-2026 19:37:49 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Oct-2026 19:37:49 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Oct-2026 19:37:49 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Oct-2026 19:37:49 Europe/Brussels] ✅ Connexion à la base de données réussie
+[24-Oct-2026 08:36:54 UTC] Initialisation de la session
+[24-Oct-2026 08:36:54 UTC] Session initialisée avec ID: 0f2f1f481cc9dc5ab33f394503469ad3
+[24-Oct-2026 08:36:54 UTC] Session data: Array
+(
+)
+
+[24-Oct-2026 10:36:54 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[24-Oct-2026 10:36:54 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[24-Oct-2026 10:36:54 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[24-Oct-2026 10:36:54 Europe/Brussels] ✅ Connexion à la base de données réussie
+[24-Oct-2026 16:07:54 UTC] Initialisation de la session
+[24-Oct-2026 16:07:54 UTC] Session initialisée avec ID: cb62db280cf86a8d07ae0ddb1feef97b
+[24-Oct-2026 16:07:54 UTC] Session data: Array
+(
+)
+
+[24-Oct-2026 18:07:54 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[24-Oct-2026 18:07:54 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[24-Oct-2026 18:07:54 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[24-Oct-2026 18:07:54 Europe/Brussels] ✅ Connexion à la base de données réussie
+[24-Oct-2026 19:56:07 UTC] Initialisation de la session
+[24-Oct-2026 19:56:07 UTC] Session initialisée avec ID: 1f12bf227d9aa546451f1aae5f08964e
+[24-Oct-2026 19:56:07 UTC] Session data: Array
+(
+)
+
+[24-Oct-2026 21:56:07 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[24-Oct-2026 21:56:07 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[24-Oct-2026 21:56:07 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[24-Oct-2026 21:56:07 Europe/Brussels] ✅ Connexion à la base de données réussie
+[26-Oct-2026 06:58:14 UTC] Initialisation de la session
+[26-Oct-2026 06:58:14 UTC] Session initialisée avec ID: ab287d76e477cdbbfc20a0380e9816cc
+[26-Oct-2026 06:58:14 UTC] Session data: Array
+(
+)
+
+[26-Oct-2026 07:58:14 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 07:58:14 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[26-Oct-2026 07:58:14 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[26-Oct-2026 07:58:14 Europe/Brussels] ✅ Connexion à la base de données réussie
+[26-Oct-2026 06:58:29 UTC] Initialisation de la session
+[26-Oct-2026 06:58:29 UTC] Session initialisée avec ID: b9c8495eecb28b7b5cd8a78fbe91af2c
+[26-Oct-2026 06:58:29 UTC] Session data: Array
+(
+)
+
+[26-Oct-2026 07:58:29 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 07:58:29 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[26-Oct-2026 07:58:29 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[26-Oct-2026 07:58:29 Europe/Brussels] ✅ Connexion à la base de données réussie
+[26-Oct-2026 18:40:56 UTC] Initialisation de la session
+[26-Oct-2026 18:40:56 UTC] Session initialisée avec ID: 4b2a326f168a7d09a5e7b558e20e2ac0
+[26-Oct-2026 18:40:56 UTC] Session data: Array
+(
+    [csrf_token] => b475ffe8a7f15fba8e9b9154a0a8cb954c4f2d507543f13c40b0dc6d45079e6b
+)
+
+[26-Oct-2026 19:40:56 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 19:40:56 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[26-Oct-2026 19:40:56 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[26-Oct-2026 19:40:56 Europe/Brussels] ✅ Connexion à la base de données réussie
+[26-Oct-2026 18:40:57 UTC] Initialisation de la session
+[26-Oct-2026 18:40:57 UTC] Session initialisée avec ID: 4b2a326f168a7d09a5e7b558e20e2ac0
+[26-Oct-2026 18:40:57 UTC] Session data: Array
+(
+    [csrf_token] => b475ffe8a7f15fba8e9b9154a0a8cb954c4f2d507543f13c40b0dc6d45079e6b
+)
+
+[26-Oct-2026 19:40:57 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 19:40:57 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[26-Oct-2026 19:40:57 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[26-Oct-2026 19:40:57 Europe/Brussels] ✅ Connexion à la base de données réussie
+[26-Oct-2026 18:55:59 UTC] Initialisation de la session
+[26-Oct-2026 18:55:59 UTC] Session initialisée avec ID: cdd5008aa4663636cd16013d00170a79
+[26-Oct-2026 18:55:59 UTC] Session data: Array
+(
+)
+
+[26-Oct-2026 19:55:59 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 19:55:59 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[26-Oct-2026 19:55:59 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[26-Oct-2026 19:55:59 Europe/Brussels] ✅ Connexion à la base de données réussie
+[28-Oct-2026 07:12:00 UTC] Initialisation de la session
+[28-Oct-2026 07:12:00 UTC] Session initialisée avec ID: 0e791a685b3d305efc1f4f25304c94ac
+[28-Oct-2026 07:12:00 UTC] Session data: Array
+(
+    [csrf_token] => 0cb0501e34831a061810a8ffa932e0b2d7f39e714c0f28077e136d1c91c46e57
+)
+
+[28-Oct-2026 08:12:00 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[28-Oct-2026 08:12:00 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[28-Oct-2026 08:12:00 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[28-Oct-2026 08:12:00 Europe/Brussels] ✅ Connexion à la base de données réussie
+[28-Oct-2026 07:12:03 UTC] Initialisation de la session
+[28-Oct-2026 07:12:03 UTC] Session initialisée avec ID: 0e791a685b3d305efc1f4f25304c94ac
+[28-Oct-2026 07:12:03 UTC] Session data: Array
+(
+    [csrf_token] => 0cb0501e34831a061810a8ffa932e0b2d7f39e714c0f28077e136d1c91c46e57
+)
+
+[28-Oct-2026 08:12:03 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[28-Oct-2026 08:12:03 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[28-Oct-2026 08:12:03 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[28-Oct-2026 08:12:03 Europe/Brussels] ✅ Connexion à la base de données réussie
+[28-Oct-2026 10:23:45 UTC] Initialisation de la session
+[28-Oct-2026 10:23:45 UTC] Session initialisée avec ID: fe5dc355654b5fd1b5894f70274521b2
+[28-Oct-2026 10:23:45 UTC] Session data: Array
+(
+)
+
+[28-Oct-2026 11:23:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[28-Oct-2026 11:23:45 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[28-Oct-2026 11:23:45 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[28-Oct-2026 11:23:45 Europe/Brussels] ✅ Connexion à la base de données réussie
+[29-Oct-2026 12:34:05 UTC] Initialisation de la session
+[29-Oct-2026 12:34:05 UTC] Session initialisée avec ID: 7483d6952b154ece4ab64aa56d5bc886
+[29-Oct-2026 12:34:05 UTC] Session data: Array
+(
+)
+
+[29-Oct-2026 13:34:05 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 13:34:05 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[29-Oct-2026 13:34:05 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[29-Oct-2026 13:34:05 Europe/Brussels] ✅ Connexion à la base de données réussie
+[29-Oct-2026 12:34:26 UTC] Initialisation de la session
+[29-Oct-2026 12:34:26 UTC] Session initialisée avec ID: bd43531b3df7da80c84e3bc0bd6a6802
+[29-Oct-2026 12:34:26 UTC] Session data: Array
+(
+)
+
+[29-Oct-2026 13:34:26 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 13:34:26 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[29-Oct-2026 13:34:26 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[29-Oct-2026 13:34:26 Europe/Brussels] ✅ Connexion à la base de données réussie
+[29-Oct-2026 12:35:09 UTC] Initialisation de la session
+[29-Oct-2026 12:35:09 UTC] Session initialisée avec ID: 06dcb2dda177f579c6d0917c639d0bdd
+[29-Oct-2026 12:35:09 UTC] Session data: Array
+(
+)
+
+[29-Oct-2026 13:35:09 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 13:35:09 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[29-Oct-2026 13:35:09 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[29-Oct-2026 13:35:09 Europe/Brussels] ✅ Connexion à la base de données réussie
+[29-Oct-2026 12:35:24 UTC] Initialisation de la session
+[29-Oct-2026 12:35:24 UTC] Session initialisée avec ID: bfbbbd1b231420e98118cd0d36313eea
+[29-Oct-2026 12:35:24 UTC] Session data: Array
+(
+)
+
+[29-Oct-2026 13:35:24 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 13:35:24 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[29-Oct-2026 13:35:24 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[29-Oct-2026 13:35:24 Europe/Brussels] ✅ Connexion à la base de données réussie
+[30-Oct-2026 04:28:19 UTC] Initialisation de la session
+[30-Oct-2026 04:28:19 UTC] Session initialisée avec ID: 2fa59c5c072b181fe8d877fc8c49d9cf
+[30-Oct-2026 04:28:19 UTC] Session data: Array
+(
+)
+
+[30-Oct-2026 05:28:19 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[30-Oct-2026 05:28:19 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[30-Oct-2026 05:28:19 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[30-Oct-2026 05:28:19 Europe/Brussels] ✅ Connexion à la base de données réussie
+[30-Oct-2026 04:28:19 UTC] Initialisation de la session
+[30-Oct-2026 04:28:19 UTC] Session initialisée avec ID: fc764d5852fc81b558041e2e9a403baf
+[30-Oct-2026 04:28:19 UTC] Session data: Array
+(
+)
+
+[30-Oct-2026 05:28:19 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[30-Oct-2026 05:28:19 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[30-Oct-2026 05:28:19 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[30-Oct-2026 05:28:19 Europe/Brussels] ✅ Connexion à la base de données réussie
+[31-Oct-2026 22:15:50 UTC] Initialisation de la session
+[31-Oct-2026 22:15:50 UTC] Session initialisée avec ID: fc66ebabbbce80ea641a989951ba1219
+[31-Oct-2026 22:15:50 UTC] Session data: Array
+(
+    [csrf_token] => c243c1447ab1de2aafbfb55a0c1d4cd505c6ef000aab24aba72e46cb96b64ff0
+)
+
+[31-Oct-2026 23:15:51 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[31-Oct-2026 23:15:51 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[31-Oct-2026 23:15:51 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[31-Oct-2026 23:15:51 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 06:07:13 UTC] Initialisation de la session
+[02-Nov-2026 06:07:13 UTC] Session initialisée avec ID: c902dd3a24fefa28460165e48cc0a80a
+[02-Nov-2026 06:07:13 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 07:07:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 07:07:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 07:07:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 07:07:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 10:38:40 UTC] Initialisation de la session
+[02-Nov-2026 10:38:40 UTC] Session initialisée avec ID: 7b300793f304f729f3cce891c3924d59
+[02-Nov-2026 10:38:40 UTC] Session data: Array
+(
+    [csrf_token] => 9cb0ef9b4b1bffc4ca8f657ea9decc37e8fcffd84af65a9e1ddfd04414922e06
+)
+
+[02-Nov-2026 11:38:40 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 11:38:40 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 11:38:40 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 11:38:40 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 12:45:21 UTC] Initialisation de la session
+[02-Nov-2026 12:45:21 UTC] Session initialisée avec ID: a6f11feeb22a0ecc0686aba767483399
+[02-Nov-2026 12:45:21 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 13:45:21 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 13:45:21 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 13:45:21 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 13:45:21 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 12:52:33 UTC] Initialisation de la session
+[02-Nov-2026 12:52:33 UTC] Session initialisée avec ID: df0a50c0836b0b4d3e536005fa2b9ed6
+[02-Nov-2026 12:52:33 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 13:52:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 13:52:33 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 13:52:33 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 13:52:33 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 16:33:23 UTC] Initialisation de la session
+[02-Nov-2026 16:33:23 UTC] Session initialisée avec ID: 40c0c8ad2bf5b97af11f7a44194eead3
+[02-Nov-2026 16:33:23 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 17:33:23 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:33:23 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 17:33:23 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 17:33:23 Europe/Brussels] ✅ Connexion à la base de données réussie
+[02-Nov-2026 18:59:28 UTC] Initialisation de la session
+[02-Nov-2026 18:59:28 UTC] Session initialisée avec ID: 1d817609aba8d24dfb54861866e507e7
+[02-Nov-2026 18:59:28 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 19:59:28 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 19:59:28 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[02-Nov-2026 19:59:28 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[02-Nov-2026 19:59:28 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 12:09:15 UTC] Initialisation de la session
+[03-Nov-2026 12:09:15 UTC] Session initialisée avec ID: dde3cd48bb3d528140d803ccfe86730c
+[03-Nov-2026 12:09:15 UTC] Session data: Array
+(
+)
+
+[03-Nov-2026 13:09:15 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 13:09:15 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[03-Nov-2026 13:09:15 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[03-Nov-2026 13:09:15 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 12:15:18 UTC] Initialisation de la session
+[03-Nov-2026 12:15:18 UTC] Session initialisée avec ID: bdc979965fd2834e11765c69f7661089
+[03-Nov-2026 12:15:18 UTC] Session data: Array
+(
+    [csrf_token] => c57ab8c9a08724ff04299827dd50fe383ad2c14c0b276c854c0bd2a9eb83053c
+)
+
+[03-Nov-2026 13:15:18 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 13:15:18 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[03-Nov-2026 13:15:18 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[03-Nov-2026 13:15:18 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 12:15:21 UTC] Initialisation de la session
+[03-Nov-2026 12:15:21 UTC] Session initialisée avec ID: bdc979965fd2834e11765c69f7661089
+[03-Nov-2026 12:15:21 UTC] Session data: Array
+(
+    [csrf_token] => c57ab8c9a08724ff04299827dd50fe383ad2c14c0b276c854c0bd2a9eb83053c
+)
+
+[03-Nov-2026 13:15:21 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 13:15:21 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[03-Nov-2026 13:15:21 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[03-Nov-2026 13:15:21 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 17:13:29 UTC] Initialisation de la session
+[03-Nov-2026 17:13:29 UTC] Session initialisée avec ID: 4b80eed2f8773416dcdc86db98d9a9ed
+[03-Nov-2026 17:13:29 UTC] Session data: Array
+(
+    [csrf_token] => ab250884e5a4da59c08c0b7dccdb73215844191d569897d5ef90ddc93a5b06c8
+)
+
+[03-Nov-2026 18:13:29 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 18:13:29 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[03-Nov-2026 18:13:29 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[03-Nov-2026 18:13:29 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 17:13:31 UTC] Initialisation de la session
+[03-Nov-2026 17:13:31 UTC] Session initialisée avec ID: 4b80eed2f8773416dcdc86db98d9a9ed
+[03-Nov-2026 17:13:31 UTC] Session data: Array
+(
+    [csrf_token] => ab250884e5a4da59c08c0b7dccdb73215844191d569897d5ef90ddc93a5b06c8
+)
+
+[03-Nov-2026 18:13:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 18:13:31 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[03-Nov-2026 18:13:31 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[03-Nov-2026 18:13:31 Europe/Brussels] ✅ Connexion à la base de données réussie
+[03-Nov-2026 23:51:29 UTC] Initialisation de la session
+[03-Nov-2026 23:51:29 UTC] Session initialisée avec ID: b8f7376c827102b57d5dd17d58b0e609
+[03-Nov-2026 23:51:29 UTC] Session data: Array
+(
+)
+
+[04-Nov-2026 00:51:29 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[04-Nov-2026 00:51:29 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[04-Nov-2026 00:51:29 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[04-Nov-2026 00:51:29 Europe/Brussels] ✅ Connexion à la base de données réussie
+[04-Nov-2026 00:35:32 UTC] Initialisation de la session
+[04-Nov-2026 00:35:32 UTC] Session initialisée avec ID: e442a671071b7ca6d3d87393ade4724b
+[04-Nov-2026 00:35:32 UTC] Session data: Array
+(
+)
+
+[04-Nov-2026 01:35:32 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[04-Nov-2026 01:35:32 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[04-Nov-2026 01:35:32 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[04-Nov-2026 01:35:32 Europe/Brussels] ✅ Connexion à la base de données réussie
+[04-Nov-2026 08:50:07 UTC] Initialisation de la session
+[04-Nov-2026 08:50:07 UTC] Session initialisée avec ID: 9433c3d7dfccd4363692c2e3aa561a52
+[04-Nov-2026 08:50:07 UTC] Session data: Array
+(
+    [csrf_token] => 519c183d0280d60cc1ee920441fb79491877df6effaf65d8c80a3ce0ccb78713
+)
+
+[04-Nov-2026 09:50:07 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[04-Nov-2026 09:50:07 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[04-Nov-2026 09:50:07 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[04-Nov-2026 09:50:07 Europe/Brussels] ✅ Connexion à la base de données réussie
+[05-Nov-2026 04:12:22 UTC] Initialisation de la session
+[05-Nov-2026 04:12:22 UTC] Session initialisée avec ID: 54faed930381ce37740a9c79b715c309
+[05-Nov-2026 04:12:22 UTC] Session data: Array
+(
+    [csrf_token] => 80e305a1e2fc5c1ca54bc666f59d0c1af82cc547175b52d3a8b05bb2125c3e4b
+)
+
+[05-Nov-2026 05:12:22 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[05-Nov-2026 05:12:22 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[05-Nov-2026 05:12:22 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[05-Nov-2026 05:12:22 Europe/Brussels] ✅ Connexion à la base de données réussie
+[05-Nov-2026 04:12:25 UTC] Initialisation de la session
+[05-Nov-2026 04:12:25 UTC] Session initialisée avec ID: 54faed930381ce37740a9c79b715c309
+[05-Nov-2026 04:12:25 UTC] Session data: Array
+(
+    [csrf_token] => 80e305a1e2fc5c1ca54bc666f59d0c1af82cc547175b52d3a8b05bb2125c3e4b
+)
+
+[05-Nov-2026 05:12:25 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[05-Nov-2026 05:12:25 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[05-Nov-2026 05:12:25 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[05-Nov-2026 05:12:25 Europe/Brussels] ✅ Connexion à la base de données réussie
+[06-Nov-2026 16:40:35 UTC] Initialisation de la session
+[06-Nov-2026 16:40:35 UTC] Session initialisée avec ID: 51997309b03d7caa172eb587b799ab98
+[06-Nov-2026 16:40:35 UTC] Session data: Array
+(
+    [csrf_token] => 34600b502a15449f2e372c3bf239d501030bc5f7d90360a62726b38a0e3e1778
+)
+
+[06-Nov-2026 17:40:35 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 17:40:35 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[06-Nov-2026 17:40:35 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[06-Nov-2026 17:40:35 Europe/Brussels] ✅ Connexion à la base de données réussie
+[06-Nov-2026 22:15:06 UTC] Initialisation de la session
+[06-Nov-2026 22:15:06 UTC] Session initialisée avec ID: b8641b5d730dedff9415684059ee3217
+[06-Nov-2026 22:15:06 UTC] Session data: Array
+(
+)
+
+[06-Nov-2026 23:15:06 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 23:15:06 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[06-Nov-2026 23:15:06 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[06-Nov-2026 23:15:06 Europe/Brussels] ✅ Connexion à la base de données réussie
+[06-Nov-2026 22:15:21 UTC] Initialisation de la session
+[06-Nov-2026 22:15:21 UTC] Session initialisée avec ID: 5c0a8adb80195bb8418b35e0a0a36a49
+[06-Nov-2026 22:15:21 UTC] Session data: Array
+(
+)
+
+[06-Nov-2026 23:15:21 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 23:15:21 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[06-Nov-2026 23:15:21 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[06-Nov-2026 23:15:21 Europe/Brussels] ✅ Connexion à la base de données réussie
+[07-Nov-2026 06:49:41 UTC] Initialisation de la session
+[07-Nov-2026 06:49:41 UTC] Session initialisée avec ID: 6b00c3b25f0881af2e73690a5173b502
+[07-Nov-2026 06:49:41 UTC] Session data: Array
+(
+)
+
+[07-Nov-2026 07:49:41 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[07-Nov-2026 07:49:41 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[07-Nov-2026 07:49:41 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[07-Nov-2026 07:49:41 Europe/Brussels] ✅ Connexion à la base de données réussie
+[07-Nov-2026 11:37:58 UTC] Initialisation de la session
+[07-Nov-2026 11:37:58 UTC] Session initialisée avec ID: 03f14b1e527a9efba5fc5669788c840b
+[07-Nov-2026 11:37:58 UTC] Session data: Array
+(
+)
+
+[07-Nov-2026 12:37:58 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[07-Nov-2026 12:37:58 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[07-Nov-2026 12:37:58 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[07-Nov-2026 12:37:58 Europe/Brussels] ✅ Connexion à la base de données réussie
+[08-Nov-2026 03:48:02 UTC] Initialisation de la session
+[08-Nov-2026 03:48:03 UTC] Session initialisée avec ID: 74da504aeabb986347ac312f5011b1f3
+[08-Nov-2026 03:48:03 UTC] Session data: Array
+(
+)
+
+[08-Nov-2026 04:48:03 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 04:48:03 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[08-Nov-2026 04:48:03 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[08-Nov-2026 04:48:03 Europe/Brussels] ✅ Connexion à la base de données réussie
+[08-Nov-2026 06:43:12 UTC] Initialisation de la session
+[08-Nov-2026 06:43:12 UTC] Session initialisée avec ID: 1b12f0a4637695c3524ced8063cd7e4b
+[08-Nov-2026 06:43:12 UTC] Session data: Array
+(
+)
+
+[08-Nov-2026 07:43:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 07:43:12 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[08-Nov-2026 07:43:12 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[08-Nov-2026 07:43:12 Europe/Brussels] ✅ Connexion à la base de données réussie
+[08-Nov-2026 14:42:42 UTC] Initialisation de la session
+[08-Nov-2026 14:42:42 UTC] Session initialisée avec ID: 4f64501b4bc316c1700fc36e03b895e0
+[08-Nov-2026 14:42:42 UTC] Session data: Array
+(
+)
+
+[08-Nov-2026 15:42:42 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 15:42:42 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[08-Nov-2026 15:42:42 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[08-Nov-2026 15:42:42 Europe/Brussels] ✅ Connexion à la base de données réussie
+[08-Nov-2026 14:42:46 UTC] Initialisation de la session
+[08-Nov-2026 14:42:46 UTC] Session initialisée avec ID: f082cfcd1ea97b66581508cf31c37ac8
+[08-Nov-2026 14:42:46 UTC] Session data: Array
+(
+)
+
+[08-Nov-2026 15:42:46 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 15:42:46 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[08-Nov-2026 15:42:46 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[08-Nov-2026 15:42:46 Europe/Brussels] ✅ Connexion à la base de données réussie
+[08-Nov-2026 14:42:47 UTC] Initialisation de la session
+[08-Nov-2026 14:42:47 UTC] Session initialisée avec ID: 9fe9bcd1125f97da90108803844d49f9
+[08-Nov-2026 14:42:47 UTC] Session data: Array
+(
+)
+
+[08-Nov-2026 15:42:47 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 15:42:47 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[08-Nov-2026 15:42:47 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[08-Nov-2026 15:42:47 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 08:36:10 UTC] Initialisation de la session
+[09-Nov-2026 08:36:10 UTC] Session initialisée avec ID: 19626bee667ca173a470b18142e2b7c2
+[09-Nov-2026 08:36:10 UTC] Session data: Array
+(
+)
+
+[09-Nov-2026 09:36:10 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 09:36:10 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 09:36:10 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 09:36:10 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 16:38:01 UTC] Initialisation de la session
+[09-Nov-2026 16:38:01 UTC] Session initialisée avec ID: 40832aefd501d5cd83497b1fc9327a01
+[09-Nov-2026 16:38:01 UTC] Session data: Array
+(
+)
+
+[09-Nov-2026 17:38:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 17:38:01 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 17:38:01 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 17:38:01 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 16:57:56 UTC] Initialisation de la session
+[09-Nov-2026 16:57:56 UTC] Session initialisée avec ID: 80b9822f324c493e498bc926fc121e95
+[09-Nov-2026 16:57:56 UTC] Session data: Array
+(
+)
+
+[09-Nov-2026 17:57:56 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 17:57:56 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 17:57:56 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 17:57:56 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 19:36:20 UTC] Initialisation de la session
+[09-Nov-2026 19:36:20 UTC] Session initialisée avec ID: 1ab18f530ee18765834653e4aef938b5
+[09-Nov-2026 19:36:20 UTC] Session data: Array
+(
+    [csrf_token] => 44f7402fc85bae5a29d2177a39fa1c46e2f2adf51d4b155040edc78f2fdb6a68
+)
+
+[09-Nov-2026 20:36:20 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 20:36:20 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 20:36:20 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 20:36:20 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 19:36:21 UTC] Initialisation de la session
+[09-Nov-2026 19:36:21 UTC] Session initialisée avec ID: 1ab18f530ee18765834653e4aef938b5
+[09-Nov-2026 19:36:21 UTC] Session data: Array
+(
+    [csrf_token] => 44f7402fc85bae5a29d2177a39fa1c46e2f2adf51d4b155040edc78f2fdb6a68
+)
+
+[09-Nov-2026 20:36:21 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 20:36:21 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 20:36:21 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 20:36:21 Europe/Brussels] ✅ Connexion à la base de données réussie
+[09-Nov-2026 19:43:41 UTC] Initialisation de la session
+[09-Nov-2026 19:43:41 UTC] Session initialisée avec ID: 30e00434fbf2b2c40071d5ee5d9f0a7d
+[09-Nov-2026 19:43:41 UTC] Session data: Array
+(
+)
+
+[09-Nov-2026 20:43:41 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[09-Nov-2026 20:43:41 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[09-Nov-2026 20:43:41 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[09-Nov-2026 20:43:41 Europe/Brussels] ✅ Connexion à la base de données réussie
+[10-Nov-2026 13:37:33 UTC] Initialisation de la session
+[10-Nov-2026 13:37:33 UTC] Session initialisée avec ID: 848602ae2539fd926392430088ace830
+[10-Nov-2026 13:37:33 UTC] Session data: Array
+(
+)
+
+[10-Nov-2026 14:37:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 14:37:33 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[10-Nov-2026 14:37:33 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[10-Nov-2026 14:37:33 Europe/Brussels] ✅ Connexion à la base de données réussie
+[10-Nov-2026 20:33:08 UTC] Initialisation de la session
+[10-Nov-2026 20:33:08 UTC] Session initialisée avec ID: 89922b59c657f22cb7a00d6947c31c95
+[10-Nov-2026 20:33:08 UTC] Session data: Array
+(
+    [csrf_token] => 2252dcaea598e9365c3f67a7d3e3863a23d0a81cbf3a519c5dbbff159bc369a2
+)
+
+[10-Nov-2026 21:33:08 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 21:33:08 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[10-Nov-2026 21:33:08 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[10-Nov-2026 21:33:08 Europe/Brussels] ✅ Connexion à la base de données réussie
+[10-Nov-2026 23:40:05 UTC] Initialisation de la session
+[10-Nov-2026 23:40:05 UTC] Session initialisée avec ID: ee90b5ea3bf2a826aaa7b9c635eeb436
+[10-Nov-2026 23:40:05 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 00:40:05 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 00:40:05 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 00:40:05 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 00:40:05 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 03:04:48 UTC] Initialisation de la session
+[11-Nov-2026 03:04:48 UTC] Session initialisée avec ID: 701056db3faf3dd6102a60112bc13576
+[11-Nov-2026 03:04:48 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 04:04:48 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 04:04:48 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 04:04:48 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 04:04:48 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 03:35:09 UTC] Initialisation de la session
+[11-Nov-2026 03:35:09 UTC] Session initialisée avec ID: 0a3fea776a64f0df3b9cb19fbec58468
+[11-Nov-2026 03:35:09 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 04:35:09 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 04:35:09 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 04:35:09 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 04:35:09 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 11:04:56 UTC] Initialisation de la session
+[11-Nov-2026 11:04:56 UTC] Session initialisée avec ID: 12f58d88911b698922eb99b1fa5527ad
+[11-Nov-2026 11:04:56 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 12:04:56 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 12:04:56 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 12:04:56 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 12:04:56 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 11:25:51 UTC] Initialisation de la session
+[11-Nov-2026 11:25:51 UTC] Session initialisée avec ID: 02ac2b1c8cd97a4123993918f8bb90d5
+[11-Nov-2026 11:25:51 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 12:25:51 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 12:25:51 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 12:25:51 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 12:25:51 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 14:10:14 UTC] Initialisation de la session
+[11-Nov-2026 14:10:14 UTC] Session initialisée avec ID: 92db87c8c40335022e42a1f7e5dc9580
+[11-Nov-2026 14:10:14 UTC] Session data: Array
+(
+)
+
+[11-Nov-2026 15:10:14 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 15:10:14 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 15:10:14 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 15:10:14 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 20:19:25 UTC] Initialisation de la session
+[11-Nov-2026 20:19:25 UTC] Session initialisée avec ID: 370fe8fcecb4c7154b81973c450cd54e
+[11-Nov-2026 20:19:25 UTC] Session data: Array
+(
+    [csrf_token] => 457bdd86efc28a280efa2f546c192bab4a7789296bb8dcf1845ccf42bfa488c1
+)
+
+[11-Nov-2026 21:19:25 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 21:19:25 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 21:19:25 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 21:19:25 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 20:19:25 UTC] Initialisation de la session
+[11-Nov-2026 20:19:25 UTC] Session initialisée avec ID: 370fe8fcecb4c7154b81973c450cd54e
+[11-Nov-2026 20:19:25 UTC] Session data: Array
+(
+    [csrf_token] => 457bdd86efc28a280efa2f546c192bab4a7789296bb8dcf1845ccf42bfa488c1
+)
+
+[11-Nov-2026 21:19:25 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 21:19:25 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[11-Nov-2026 21:19:25 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[11-Nov-2026 21:19:25 Europe/Brussels] ✅ Connexion à la base de données réussie
+[11-Nov-2026 23:29:02 UTC] Initialisation de la session
+[11-Nov-2026 23:29:02 UTC] Session initialisée avec ID: c638ef0aa5c9f0f246c9169c7da35d2f
+[11-Nov-2026 23:29:02 UTC] Session data: Array
+(
+)
+
+[12-Nov-2026 00:29:02 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 00:29:02 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 00:29:02 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 00:29:02 Europe/Brussels] ✅ Connexion à la base de données réussie
+[12-Nov-2026 07:43:27 UTC] Initialisation de la session
+[12-Nov-2026 07:43:27 UTC] Session initialisée avec ID: 88dca942d7de341a90b78701d8769f4b
+[12-Nov-2026 07:43:27 UTC] Session data: Array
+(
+    [csrf_token] => 43fb3a91c4f867f2c54f60e25fa9cad25ae5ee25b8781a704479f140fc4c541a
+)
+
+[12-Nov-2026 08:43:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 08:43:27 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 08:43:27 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 08:43:27 Europe/Brussels] ✅ Connexion à la base de données réussie
+[12-Nov-2026 07:43:31 UTC] Initialisation de la session
+[12-Nov-2026 07:43:31 UTC] Session initialisée avec ID: 88dca942d7de341a90b78701d8769f4b
+[12-Nov-2026 07:43:31 UTC] Session data: Array
+(
+    [csrf_token] => 43fb3a91c4f867f2c54f60e25fa9cad25ae5ee25b8781a704479f140fc4c541a
+)
+
+[12-Nov-2026 08:43:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 08:43:31 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 08:43:31 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 08:43:31 Europe/Brussels] ✅ Connexion à la base de données réussie
+[12-Nov-2026 08:04:56 UTC] Initialisation de la session
+[12-Nov-2026 08:04:56 UTC] Session initialisée avec ID: 13f1045fa304b4004d893da11cb8d067
+[12-Nov-2026 08:04:56 UTC] Session data: Array
+(
+)
+
+[12-Nov-2026 09:04:56 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 09:04:56 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 09:04:56 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 09:04:56 Europe/Brussels] ✅ Connexion à la base de données réussie
+[12-Nov-2026 21:28:49 UTC] Initialisation de la session
+[12-Nov-2026 21:28:49 UTC] Session initialisée avec ID: 8df64274ebed4afbc323765a0503632e
+[12-Nov-2026 21:28:49 UTC] Session data: Array
+(
+)
+
+[12-Nov-2026 22:28:49 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 22:28:49 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 22:28:49 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 22:28:49 Europe/Brussels] ✅ Connexion à la base de données réussie
+[12-Nov-2026 21:58:32 UTC] Initialisation de la session
+[12-Nov-2026 21:58:32 UTC] Session initialisée avec ID: c191e7c29cb19666aeccb95c618e17f5
+[12-Nov-2026 21:58:32 UTC] Session data: Array
+(
+)
+
+[12-Nov-2026 22:58:32 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 22:58:32 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[12-Nov-2026 22:58:32 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[12-Nov-2026 22:58:32 Europe/Brussels] ✅ Connexion à la base de données réussie
+[13-Nov-2026 05:50:48 UTC] Initialisation de la session
+[13-Nov-2026 05:50:48 UTC] Session initialisée avec ID: 0188f3b592dd7a34df08498a6699cff7
+[13-Nov-2026 05:50:48 UTC] Session data: Array
+(
+)
+
+[13-Nov-2026 06:50:48 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[13-Nov-2026 06:50:48 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[13-Nov-2026 06:50:48 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[13-Nov-2026 06:50:48 Europe/Brussels] ✅ Connexion à la base de données réussie
+[13-Nov-2026 08:33:56 UTC] Initialisation de la session
+[13-Nov-2026 08:33:56 UTC] Session initialisée avec ID: a5593e2c528a46de9168ae3ff6e1dec3
+[13-Nov-2026 08:33:56 UTC] Session data: Array
+(
+)
+
+[13-Nov-2026 09:33:57 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[13-Nov-2026 09:33:57 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[13-Nov-2026 09:33:57 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[13-Nov-2026 09:33:57 Europe/Brussels] ✅ Connexion à la base de données réussie
+[13-Nov-2026 17:51:39 UTC] Initialisation de la session
+[13-Nov-2026 17:51:39 UTC] Session initialisée avec ID: 66ceae26c2936e6c046fbb4bfccea8ec
+[13-Nov-2026 17:51:39 UTC] Session data: Array
+(
+)
+
+[13-Nov-2026 18:51:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[13-Nov-2026 18:51:39 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[13-Nov-2026 18:51:39 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[13-Nov-2026 18:51:39 Europe/Brussels] ✅ Connexion à la base de données réussie
+[14-Nov-2026 02:33:55 UTC] Initialisation de la session
+[14-Nov-2026 02:33:55 UTC] Session initialisée avec ID: fc040f8faa57d0bdd1a80cee7518ed93
+[14-Nov-2026 02:33:55 UTC] Session data: Array
+(
+)
+
+[14-Nov-2026 03:33:55 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 03:33:55 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[14-Nov-2026 03:33:55 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[14-Nov-2026 03:33:55 Europe/Brussels] ✅ Connexion à la base de données réussie
+[14-Nov-2026 16:02:48 UTC] Initialisation de la session
+[14-Nov-2026 16:02:48 UTC] Session initialisée avec ID: eeb30b0a92e5e4cb3a72406bf5e21790
+[14-Nov-2026 16:02:48 UTC] Session data: Array
+(
+)
+
+[14-Nov-2026 17:02:48 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 17:02:48 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[14-Nov-2026 17:02:48 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[14-Nov-2026 17:02:48 Europe/Brussels] ✅ Connexion à la base de données réussie
+[14-Nov-2026 16:23:28 UTC] Initialisation de la session
+[14-Nov-2026 16:23:28 UTC] Session initialisée avec ID: fa1899ba97df228f96c62a5e26b6da0f
+[14-Nov-2026 16:23:28 UTC] Session data: Array
+(
+)
+
+[14-Nov-2026 17:23:28 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 17:23:28 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[14-Nov-2026 17:23:28 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[14-Nov-2026 17:23:28 Europe/Brussels] ✅ Connexion à la base de données réussie
+[15-Nov-2026 00:43:02 UTC] Initialisation de la session
+[15-Nov-2026 00:43:02 UTC] Session initialisée avec ID: df0c16d137bbb94a2f0de0d425441cb7
+[15-Nov-2026 00:43:02 UTC] Session data: Array
+(
+)
+
+[15-Nov-2026 01:43:02 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[15-Nov-2026 01:43:02 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[15-Nov-2026 01:43:02 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[15-Nov-2026 01:43:02 Europe/Brussels] ✅ Connexion à la base de données réussie
+[15-Nov-2026 06:35:05 UTC] Initialisation de la session
+[15-Nov-2026 06:35:05 UTC] Session initialisée avec ID: 4982208b978d5c689f045c8fafe76337
+[15-Nov-2026 06:35:05 UTC] Session data: Array
+(
+)
+
+[15-Nov-2026 07:35:05 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[15-Nov-2026 07:35:05 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[15-Nov-2026 07:35:05 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[15-Nov-2026 07:35:05 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 00:00:51 UTC] Initialisation de la session
+[16-Nov-2026 00:00:51 UTC] Session initialisée avec ID: c676e157f4a71b5d434f1934ef29db50
+[16-Nov-2026 00:00:51 UTC] Session data: Array
+(
+)
+
+[16-Nov-2026 01:00:51 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 01:00:51 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 01:00:51 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 01:00:51 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 00:01:11 UTC] Initialisation de la session
+[16-Nov-2026 00:01:11 UTC] Session initialisée avec ID: 2be43f58f6356866c4e1c0b2912b5862
+[16-Nov-2026 00:01:11 UTC] Session data: Array
+(
+)
+
+[16-Nov-2026 01:01:11 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 01:01:11 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 01:01:11 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 01:01:11 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 07:14:01 UTC] Initialisation de la session
+[16-Nov-2026 07:14:01 UTC] Session initialisée avec ID: 19f30a4be460debcca47f8c9bc353f2a
+[16-Nov-2026 07:14:01 UTC] Session data: Array
+(
+)
+
+[16-Nov-2026 08:14:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 08:14:01 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 08:14:01 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 08:14:01 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 13:02:15 UTC] Initialisation de la session
+[16-Nov-2026 13:02:15 UTC] Session initialisée avec ID: 0af4ea397f53b20f4f648341df3745de
+[16-Nov-2026 13:02:15 UTC] Session data: Array
+(
+)
+
+[16-Nov-2026 14:02:15 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 14:02:15 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 14:02:15 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 14:02:15 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 19:51:22 UTC] Initialisation de la session
+[16-Nov-2026 19:51:22 UTC] Session initialisée avec ID: 4080c6deae419df86ea4c9dd0363276d
+[16-Nov-2026 19:51:22 UTC] Session data: Array
+(
+    [csrf_token] => 569388f6f15e0410f0c1471e080f81c932a519909caed2ca3fe5e493216414eb
+)
+
+[16-Nov-2026 20:51:22 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 20:51:22 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 20:51:22 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 20:51:22 Europe/Brussels] ✅ Connexion à la base de données réussie
+[16-Nov-2026 19:51:23 UTC] Initialisation de la session
+[16-Nov-2026 19:51:23 UTC] Session initialisée avec ID: 4080c6deae419df86ea4c9dd0363276d
+[16-Nov-2026 19:51:23 UTC] Session data: Array
+(
+    [csrf_token] => 569388f6f15e0410f0c1471e080f81c932a519909caed2ca3fe5e493216414eb
+)
+
+[16-Nov-2026 20:51:23 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 20:51:23 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[16-Nov-2026 20:51:23 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[16-Nov-2026 20:51:23 Europe/Brussels] ✅ Connexion à la base de données réussie
+[17-Nov-2026 15:49:45 UTC] Initialisation de la session
+[17-Nov-2026 15:49:45 UTC] Session initialisée avec ID: a5d04eb3080dc898500c5604727e3008
+[17-Nov-2026 15:49:45 UTC] Session data: Array
+(
+    [csrf_token] => 1d4e1f9dfbb3a201841b1cfa03cab853169dcb6faff3a20d3568ac6cc952a349
+)
+
+[17-Nov-2026 16:49:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 16:49:45 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[17-Nov-2026 16:49:45 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[17-Nov-2026 16:49:45 Europe/Brussels] ✅ Connexion à la base de données réussie
+[17-Nov-2026 15:49:49 UTC] Initialisation de la session
+[17-Nov-2026 15:49:49 UTC] Session initialisée avec ID: a5d04eb3080dc898500c5604727e3008
+[17-Nov-2026 15:49:49 UTC] Session data: Array
+(
+    [csrf_token] => 1d4e1f9dfbb3a201841b1cfa03cab853169dcb6faff3a20d3568ac6cc952a349
+)
+
+[17-Nov-2026 16:49:49 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 16:49:49 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[17-Nov-2026 16:49:49 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[17-Nov-2026 16:49:49 Europe/Brussels] ✅ Connexion à la base de données réussie
+[18-Nov-2026 08:36:00 UTC] Initialisation de la session
+[18-Nov-2026 08:36:00 UTC] Session initialisée avec ID: 5e1d071a9e7ce5c8b352028523680079
+[18-Nov-2026 08:36:00 UTC] Session data: Array
+(
+    [csrf_token] => ebae9378bdfe85720161a2f8c52d8d7b585d5eef15afba88642bd94b60879f46
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794990068
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[18-Nov-2026 09:36:00 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 09:36:00 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[18-Nov-2026 09:36:00 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[18-Nov-2026 09:36:00 Europe/Brussels] ✅ Connexion à la base de données réussie
+[18-Nov-2026 10:18:50 UTC] Initialisation de la session
+[18-Nov-2026 10:18:50 UTC] Session initialisée avec ID: 31bd59c37acce22a368cd92250a1e920
+[18-Nov-2026 10:18:50 UTC] Session data: Array
+(
+)
+
+[18-Nov-2026 11:18:50 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 11:18:50 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[18-Nov-2026 11:18:50 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[18-Nov-2026 11:18:50 Europe/Brussels] ✅ Connexion à la base de données réussie
+[18-Nov-2026 21:04:07 UTC] Initialisation de la session
+[18-Nov-2026 21:04:07 UTC] Session initialisée avec ID: 89d1e4a7ed2e8fff4cc4fb7c1ac66b73
+[18-Nov-2026 21:04:07 UTC] Session data: Array
+(
+)
+
+[18-Nov-2026 22:04:07 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 22:04:07 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[18-Nov-2026 22:04:07 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[18-Nov-2026 22:04:07 Europe/Brussels] ✅ Connexion à la base de données réussie
+[18-Nov-2026 21:47:09 UTC] Initialisation de la session
+[18-Nov-2026 21:47:09 UTC] Session initialisée avec ID: dd738768d3e927dbe5bdcb30091dfdbd
+[18-Nov-2026 21:47:09 UTC] Session data: Array
+(
+)
+
+[18-Nov-2026 22:47:09 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 22:47:09 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[18-Nov-2026 22:47:09 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[18-Nov-2026 22:47:09 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:12 UTC] Initialisation de la session
+[19-Nov-2026 00:24:12 UTC] Session initialisée avec ID: 5cc34ca5c09f047886d632d2ad463199
+[19-Nov-2026 00:24:12 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 00:24:12 UTC] Initialisation de la session
+[19-Nov-2026 01:24:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 00:24:12 UTC] Session initialisée avec ID: d22a3c0f574011ff9ebd61fc889be3e3
+[19-Nov-2026 00:24:12 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:12 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:12 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:12 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 01:24:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:12 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:12 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:12 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: c83e443277b3216f4084470d2e6ee0aa
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: ecd37b0645bcf7daf3b6f60c398b2c22
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: a2a4c0c4aee3d9278753f95e1cce42f6
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 29652bb97d786596fa531ed0ac0ae9bb
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: a894d9f0b742f815e6d274378bfdfea3
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: fa1880b5e008636dd2851b5a97c0e121
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 6e86c5531dd68fc8925aef9e2ed68c94
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 2ba3383c2d4346b73fc7431c7e21a630
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 54283b0e311ebd4c19c503828ead443a
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 9f5ad6a5ac9992dc2490176992c23bb3
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:13 UTC] Initialisation de la session
+[19-Nov-2026 00:24:13 UTC] Session initialisée avec ID: 48e1b2e2d6b76e682de13222289f432a
+[19-Nov-2026 00:24:13 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 00:24:14 UTC] Initialisation de la session
+[19-Nov-2026 00:24:14 UTC] Session initialisée avec ID: abf54b4a64c23a39cc8ffdc823f5b25f
+[19-Nov-2026 00:24:14 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 01:24:14 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 01:24:14 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 01:24:14 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 01:24:14 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 18:25:42 UTC] Initialisation de la session
+[19-Nov-2026 18:25:42 UTC] Session initialisée avec ID: 1c8055640567dffb35d5ecfa841af03b
+[19-Nov-2026 18:25:42 UTC] Session data: Array
+(
+    [csrf_token] => d841698793805b823e2f686fe443deae49882c7c568b511d12d723908a9635f8
+)
+
+[19-Nov-2026 19:25:42 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 19:25:42 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 19:25:42 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 19:25:42 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 18:25:45 UTC] Initialisation de la session
+[19-Nov-2026 18:25:45 UTC] Session initialisée avec ID: 1c8055640567dffb35d5ecfa841af03b
+[19-Nov-2026 18:25:45 UTC] Session data: Array
+(
+    [csrf_token] => d841698793805b823e2f686fe443deae49882c7c568b511d12d723908a9635f8
+)
+
+[19-Nov-2026 19:25:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 19:25:45 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 19:25:45 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 19:25:45 Europe/Brussels] ✅ Connexion à la base de données réussie
+[19-Nov-2026 21:30:35 UTC] Initialisation de la session
+[19-Nov-2026 21:30:35 UTC] Session initialisée avec ID: 8fc620d87b7e61943c47366df7841805
+[19-Nov-2026 21:30:35 UTC] Session data: Array
+(
+)
+
+[19-Nov-2026 22:30:35 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[19-Nov-2026 22:30:35 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[19-Nov-2026 22:30:35 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[19-Nov-2026 22:30:35 Europe/Brussels] ✅ Connexion à la base de données réussie
+[20-Nov-2026 01:26:16 UTC] Initialisation de la session
+[20-Nov-2026 01:26:16 UTC] Session initialisée avec ID: 0a4edac245e9913a9f6edace4cf543fc
+[20-Nov-2026 01:26:16 UTC] Session data: Array
+(
+)
+
+[20-Nov-2026 02:26:16 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[20-Nov-2026 02:26:16 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[20-Nov-2026 02:26:16 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[20-Nov-2026 02:26:16 Europe/Brussels] ✅ Connexion à la base de données réussie
+[20-Nov-2026 05:34:27 UTC] Initialisation de la session
+[20-Nov-2026 05:34:27 UTC] Session initialisée avec ID: 8fb8a46cf32b57a1443f5e5e6c749ae3
+[20-Nov-2026 05:34:27 UTC] Session data: Array
+(
+)
+
+[20-Nov-2026 06:34:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[20-Nov-2026 06:34:27 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[20-Nov-2026 06:34:27 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[20-Nov-2026 06:34:27 Europe/Brussels] ✅ Connexion à la base de données réussie
+[20-Nov-2026 07:56:16 UTC] Initialisation de la session
+[20-Nov-2026 07:56:16 UTC] Session initialisée avec ID: d830b6980db1248a6374e6d140b2e214
+[20-Nov-2026 07:56:16 UTC] Session data: Array
+(
+)
+
+[20-Nov-2026 08:56:16 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[20-Nov-2026 08:56:16 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[20-Nov-2026 08:56:16 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[20-Nov-2026 08:56:16 Europe/Brussels] ✅ Connexion à la base de données réussie
+[20-Nov-2026 14:09:13 UTC] Initialisation de la session
+[20-Nov-2026 14:09:13 UTC] Session initialisée avec ID: fe65494cec0d4a5281fb2954ac413ad6
+[20-Nov-2026 14:09:13 UTC] Session data: Array
+(
+)
+
+[20-Nov-2026 15:09:13 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[20-Nov-2026 15:09:13 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[20-Nov-2026 15:09:13 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[20-Nov-2026 15:09:13 Europe/Brussels] ✅ Connexion à la base de données réussie
+[20-Nov-2026 14:14:31 UTC] Initialisation de la session
+[20-Nov-2026 14:14:31 UTC] Session initialisée avec ID: 2d0569b104869c8231811a7c0f116558
+[20-Nov-2026 14:14:31 UTC] Session data: Array
+(
+)
+
+[20-Nov-2026 15:14:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[20-Nov-2026 15:14:31 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[20-Nov-2026 15:14:31 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[20-Nov-2026 15:14:31 Europe/Brussels] ✅ Connexion à la base de données réussie
+[21-Nov-2026 05:58:20 UTC] Initialisation de la session
+[21-Nov-2026 05:58:20 UTC] Session initialisée avec ID: 456648dcc140f7b09387e968e54a0321
+[21-Nov-2026 05:58:20 UTC] Session data: Array
+(
+)
+
+[21-Nov-2026 06:58:20 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[21-Nov-2026 06:58:20 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[21-Nov-2026 06:58:20 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[21-Nov-2026 06:58:20 Europe/Brussels] ✅ Connexion à la base de données réussie
+[21-Nov-2026 14:31:33 UTC] Initialisation de la session
+[21-Nov-2026 14:31:33 UTC] Session initialisée avec ID: 6bd0f0a1163c9d8f5c9c2d60e5decbeb
+[21-Nov-2026 14:31:33 UTC] Session data: Array
+(
+)
+
+[21-Nov-2026 15:31:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[21-Nov-2026 15:31:33 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[21-Nov-2026 15:31:33 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[21-Nov-2026 15:31:33 Europe/Brussels] ✅ Connexion à la base de données réussie
+[22-Nov-2026 01:53:36 UTC] Initialisation de la session
+[22-Nov-2026 01:53:36 UTC] Session initialisée avec ID: 231c1585b03ff8a273f460620e93a143
+[22-Nov-2026 01:53:36 UTC] Session data: Array
+(
+)
+
+[22-Nov-2026 02:53:36 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 02:53:36 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Nov-2026 02:53:36 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Nov-2026 02:53:36 Europe/Brussels] ✅ Connexion à la base de données réussie
+[22-Nov-2026 02:18:07 UTC] Initialisation de la session
+[22-Nov-2026 02:18:07 UTC] Session initialisée avec ID: 0bd1147afc1bc29de73ee82b4e0d5f4b
+[22-Nov-2026 02:18:07 UTC] Session data: Array
+(
+)
+
+[22-Nov-2026 03:18:07 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 03:18:07 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Nov-2026 03:18:07 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Nov-2026 03:18:07 Europe/Brussels] ✅ Connexion à la base de données réussie
+[22-Nov-2026 08:48:58 UTC] Initialisation de la session
+[22-Nov-2026 08:48:58 UTC] Session initialisée avec ID: 96f904bd203ec6e7f0892e2f4867dded
+[22-Nov-2026 08:48:58 UTC] Session data: Array
+(
+)
+
+[22-Nov-2026 09:48:58 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 09:48:58 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Nov-2026 09:48:58 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Nov-2026 09:48:58 Europe/Brussels] ✅ Connexion à la base de données réussie
+[22-Nov-2026 09:09:20 UTC] Initialisation de la session
+[22-Nov-2026 09:09:20 UTC] Session initialisée avec ID: 4feb1857951fa0b8042bd6ad8cd2990f
+[22-Nov-2026 09:09:20 UTC] Session data: Array
+(
+)
+
+[22-Nov-2026 10:09:20 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 10:09:20 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Nov-2026 10:09:20 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Nov-2026 10:09:20 Europe/Brussels] ✅ Connexion à la base de données réussie
+[22-Nov-2026 11:11:37 UTC] Initialisation de la session
+[22-Nov-2026 11:11:37 UTC] Session initialisée avec ID: d6dc3dca13e40ad81caac9ca8df78c7e
+[22-Nov-2026 11:11:37 UTC] Session data: Array
+(
+)
+
+[22-Nov-2026 12:11:37 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 12:11:37 Europe/Brussels] 🔄 Tentative de connexion à la base de données...
+[22-Nov-2026 12:11:37 Europe/Brussels] 📊 Paramètres DB: Host=localhost, DB=cool5792_sports_events
+[22-Nov-2026 12:11:37 Europe/Brussels] ✅ Connexion à la base de données réussie

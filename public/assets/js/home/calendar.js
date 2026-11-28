@@ -4,9 +4,14 @@
  * Utilisation: composant calendrier sur la home.
  * Dépendances: FullCalendar 6, selectDate() exposée par les filtres si présente.
  */
-document.addEventListener('DOMContentLoaded', function() {
+// Initialisation différée : appelée par lazy-mount.js quand le
+// calendrier devient visible, ou au DOMContentLoaded si la lib est
+// déjà chargée (inclusion directe sans lazy-mount).
+function initCalendar() {
     const calendarEl = document.getElementById('calendar');
-    if (!calendarEl) return;
+    // Attention : window.calendar vaut déjà l'élément #calendar
+    // (named property) — on vérifie une instance FullCalendar.
+    if (!calendarEl || window.calendar instanceof FullCalendar.Calendar) return;
     
     window.calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
@@ -69,10 +74,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof EventsAPI !== 'undefined') {
         EventsAPI.getAllEvents().then(events => {
             window.allEvents = events;
-            // Mettre à jour les marqueurs de la carte si disponible
-            if (window.mapFunctions && typeof window.mapFunctions.updateMapMarkers === 'function') {
-                try { window.mapFunctions.updateMapMarkers(window.allEvents); } catch (e) { /* no-op */ }
-            }
+            // Les marqueurs de carte sont pilotés par filters.js (état filtré)
+            // — ne pas les réécrire ici avec le dataset complet.
     
             // Grouper les événements par date
             const eventsByDate = Object.groupBy(events, event => event.date.split(' ')[0]);
@@ -93,4 +96,11 @@ document.addEventListener('DOMContentLoaded', function() {
             window.calendar.addEventSource(calendarEvents);
         });
     }
+}
+
+// Compat : si FullCalendar est déjà chargé (inclusion directe),
+// init au DOMContentLoaded comme avant. En mode lazy-mount,
+// FullCalendar est absent ici et lazy-mount appellera initCalendar().
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof FullCalendar !== 'undefined') initCalendar();
 });

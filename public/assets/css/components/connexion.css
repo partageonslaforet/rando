@@ -12,6 +12,110 @@
     max-width: 570px !important;
 }
 
+/* Rappel abonnement : dialog plus large pour que le titre tienne sur une ligne */
+#subscribeReminderModal.auth-modal .modal-dialog {
+    max-width: 560px !important;
+}
+
+#subscribeReminderModal.auth-modal .modal-title {
+    font-size: 1.5rem !important;
+}
+
+/* Bootstrap ajoute un padding-right de compensation scrollbar à .modal,
+   ce qui décale le dialog à gauche : on le neutralise pour rester centré */
+#subscribeReminderModal.modal {
+    padding-right: 0 !important;
+}
+
+/* Centrage horizontal garanti : .modal en flex centre son dialog
+   indépendamment des marges/compensations */
+#subscribeReminderModal.modal.show {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+#subscribeReminderModal.modal .modal-dialog {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* « Ne plus me rappeler » : lien discret souligné */
+#subscribeReminderModal #subscribeReminderDismiss {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0.25rem 0.5rem;
+}
+
+#subscribeReminderModal #subscribeReminderDismiss:hover {
+    color: var(--green-dark);
+}
+
+/* Mobile : modale rappel très compacte */
+@media (max-width: 576px) {
+    #subscribeReminderModal.auth-modal .modal-dialog {
+        max-width: 290px !important;
+        margin: 0.5rem auto;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-content {
+        padding: 0.75rem !important;
+        border-radius: 16px !important;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-header {
+        padding: 0 !important;
+    }
+
+    #subscribeReminderModal.auth-modal .auth-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+        border-radius: 8px;
+    }
+
+    #subscribeReminderModal.auth-modal .btn-close {
+        width: 28px;
+        height: 28px;
+        right: 0.5rem;
+        top: 0.5rem;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-title {
+        font-size: 1rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    #subscribeReminderModal.auth-modal .auth-intro {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.5rem !important;
+        line-height: 1.3 !important;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-body {
+        padding: 0.1rem 0.5rem 0.5rem !important;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-footer {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0 0.5rem 0.5rem !important;
+    }
+
+    #subscribeReminderModal.auth-modal .modal-footer .btn {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8rem;
+    }
+
+    /* Boutons principaux d'abord, lien discret en dessous */
+    #subscribeReminderModal.auth-modal #subscribeReminderDismiss {
+        order: 2;
+        font-size: 0.75rem;
+    }
+}
+
 .auth-modal .modal-content {
     background-color: var(--surface-green) !important;
     border: 1px solid var(--border-green) !important;
@@ -165,7 +269,7 @@
 }
 
 .bi.bi-eye {
-    color: color-mix(in srgb, var(--primary-color) 50%, transparent) !important;
+    color: color-mix(in srgb, var(--primary-color) 50%, transparent) !important !important;
 }
 
 .auth-modal .input-group .toggle-password:hover,
@@ -195,7 +299,8 @@
     margin-right: 0.5rem !important;
     background-color: var(--light-text) !important;
     transition: border-color 0.15s ease, background-color 0.15s ease !important;
-}
+    border-color: var(--primary-color) !important;
+    }
 
 .auth-modal .form-check-input:checked {
     background-color: var(--primary-color) !important;
@@ -226,7 +331,7 @@
     display: block !important;
     width: 100% !important;
     min-height: 54px !important;
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border: 1px solid var(--primary-color) !important;
     color: var(--light-text) !important;
     border-radius: 14px !important;

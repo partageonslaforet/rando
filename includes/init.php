@@ -17,6 +17,14 @@ require_once dirname(__DIR__) . '/logs/error.log.php';
 // Initialiser la session de manière sécurisée
 initSession();
 
+// En-têtes de sécurité (complète le .htaccess dont les directives
+// Header ne passent pas le proxy PowerBoost sur les pages PHP)
+if (!headers_sent()) {
+    header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    header('Permissions-Policy: geolocation=(self), camera=(), microphone=(), usb=()');
+    header("Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://code.jquery.com https://matomorando.partageonslaforet.be; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com https://cdnjs.cloudflare.com https://matomorando.partageonslaforet.be; connect-src 'self' https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://matomorando.partageonslaforet.be; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
+}
+
 // Charger les configurations
 $configFiles = [
     '/config/database.php'

@@ -137,7 +137,7 @@
 }
 
 .step.active .step-button {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text) !important;
     border-radius: 50%;
     border-color: var(--primary-color) !important;
@@ -333,7 +333,7 @@ input[type="time"]:focus {
 #nextButton:hover,
 #addBtn:hover,
 #submitButton:hover {
-    background: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     color: var(--light-text) !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 8px color-mix(in srgb, var(--green-dark) 30%, transparent);
@@ -364,7 +364,7 @@ input[type="time"]:focus {
 
 .form-navigation #nextButton,
 .form-navigation #publishButton {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border-color: var(--primary-color) !important;
     color: var(--light-text) !important;
 }
@@ -383,7 +383,7 @@ input[type="time"]:focus {
 }
 
 .form-navigation #saveDraftButton:hover {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     color: var(--light-text) !important;
 }
 
@@ -1379,7 +1379,7 @@ input[type="time"]:focus {
 }
 
 .activity-tag.selected {
-    background-color: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }

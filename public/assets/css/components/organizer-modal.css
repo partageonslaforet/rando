@@ -1,0 +1,144 @@
+/* ================================================================
+   Modale profil organisateur (#organizerModal)
+   Partagée entre la page « Mon profil » et le wizard de création
+   d'événement. Charte : même rendu que les autres formulaires.
+   ================================================================ */
+
+/* Header doux de la modale */
+#organizerModal .organizer-modal {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--border-green);
+}
+
+#organizerModal .modal-hero {
+    padding: 16px 2rem;
+}
+
+#organizerModal .modal-breadcrumb {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin: 0 0 6px;
+}
+
+#organizerModal .modal-title-hero {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#organizerModal .modal-subtitle {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Empêche le scroll horizontal dans la modale */
+#organizerModal .modal-body {
+    overflow-x: hidden;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+#organizerProfileForm {
+    overflow-y: auto;
+}
+
+/* Footer : boutons responsive */
+#organizerModal .modal-footer {
+    gap: 10px;
+}
+
+/* Annule le style global .modal .btn-primary (width:100%, margin-bottom:1rem) */
+#organizerModal .modal-footer .btn {
+    width: 100%;
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    #organizerModal .modal-footer .btn {
+        width: auto;
+    }
+}
+
+/* Couleurs spécifiques des boutons */
+#organizerModal .modal-footer .btn-save {
+    background: var(--primary-color-background) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--light-text) !important;
+}
+
+#organizerModal .modal-footer .btn-save:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+#organizerModal .modal-footer .btn-cancel {
+    background-color: var(--danger-color) !important;
+    border-color: var(--danger-color) !important;
+    color: var(--light-text) !important;
+}
+
+#organizerModal .modal-footer .btn-cancel:hover {
+    background-color: var(--danger-hover) !important;
+    border-color: var(--danger-hover) !important;
+}
+
+/* Aperçu logo dans la modale */
+.logo-preview-container {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px dashed color-mix(in srgb, #000 25%, transparent);
+    border-radius: 12px;
+    background: var(--surface-green);
+}
+
+.logo-preview-container .image-container {
+    position: relative;
+    display: inline-block;
+}
+
+#logo_preview {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+
+.logo-preview-container .btn-remove {
+    position: absolute;
+    top: 0;
+    right: 5px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--danger-color);
+    z-index: 1;
+}
+
+/* Champs requis & feedback (identique à "Créer un événement") */
+.required-field::after {
+    content: " *";
+    color: var(--danger-color) !important;
+    font-weight: bold;
+}
+
+#organizerModal .invalid-feedback {
+    display: none;
+    color: var(--danger-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+#organizerModal .form-control.is-invalid ~ .invalid-feedback,
+#organizerModal form.was-validated .form-control:invalid ~ .invalid-feedback {
+    display: block;
+}
+
+#organizerModal .form-control.is-invalid,
+#organizerModal form.was-validated .form-control:invalid {
+    border-color: var(--danger-color) !important;
+}

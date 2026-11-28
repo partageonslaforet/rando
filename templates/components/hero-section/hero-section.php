@@ -17,6 +17,7 @@ function render_hero_section() {
                         id="searchInput"
                         class="form-control" 
                         placeholder="Rechercher un événement ou une organisation..." 
+                        aria-label="Rechercher un événement ou une organisation"
                         name="search"
                         value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>">
                     <button class="btn btn-outline-secondary" type="button" id="searchButton" title="Rechercher" aria-label="Rechercher">

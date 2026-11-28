@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Mettre à jour la liste des événements si la fonction existe
             if (window.eventListFunctions && typeof window.eventListFunctions.updateEventsList === 'function') {
-                window.eventListFunctions.updateEventsList(data);
+                window.eventListFunctions.updateEventsList(data, pagination && pagination.total);
             } else {
                 console.warn('eventListFunctions.updateEventsList n\'est pas disponible');
             }
@@ -75,12 +75,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Calculer les compteurs sur la page courante (en attendant un endpoint de compteurs paginés)
             const now = new Date();
-            const upcomingEvents = data.filter(event => new Date(event.date) > now);
+            const upcomingEvents = data.filter(event => new Date(String(event.date).replace(' ', 'T')) > now);
             const todayEvents = data.filter(event => {
-                const eventDate = new Date(event.date);
+                const eventDate = new Date(String(event.date).replace(' ', 'T'));
                 return eventDate.toDateString() === now.toDateString();
             });
-            const pastEvents = data.filter(event => new Date(event.date) < now);
+            const pastEvents = data.filter(event => new Date(String(event.date).replace(' ', 'T')) < now);
 
             // Mettre à jour les badges avec vérification
             const updateBadge = (selector, value) => {

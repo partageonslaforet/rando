@@ -21,9 +21,11 @@ try {
         respond(['success' => false, 'error' => 'Méthode non autorisée'], 405);
     }
 
-    $name    = trim($_POST['name'] ?? '');
+    // Strip CR/LF : $name et $subject finissent dans des en-têtes email
+    // (Reply-To, Subject) — sans ça, injection d'en-têtes (Bcc, spam relay).
+    $name    = str_replace(["\r", "\n"], ' ', trim($_POST['name'] ?? ''));
     $email   = trim($_POST['email'] ?? '');
-    $subject = trim($_POST['subject'] ?? '');
+    $subject = str_replace(["\r", "\n"], ' ', trim($_POST['subject'] ?? ''));
     $message = trim($_POST['message'] ?? '');
     $copy    = isset($_POST['copy']) && in_array($_POST['copy'], ['1','on','true'], true);
 

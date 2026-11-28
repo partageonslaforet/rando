@@ -445,12 +445,41 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalSubject = document.getElementById('campaignModalSubject');
         const modalBody = document.getElementById('campaignModalBody');
         const modalSource = document.getElementById('campaignModalSource');
-        const modalTestTo = document.getElementById('campaignModalTestTo');
+        const modalSendTo = document.getElementById('campaignModalSendTo');
         const modalResult = document.getElementById('campaignModalResult');
         const modalSave = document.getElementById('campaignModalSave');
-        const modalTest = document.getElementById('campaignModalTestBtn');
+        const modalSend = document.getElementById('campaignModalSendBtn');
+        const modalSendToBlock = document.getElementById('campaignModalSendToBlock');
+        const modalTargetHint = document.getElementById('campaignModalTargetHint');
 
+        const MODE_CONTACTS = '__contacts__';
+        const MODE_MANUAL = '__manual__';
+
+        function targetMode() {
+            return modalSource ? modalSource.value : '';
+        }
+
+        // Affiche le champ adresses en mode manuel + aide contextuelle de la cible
+        function refreshTargetUI() {
+            const mode = targetMode();
+            if (modalSendToBlock) modalSendToBlock.classList.toggle('d-none', mode !== MODE_MANUAL);
+            if (!modalTargetHint) return;
+            if (mode === MODE_CONTACTS) {
+                const n = window.MAILING_FILTERED_CHECKED ? window.MAILING_FILTERED_CHECKED().length : 0;
+                modalTargetHint.textContent = n + ' contact(s) coché(s) dans le carnet recevront cet email.';
+            } else if (mode === MODE_MANUAL) {
+                modalTargetHint.textContent = 'Saisissez une ou plusieurs adresses email ci-dessous.';
+            } else if (mode === '') {
+                modalTargetHint.textContent = 'Tous les contacts actifs du carnet recevront cet email.';
+            } else {
+                modalTargetHint.innerHTML = 'Provenance <code>' + esc(mode) + '</code> — les inscrits du site sont exclus.';
+            }
+        }
+        if (modalSource) modalSource.addEventListener('change', refreshTargetUI);
+
+        let sendCloseTimer = null;
         function closeCampaignModal() {
+            if (sendCloseTimer) { clearTimeout(sendCloseTimer); sendCloseTimer = null; }
             campaignModal.classList.add('d-none');
             modalResult.classList.add('d-none');
         }
@@ -461,7 +490,9 @@ document.addEventListener('DOMContentLoaded', function() {
             modalTitle.textContent = c ? 'Modifier la campagne' : 'Nouvelle campagne';
             modalSubject.value = c ? c.subject : '';
             modalBody.value = c ? c.body : '';
-            if (modalSource) modalSource.value = (c && c.source) ? c.source : '';
+            if (sendCloseTimer) { clearTimeout(sendCloseTimer); sendCloseTimer = null; }
+            if (modalSource) modalSource.value = c ? (c.source || '') : MODE_CONTACTS;
+            refreshTargetUI();
             modalResult.classList.add('d-none');
             campaignModal.classList.remove('d-none');
             modalSubject.focus();
@@ -492,7 +523,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 const response = await fetch('/api/admin/mailing/campaigns.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'save', id: parseInt(modalId.value, 10), subject, body, source: modalSource ? modalSource.value : '' })
+                    body: JSON.stringify({ action: 'save', id: parseInt(modalId.value, 10), subject, body,
+                        source: (targetMode() === MODE_CONTACTS || targetMode() === MODE_MANUAL) ? '' : targetMode() })
                 });
                 const data = await response.json();
                 if (data.success) {
@@ -516,34 +548,90 @@ document.addEventListener('DOMContentLoaded', function() {
             openMailPreview(modalSubject.value.trim(), modalBody.value.trim(), previewContactId);
         });
 
-        modalTest.addEventListener('click', async function() {
+        modalSend.addEventListener('click', async function() {
             const subject = modalSubject.value.trim();
             const body = modalBody.value.trim();
-            const to = modalTestTo.value.trim();
-            if (!subject || !body || !to) {
-                modalResult.textContent = 'Objet, message et adresse de test requis';
+            const mode = targetMode();
+            const showErr = function(msg) {
+                modalResult.textContent = msg;
                 modalResult.classList.remove('d-none', 'alert-success');
                 modalResult.classList.add('alert-danger');
+            };
+            if (!subject || !body) {
+                showErr('Objet et message requis');
                 return;
             }
-            modalTest.disabled = true;
+
+            // Résolution de la cible : adresses manuelles / contacts cochés / source
+            const payload = { subject: subject, body: body, campaign_id: parseInt(modalId.value, 10) || 0 };
+            if (mode === MODE_MANUAL) {
+                const toList = modalSendTo.value.split(/[,\s;]+/)
+                    .map(function(a) { return a.trim(); })
+                    .filter(Boolean);
+                if (!toList.length) {
+                    showErr('Au moins un destinataire requis');
+                    return;
+                }
+                payload.send_to = toList;
+            } else if (mode === MODE_CONTACTS) {
+                const ids = window.MAILING_FILTERED_CHECKED ? window.MAILING_FILTERED_CHECKED() : [];
+                if (!ids.length) {
+                    showErr('Aucun contact coché dans le carnet');
+                    return;
+                }
+                payload.ids = ids;
+                payload.source = '';
+                if (!(await askSendConfirm(subject, ids.length, 'Envoi limité aux contacts cochés dans le carnet.'))) return;
+            } else {
+                payload.source = mode;
+                let count = 0;
+                try {
+                    const res = await fetch('/api/admin/mailing/count.php' + (mode ? '?source=' + encodeURIComponent(mode) : ''));
+                    const d = await res.json();
+                    if (d && d.success && d.data && typeof d.data.count === 'number') count = d.data.count;
+                } catch (e) { /* garde le fallback DOM */ }
+                if (!count) count = activeCount();
+                if (!count) {
+                    showErr('Aucun destinataire pour cette cible');
+                    return;
+                }
+                if (!(await askSendConfirm(subject, count, ''))) return;
+            }
+
+            modalSend.disabled = true;
             try {
                 const response = await fetch('/api/admin/mailing/send.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ subject, body, test_to: to })
+                    body: JSON.stringify(payload)
                 });
                 const data = await response.json();
-                modalResult.textContent = data.message;
-                modalResult.classList.remove('d-none', 'alert-success', 'alert-danger');
-                modalResult.classList.add(data.success ? 'alert-success' : 'alert-danger');
+                const results = data && data.data && data.data.results;
+                if (data.success) {
+                    // Succès : message affiché 5 s, puis la modale se ferme automatiquement
+                    modalResult.innerHTML = results && results.length
+                        ? '<strong>' + esc(data.message) + '</strong>' +
+                          '<ul class="mb-0 mt-2" style="max-height:200px;overflow:auto">' +
+                          results.map(function(r) {
+                              return '<li class="' + (r.ok ? 'text-success' : 'text-danger') + '">' +
+                                  esc(r.email) + (r.ok ? ' — envoyé' : ' — ' + esc(r.error || 'échec')) + '</li>';
+                          }).join('') + '</ul>'
+                        : esc(data.message || 'Envoi terminé');
+                    modalResult.classList.remove('d-none', 'alert-danger');
+                    modalResult.classList.add('alert-success');
+                    sendCloseTimer = setTimeout(closeCampaignModal, 5000);
+                } else {
+                    modalResult.textContent = data && data.message ? data.message : 'Une erreur est survenue';
+                    modalResult.classList.remove('d-none', 'alert-success');
+                    modalResult.classList.add('alert-danger');
+                }
             } catch (error) {
                 console.error('Erreur:', error);
                 modalResult.textContent = 'Erreur de communication avec le serveur';
                 modalResult.classList.remove('d-none', 'alert-success');
                 modalResult.classList.add('alert-danger');
             } finally {
-                modalTest.disabled = false;
+                modalSend.disabled = false;
             }
         });
     }

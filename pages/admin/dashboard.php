@@ -676,7 +676,7 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
                     <td><?= $orgTxt ?></td>
                     <td><span class="status-badge <?= $badgeClass ?>"><?php if ($status === 'approved'): ?>Actif<?php elseif ($status === 'rejected'): ?>Rejeté<?php elseif ($status === 'expired'): ?>Échu<?php else: ?>En attente<?php endif; ?></span></td>
                     <td class="text-end actions-cell">
-                      <a href="/pages/admin/view_event.php?id=<?= (int)$event['id'] ?>" class="btn btn-sm btn-view btn-pill"><i class="bi bi-eye"></i> Voir</a>
+                      <a href="/pages/admin/view_event.php?id=<?= (int)$event['id'] ?>#eventMap" class="btn btn-sm btn-view btn-pill"><i class="bi bi-eye"></i> Voir</a>
                       <?php if ($status === 'approved'): ?>
                         <?php $alreadyNotified = !empty($event['organizer_notified_at']); ?>
                         <button type="button" class="btn btn-sm btn-<?= $alreadyNotified ? 'outline-secondary' : 'btn-notify' ?> btn-pill"
@@ -1489,25 +1489,24 @@ include __DIR__ . '/../../templates/layouts/header-solid.php';
             <div class="mb-3">
               <label for="campaignModalSource" class="form-label fw-semibold">Cible</label>
               <select id="campaignModalSource" class="form-select">
+                <option value="__contacts__">Contacts sélectionnés dans le carnet</option>
+                <option value="__manual__">Adresses saisies à la main</option>
                 <option value="">Tous les contacts</option>
                 <?php foreach ($mailingSources as $ms): ?>
                   <option value="<?= htmlspecialchars($ms) ?>"><?= htmlspecialchars($ms) ?></option>
                 <?php endforeach; ?>
               </select>
-              <div class="form-text">Restreindre l'envoi à une provenance (ex. <code>cal2027</code> = emails du calendrier 2027). Les inscrits du site sont exclus.</div>
+              <div class="form-text" id="campaignModalTargetHint"></div>
             </div>
-            <div class="row g-2 align-items-end mb-3">
-              <div class="col-md-7">
-                <label for="campaignModalTestTo" class="form-label fw-semibold">Adresse de test</label>
-                <input type="email" id="campaignModalTestTo" class="form-control" placeholder="vous@exemple.be">
-              </div>
-              <div class="col-md-auto">
-                <button type="button" id="campaignModalTestBtn" class="btn btn-outline-primary"><i class="bi bi-envelope-check"></i> Envoyer un test</button>
-              </div>
+            <div class="mb-3 d-none" id="campaignModalSendToBlock">
+              <label for="campaignModalSendTo" class="form-label fw-semibold">Destinataires</label>
+              <input type="text" id="campaignModalSendTo" class="form-control" placeholder="vous@exemple.be, autre@exemple.be">
+              <div class="form-text">Séparez les adresses par des virgules — un email est envoyé à chacune.</div>
             </div>
-            <div class="d-flex gap-2">
+            <div class="d-flex gap-2 flex-wrap">
               <button type="button" id="campaignModalSave" class="btn btn-success"><i class="bi bi-save"></i> Enregistrer</button>
               <button type="button" id="campaignModalPreview" class="btn btn-outline-primary"><i class="bi bi-eye"></i> Aperçu</button>
+              <button type="button" id="campaignModalSendBtn" class="btn btn-primary"><i class="bi bi-envelope-check"></i> Envoyer</button>
               <button type="button" id="campaignModalCancel" class="btn btn-outline-secondary">Annuler</button>
             </div>
             <div id="campaignModalResult" class="alert d-none mt-3 mb-0"></div>

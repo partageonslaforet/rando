@@ -67,7 +67,7 @@
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border-color: var(--primary-color) !important;
     color: #fff !important ;
 }
@@ -147,7 +147,7 @@
 }
 
 .filter-tab.active {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
 }
 
@@ -176,7 +176,7 @@
 }
 
 .filter-category.active {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
 }
 
@@ -564,7 +564,7 @@
 }
 
 .distance-geoloc:hover {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
 }
 
@@ -692,5 +692,93 @@
 
     .date-filter [data-datefilter] {
         flex: 0 1 auto;
+    }
+}
+
+/* ============================================================
+   Bouton « Filtres » — repli mobile (< 992px, breakpoint col-lg)
+   ============================================================ */
+.filters-toggle,
+.filters-toggle-row {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .filters-toggle-row {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .filters-toggle-row .filters-toggle {
+        flex: 1;
+    }
+
+    .filters-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.7rem 1rem;
+        border: none;
+        border-radius: 12px;
+        background: var(--primary-color-background);
+        color: var(--light-text);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .filters-toggle .filters-chevron {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 6px solid var(--light-text);
+        transition: transform 0.2s;
+    }
+
+    .filters-toggle[aria-expanded="true"] .filters-chevron {
+        transform: rotate(180deg);
+    }
+
+    .filters-tags {
+        display: flex;
+        gap: 0.3rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: hidden;
+        max-height: 3.2rem;
+    }
+
+    .filters-tag {
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        background: var(--light-text);
+        color: var(--green-dark);
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .filters-reset {
+        flex: 0 0 auto;
+        border: none;
+        border-radius: 12px;
+        padding: 0.7rem 0.9rem;
+        background: var(--light-text);
+        color: var(--green-dark);
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .filters-collapsible {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+    }
+
+    .filters-collapsible.open {
+        max-height: 2500px;
     }
 }

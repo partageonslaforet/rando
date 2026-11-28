@@ -561,3 +561,10 @@
 .calendar-day.today .event-indicator {
     background-color: var(--light-text);
 }
+/* A11y WCAG AA : contraste des en-têtes de colonnes et numéros de jour FullCalendar */
+.fc-col-header-cell-cushion,
+.fc-daygrid-day-number,
+.fc-list-day-text,
+.fc-list-day-side {
+    color: var(--green-dark);
+}

@@ -16,9 +16,7 @@ async function ensureRichEventsData() {
         if (typeof EventsAPI !== 'undefined' && needsUpgrade) {
             const events = await EventsAPI.getAllEvents();
             window.allEvents = events;
-            if (window.mapFunctions?.updateMapMarkers) {
-                window.mapFunctions.updateMapMarkers(window.allEvents);
-            }
+            // Pas de repaint des marqueurs ici : filters.js pilote l'état filtré.
         }
     } catch (e) {
         // console.warn('Impossible d’enrichir les événements via API:', e);
@@ -102,6 +100,12 @@ function initMap() {
 
 // Fonction pour obtenir les événements actuels en fonction des filtres
 function getCurrentEvents() {
+    // filters.js expose le dernier dataset filtré destiné à la carte ;
+    // indispensable quand map.js se charge après filterEvents (lazy-mount).
+    if (Array.isArray(window.lastMapEvents)) {
+        return window.lastMapEvents;
+    }
+
     if (!window.allEvents || !window.currentFilters) {
         return [];
     }

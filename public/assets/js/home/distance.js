@@ -110,7 +110,14 @@
 
     // Dessine (ou supprime) le cercle + marqueur de référence sur la carte principale
     function renderRadius() {
-        if (!window.mainMap) return;
+        // La carte est chargée à la demande (lazy-mount) : si elle n'est
+        // pas encore initialisée, on déclenche son chargement puis on réessaie.
+        if (!window.mainMap) {
+            if (state.origin && window.plfLazyMount) {
+                window.plfLazyMount.map().then(renderRadius).catch(function () {});
+            }
+            return;
+        }
 
         if (!state.layer) {
             state.layer = L.layerGroup().addTo(window.mainMap);

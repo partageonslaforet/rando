@@ -1983,6 +1983,23 @@ async function submitEvent() {
             return;
         }
 
+        // Un événement publié doit décrire au moins un parcours ou une activité.
+        // Même critère « rempli » que buildEnrichedFormData : nom, distance,
+        // dénivelé ou GPX suffit à compter un parcours.
+        const hasRoute = Array.from(
+            document.querySelectorAll('#routes-container > .route-item')
+        ).some(div => {
+            const name = div.querySelector('input[name$="[name]"]')?.value || '';
+            const distance = div.querySelector('input[name$="[distance]"]')?.value || '';
+            const elevation = div.querySelector('input[name$="[elevation]"]')?.value || '';
+            const gpxFileInput = div.querySelector('input[type="hidden"][name$="[gpx_file]"]');
+            const gpxInput = div.querySelector('input[type="file"][name$="[gpx]"]');
+            return name || distance || elevation || (gpxFileInput && gpxFileInput.value) || (gpxInput && gpxInput.files[0]);
+        });
+        if (!hasRoute) {
+            throw new Error('Ajoutez au moins un parcours ou une activité décrite avant de publier.');
+        }
+
         const form = document.getElementById('createEventForm');
         const formData = new FormData(form);
 

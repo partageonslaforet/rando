@@ -210,6 +210,7 @@ try {
         'meeting_address' => $meetingAddress,
         'meeting_city' => $meetingCity,
         'meeting_coordinates' => $meetingCoords,
+        'info_url' => sanitizeExternalUrl($_POST['info_url'] ?? null),
         'updated_at' => date('Y-m-d H:i:s')
     ];
 
@@ -261,7 +262,7 @@ try {
     $updateFields = [];
     $updateParams = [];
     foreach ($eventFields as $field => $value) {
-        if ($value !== null || $field === 'organizer_id') {
+        if ($value !== null || $field === 'organizer_id' || $field === 'info_url') {
             $updateFields[] = "$field = ?";
             $updateParams[] = $value;
         }

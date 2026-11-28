@@ -47,20 +47,32 @@ include __DIR__ . '/components/sponsors/sponsor-strip.php';
             <!-- Colonne 60% : carte filtres + carte distance séparées -->
             <div class="col-12 col-lg-7 mb-4 mb-lg-0 d-flex flex-column gap-3">
                 <div class="filters">
-                    <?php
-                    render_temporal_filters($pdo);
-                    render_category_filters($pdo);
-                    ?>
+                    <?php render_temporal_filters($pdo); ?>
                 </div>
-                <div class="filters">
-                    <?php render_date_filters(); ?>
+                <div class="filters-toggle-row">
+                    <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="filtersPanel calendarCol">
+                        <span class="filters-toggle-label">Filtres</span>
+                        <span class="filters-tags"></span>
+                        <span class="filters-chevron" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="filters-reset" hidden title="Réinitialiser les filtres" aria-label="Réinitialiser tous les filtres">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    </button>
                 </div>
-                <div class="filters">
-                    <?php render_distance_filter(); ?>
+                <div id="filtersPanel" class="filters-collapsible d-flex flex-column gap-3">
+                    <div class="filters">
+                        <?php render_category_filters($pdo); ?>
+                    </div>
+                    <div class="filters">
+                        <?php render_date_filters(); ?>
+                    </div>
+                    <div class="filters">
+                        <?php render_distance_filter(); ?>
+                    </div>
                 </div>
             </div>
-            <!-- Colonne 40% pour le calendrier -->
-            <div class="col-12 col-lg-5">
+            <!-- Colonne 40% pour le calendrier — repliée avec les filtres sur mobile -->
+            <div id="calendarCol" class="filters-collapsible col-12 col-lg-5">
              <?php render_calendar($pdo); ?>
             </div>
         </div>

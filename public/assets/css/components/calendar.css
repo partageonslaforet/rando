@@ -30,7 +30,7 @@
 }
 
 .fc .fc-button:hover {
-    background: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     color: var(--light-text) !important;
 }
 
@@ -439,7 +439,7 @@
 }
 
 .fc .fc-button:hover {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     color: var(--light-text) !important;
 }
 

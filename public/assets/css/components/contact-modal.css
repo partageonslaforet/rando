@@ -151,7 +151,7 @@
 #contactModal .btn-send,
 #contactModal .btn-primary {
   flex: 1;
-  background: var(--primary-color, var(--primary-color));
+  background: var(--primary-color-background);
   color: var(--light-text);
   border: none;
   border-radius: 12px;

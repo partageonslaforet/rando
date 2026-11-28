@@ -25,9 +25,15 @@ foreach ($allowedPrefixes as $prefix) {
 }
 
 if ($isRoutable) {
-    $target = __DIR__ . '/..' . $uri;
-    if (is_file($target)) {
-        require_once $target;
+    // Anti-traversal : refuse « .. » dans l'URI, puis vérifie que le chemin
+    // résolu reste confiné à la racine du projet (double protection LFI).
+    $rootReal = realpath(__DIR__ . '/..');
+    $targetReal = ($rootReal !== false && strpos($uri, '..') === false)
+        ? realpath(__DIR__ . '/..' . $uri)
+        : false;
+    if ($targetReal !== false && is_file($targetReal)
+        && strpos($targetReal, $rootReal . DIRECTORY_SEPARATOR) === 0) {
+        require_once $targetReal;
     } else {
         http_response_code(404);
         if (strpos($uri, '/api/') === 0) {

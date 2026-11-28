@@ -8,6 +8,10 @@
 function render_header() {
     global $pageTitle, $pageDescription, $pageImage, $pageCanonical, $pageType, $pageJsonLd, $additionalStyles, $bodyClass;
 
+    // CSS réservés à la page d'accueil (filtres, liste, calendrier)
+    $plfCssPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $plfIsHomePage = in_array($plfCssPath, ['/', '/index.php'], true);
+
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -93,13 +97,16 @@ function render_header() {
         <link rel="stylesheet" href="/assets/css/style.css?v=3">
         <link rel="stylesheet" href="/assets/css/components/connexion.css?v=3">
         <link rel="stylesheet" href="/assets/css/components/contact-modal.css">
-        <link rel="stylesheet" href="/assets/css/components/filtres.css?v=1">
         <link rel="stylesheet" href="/assets/css/components/sponsors.css?v=1">
-        <link rel="stylesheet" href="/assets/css/components/calendar.css">
-        <link rel="stylesheet" href="/assets/css/components/events-list.css?v=7">
         <link rel="stylesheet" href="/assets/css/layout/footer.css">
         <link rel="stylesheet" href="/assets/css/layout/header.css">
+        <?php if ($plfIsHomePage): ?>
+        <!-- Styles réservés à l'accueil (filtres, liste d'événements, calendrier) -->
+        <link rel="stylesheet" href="/assets/css/components/filtres.css?v=1">
+        <link rel="stylesheet" href="/assets/css/components/calendar.css">
+        <link rel="stylesheet" href="/assets/css/components/events-list.css?v=7">
         <link rel="stylesheet" href="/assets/css/components/calendar-custom.css">
+        <?php endif; ?>
         
         <!-- Additional Styles -->
         <?= isset($additionalStyles) ? $additionalStyles : '' ?>

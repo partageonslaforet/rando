@@ -75,7 +75,7 @@
 .summary-icon.users { background: color-mix(in srgb, var(--primary-color) 50%, transparent); }
 .summary-icon.orgs { background: var(--primary-color); }
 .summary-icon.views { background: color-mix(in srgb, var(--primary-color) 50%, transparent); }
-.summary-label { font-size: .85rem; color: var(--text-muted); letter-spacing: .07em; text-transform: uppercase; word-break: break-word; overflow-wrap: break-word; line-height: 1.35; }
+.summary-label { font-size: .85rem; color: var(--text-muted); letter-spacing: .07em; text-transform: uppercase; overflow-wrap: break-word; line-height: 1.35; }
 .summary-value { font-weight: 800; font-size: 1.75rem; line-height: 1.1; color: var(--text-color); }
 
 /* Toolbar */
@@ -160,10 +160,10 @@ td.col-phone-nowrap { white-space: nowrap; }
 
 /* Actions */
 .btn-pill { border-radius: 999px !important; padding: 6px 12px !important; font-weight: 600 !important; white-space: nowrap; }
-.btn-view { background: var(--border-green); color: var(--primary-color); border: 1px solid var(--border-green); }
+.btn-view { background: var(--primary-color-background); color: var(--light-text); border: 1px solid var(--primary-color); }
 .btn-delete { background: var(--danger-color); color: var(--light-text); border: 0; }
 .btn-delete:hover { background: var(--danger-hover); }
-.btn-view:hover { filter: brightness(.97); }
+.btn-view:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--light-text); }
 
 th.actions-col,
 td.actions-cell {
@@ -295,7 +295,7 @@ td.actions-cell .btn {
 /* Les libellés longs (URL, titres) peuvent revenir à la ligne */
 .stats-table td {
   white-space: normal;
-  word-break: break-word;
+  overflow-wrap: break-word;
   vertical-align: middle;
 }
 
@@ -371,7 +371,7 @@ td.actions-cell .btn {
   color: var(--primary-color);
 }
 .mailing-pager-pages .pg.active {
-  background: var(--primary-color);
+  background: var(--primary-color-background);
   color: var(--light-text);
   border-color: var(--primary-color);
 }

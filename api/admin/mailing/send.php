@@ -2,8 +2,9 @@
 /**
  * localisation: api/admin/mailing/send.php
  * Role: Envoie une campagne de publipostage aux contacts mailing_contacts actifs.
- * POST JSON { subject, body, test_to? }
- *   - test_to : envoie UN seul email de test à cette adresse (placeholders factices).
+ * POST JSON { subject, body, send_to? }
+ *   - send_to : adresse(s) libre(s) (string ou tableau, séparables par virgule/espace) —
+ *               un email par adresse (placeholders factices), log individuel.
  *   - sinon   : boucle sur tous les contacts status=1, email individuel (To: réel),
  *               placeholders {club} {contact} {lieu} {type}, 0,5 s entre envois.
  */
@@ -23,7 +24,7 @@ try {
     $payload = json_decode(file_get_contents('php://input'), true) ?? [];
     $subject    = trim((string) ($payload['subject'] ?? ''));
     $body       = trim((string) ($payload['body'] ?? ''));
-    $testTo     = trim((string) ($payload['test_to'] ?? ''));
+    $sendToRaw  = $payload['send_to'] ?? '';
     $campaignId = (int) ($payload['campaign_id'] ?? 0) ?: null;
     $utmCampaign = $campaignId ? 'campaign_' . $campaignId : 'manual';
 
@@ -62,24 +63,54 @@ try {
         sendJsonResponse(true, "Email envoyé à {$c['email']}");
     }
 
-    // --- Mode test : un seul envoi avec des données factices ---
-    if ($testTo !== '') {
-        if (!filter_var($testTo, FILTER_VALIDATE_EMAIL)) {
-            sendJsonResponse(false, 'Adresse de test invalide');
+    // --- Envoi à des adresses libres : un email par adresse, logué séparément ---
+    $sendTos = [];
+    foreach ((array) $sendToRaw as $chunk) {
+        foreach (preg_split('/[,\s;]+/', (string) $chunk) ?: [] as $piece) {
+            if ($piece !== '') $sendTos[] = $piece;
         }
-        $sample = ['club' => 'Club Exemple', 'contact_name' => 'Jean Dupont', 'lieu' => 'Bellefontaine', 'type' => 'VTT Marche'];
-        $ok = $mailer->sendHtml(
-            $testTo,
-            mailingPersonalize($subject, $sample),
-            mailingUtmLinks(mailingBuildHtml(mailingPersonalize($subject, $sample), mailingPersonalize($body, $sample)), $utmCampaign),
-            mailingUtmLinks(mailingPersonalize($body, $sample), $utmCampaign),
-            'mailing_test'
-        );
-        mailingLogSend(null, $testTo, mailingPersonalize($subject, $sample), $ok, $ok ? null : 'sendHtml a renvoyé false', true, $campaignId);
-        if (!$ok) {
-            sendJsonResponse(false, "Échec de l'envoi de test vers $testTo");
+    }
+    $sendTos = array_values(array_unique($sendTos));
+    if ($sendTos) {
+        $sample      = ['club' => 'Club Exemple', 'contact_name' => 'Jean Dupont', 'lieu' => 'Bellefontaine', 'type' => 'VTT Marche'];
+        $persSubject = mailingPersonalize($subject, $sample);
+        $persBody    = mailingPersonalize($body, $sample);
+        $html        = mailingUtmLinks(mailingBuildHtml($persSubject, $persBody), $utmCampaign);
+        $alt         = mailingUtmLinks($persBody, $utmCampaign);
+
+        $ok = 0;
+        $failed = 0;
+        $results = [];
+        $first = true;
+        foreach ($sendTos as $addr) {
+            if (!filter_var($addr, FILTER_VALIDATE_EMAIL)) {
+                $failed++;
+                $results[] = ['email' => $addr, 'ok' => false, 'error' => 'Adresse invalide'];
+                continue;
+            }
+            if (!$first) {
+                usleep(500000); // 0,5 s entre envois — ménage le serveur SMTP
+            }
+            $first = false;
+            try {
+                $sent = $mailer->sendHtml($addr, $persSubject, $html, $alt, 'mailing_manual');
+                $err = $sent ? null : 'sendHtml a renvoyé false';
+            } catch (Throwable $e) {
+                $sent = false;
+                $err = $e->getMessage();
+            }
+            mailingLogSend(null, $addr, $persSubject, $sent, $err, false, $campaignId);
+            if ($sent) {
+                $ok++;
+            } else {
+                $failed++;
+                if (function_exists('logError')) {
+                    logError(basename(__FILE__), 'Échec envoi adresse libre', ['to' => $addr, 'error' => $err]);
+                }
+            }
+            $results[] = ['email' => $addr, 'ok' => (bool) $sent, 'error' => $err];
         }
-        sendJsonResponse(true, "Email de test envoyé à $testTo");
+        sendJsonResponse($ok > 0, "$ok email(s) envoyé(s)" . ($failed ? ", $failed échec(s)" : ''), ['results' => $results]);
     }
 
     // --- Campagne réelle ---

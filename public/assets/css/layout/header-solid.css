@@ -17,7 +17,7 @@
 
 /* Style du bouton Mon Compte */
 #navbarNav .navbar-nav .nav-item .nav-link.btn-connexion.dropdown-toggle {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border: none !important;
     color: var(--light-text) !important;
     padding: 0.5rem 1rem !important;
@@ -27,7 +27,7 @@
 
 /* Style du bouton Connexion */
 #navbarNav .navbar-nav .nav-item .nav-link.btn-connexion {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border: none !important;
     color: var(--light-text) !important;
     padding: 0.5rem 1rem !important;

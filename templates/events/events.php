@@ -49,7 +49,7 @@ try {
     events_log("=== FIN DEBUG PAGINATION ===");
 } catch (Exception $e) {
     events_log("❌ Erreur: " . $e->getMessage());
-    die('Erreur lors de la récupération des événements: ' . $e->getMessage());
+    die('Erreur lors de la récupération des événements.');
 }
 ?>
 

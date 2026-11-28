@@ -1,11 +1,8 @@
-[2026-11-10 14:55:48] INFO:  Début de l'enregistrement du brouillon (draftId=96, parcours=4, fichiers=0)
-[2026-11-10 14:55:48] INFO:  Utilisation du brouillon existant: 96
-[2026-11-10 14:55:48] INFO: 🧩 Organizer result - organizer_id=1 | organisation='NOT_SET'
-[2026-11-10 14:55:48] INFO: ℹ️ Aucun organisateur reçu depuis le formulaire événement
-[2026-11-10 14:55:48] INFO: Informations principales de l'événement mises à jour avec succès
-[2026-11-10 14:55:48] INFO: ✅ Tags d'activité enregistrés : 5
-[2026-11-10 14:55:48] INFO: GPX existant conservé pour le parcours #: /uploads/gpx/temp/gpx_6ac550c0ac89d_0.gpx
-[2026-11-10 14:55:48] INFO: GPX existant conservé pour le parcours #: /uploads/gpx/temp/gpx_6ac550ee8a791_1.gpx
-[2026-11-10 14:55:48] INFO: GPX existant conservé pour le parcours #: /uploads/gpx/temp/gpx_6ac551142e99d_2.gpx
-[2026-11-10 14:55:48] INFO: GPX existant conservé pour le parcours #: /uploads/gpx/temp/gpx_6ac55148bfa40_3.gpx
-[2026-11-10 14:55:48] INFO:  Transaction validée avec succès
+[2026-11-28 21:25:04] INFO:  Début de l'enregistrement du brouillon (draftId=142, parcours=1, fichiers=0)
+[2026-11-28 21:25:04] INFO:  Utilisation du brouillon existant: 142
+[2026-11-28 21:25:04] INFO: 🧩 Organizer result - organizer_id=1 | organisation='NOT_SET'
+[2026-11-28 21:25:04] INFO: ℹ️ Aucun organisateur reçu depuis le formulaire événement
+[2026-11-28 21:25:04] INFO: Informations principales de l'événement mises à jour avec succès
+[2026-11-28 21:25:04] INFO: ✅ Tags d'activité enregistrés : 7
+[2026-11-28 21:25:04] ERROR: mainImage état: ABSENT de $_FILES | upload_max=10M | post_max=12M | raw_FILES=0
+[2026-11-28 21:25:04] INFO:  Transaction validée avec succès

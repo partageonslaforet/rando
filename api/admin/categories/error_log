@@ -1,0 +1,171 @@
+[11-Nov-2026 20:31:58 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 20:31:58 Europe/Brussels] Initialisation de la session
+[11-Nov-2026 20:31:58 Europe/Brussels] Session initialisée avec ID: 25da9770d3465aa06dc38dabf07e4626
+[11-Nov-2026 20:31:58 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => a946b522190109a2d015ab7719fe453ebedb91ff554d3e5320c635a6e92fb54e
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794383315
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[11-Nov-2026 20:31:58 Europe/Brussels] [EventCategory] Tentative de création de catégorie avec les données: Array
+(
+    [code] => R&B
+    [name] => Run & Bike
+    [icon] => 
+    [color] => #adaa53
+    [active] => 1
+    [sort_order] => 9999
+)
+
+[11-Nov-2026 20:31:58 Europe/Brussels] [EventCategory] Catégorie créée avec succès, ID: 9
+[11-Nov-2026 20:32:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 20:32:45 Europe/Brussels] Initialisation de la session
+[11-Nov-2026 20:32:45 Europe/Brussels] Session initialisée avec ID: 25da9770d3465aa06dc38dabf07e4626
+[11-Nov-2026 20:32:45 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => a946b522190109a2d015ab7719fe453ebedb91ff554d3e5320c635a6e92fb54e
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794383315
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[11-Nov-2026 20:32:45 Europe/Brussels] [EventCategory] Début de la mise à jour de la catégorie 9
+[11-Nov-2026 20:32:45 Europe/Brussels] [EventCategory] Données reçues : Array
+(
+    [code] => R&B
+    [name] => Run & Bike
+    [icon] => bi-run
+    [color] => #adaa53
+)
+
+[11-Nov-2026 20:32:45 Europe/Brussels] [EventCategory] Requête SQL : UPDATE event_categories SET code = :code, name = :name, icon = :icon, color = :color WHERE id = :id
+[11-Nov-2026 20:32:45 Europe/Brussels] [EventCategory] Paramètres : Array
+(
+    [:id] => 9
+    [:code] => R&B
+    [:name] => Run & Bike
+    [:icon] => bi-run
+    [:color] => #adaa53
+)
+
+[11-Nov-2026 20:32:45 Europe/Brussels] [EventCategory] Résultat de la mise à jour : succès
+[11-Nov-2026 20:40:55 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 20:40:55 Europe/Brussels] Initialisation de la session
+[11-Nov-2026 20:40:55 Europe/Brussels] Session initialisée avec ID: 25da9770d3465aa06dc38dabf07e4626
+[11-Nov-2026 20:40:55 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => a946b522190109a2d015ab7719fe453ebedb91ff554d3e5320c635a6e92fb54e
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794383315
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[11-Nov-2026 20:40:55 Europe/Brussels] [EventCategory] Début de la mise à jour de la catégorie 9
+[11-Nov-2026 20:40:55 Europe/Brussels] [EventCategory] Données reçues : Array
+(
+    [code] => R&B
+    [name] => Run & Bike
+    [icon] => fa-person-running
+    [color] => #adaa53
+)
+
+[11-Nov-2026 20:40:55 Europe/Brussels] [EventCategory] Requête SQL : UPDATE event_categories SET code = :code, name = :name, icon = :icon, color = :color WHERE id = :id
+[11-Nov-2026 20:40:55 Europe/Brussels] [EventCategory] Paramètres : Array
+(
+    [:id] => 9
+    [:code] => R&B
+    [:name] => Run & Bike
+    [:icon] => fa-person-running
+    [:color] => #adaa53
+)
+
+[11-Nov-2026 20:40:55 Europe/Brussels] [EventCategory] Résultat de la mise à jour : succès
+[11-Nov-2026 20:41:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 20:41:12 Europe/Brussels] Initialisation de la session
+[11-Nov-2026 20:41:12 Europe/Brussels] Session initialisée avec ID: 25da9770d3465aa06dc38dabf07e4626
+[11-Nov-2026 20:41:12 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => a946b522190109a2d015ab7719fe453ebedb91ff554d3e5320c635a6e92fb54e
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794383315
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[11-Nov-2026 20:41:12 Europe/Brussels] [EventCategory] Début de la mise à jour de la catégorie 9
+[11-Nov-2026 20:41:12 Europe/Brussels] [EventCategory] Données reçues : Array
+(
+    [code] => R&B
+    [name] => Run & Bike
+    [icon] => fa-person-running
+    [color] => #adaa53
+)
+
+[11-Nov-2026 20:41:12 Europe/Brussels] [EventCategory] Requête SQL : UPDATE event_categories SET code = :code, name = :name, icon = :icon, color = :color WHERE id = :id
+[11-Nov-2026 20:41:12 Europe/Brussels] [EventCategory] Paramètres : Array
+(
+    [:id] => 9
+    [:code] => R&B
+    [:name] => Run & Bike
+    [:icon] => fa-person-running
+    [:color] => #adaa53
+)
+
+[11-Nov-2026 20:41:12 Europe/Brussels] [EventCategory] Résultat de la mise à jour : succès

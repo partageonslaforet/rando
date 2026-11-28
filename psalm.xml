@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="4"
+    resolveFromConfigFile="true"
+    findUnusedBaselineEntry="true"
+    findUnusedCode="false"
+>
+    <projectFiles>
+        <directory name="api" />
+        <directory name="includes" />
+        <directory name="config" />
+        <directory name="templates" />
+        <directory name="public" />
+        <ignoreFiles>
+            <directory name="public/assets" />
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+</psalm>

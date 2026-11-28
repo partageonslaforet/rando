@@ -46,6 +46,18 @@ unset($catRoutes);
 
 $gpxFiles = array_filter(array_column($routes, 'gpx_file'));
 $hasGpx = !empty($gpxFiles);
+// Parcours GPX enrichis pour la légende de la carte (url + nom d'affichage)
+$gpxRoutes = [];
+foreach ($routes as $r) {
+    if (empty($r['gpx_file'])) {
+        continue;
+    }
+    $gpxRoutes[] = [
+        'url' => $r['gpx_file'],
+        'name' => !empty($r['name']) ? $r['name']
+            : (!empty($r['distance']) ? 'Parcours ' . number_format((float) $r['distance'], 1, ',', ' ') . ' km' : 'Parcours'),
+    ];
+}
 
 function displayValue(mixed $value): string
 {
@@ -63,7 +75,7 @@ function attrValue(mixed $value): string
          data-lng="<?= attrValue($lng) ?>"
          data-location="<?= attrValue($event['location'] ?? '') ?>"
          data-venue="<?= attrValue($event['venue'] ?? '') ?>"
-         data-routes="<?= attrValue(json_encode(array_values($gpxFiles))) ?>">
+         data-routes="<?= attrValue(json_encode($gpxRoutes)) ?>">
 
     <header class="event-hero">
         <div class="event-hero-bg" style="--hero-image: url('<?= htmlspecialchars($mainImage) ?>');"></div>
@@ -131,6 +143,33 @@ function attrValue(mixed $value): string
                     <?php foreach ($categoryList as $cat): ?>
                         <span class="chip"><i class="<?= (strpos($cat['icon'] ?? '', 'bi-') === 0 ? 'bi ' . $cat['icon'] : 'bi bi-tree') ?>"></i><?= displayValue($cat['name']) ?></span>
                     <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
+            <!-- Ligne 5 : bannière « géré sur le site officiel » (flag admin) -->
+            <?php if (!empty($event['externally_managed'])): ?>
+                <?php
+                    // Lien : info_url de l'événement, sinon site du profil organisateur
+                    $externalNoticeUrl = function_exists('sanitizeExternalUrl')
+                        ? sanitizeExternalUrl($event['info_url'] ?? null)
+                        : ($event['info_url'] ?? null);
+                    if (empty($externalNoticeUrl) && !empty($organizer['website'])) {
+                        $externalNoticeUrl = function_exists('sanitizeExternalUrl')
+                            ? sanitizeExternalUrl($organizer['website'])
+                            : $organizer['website'];
+                    }
+                ?>
+                <div class="hero-notice" role="note">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span>
+                        Les informations de cet événement sont gérées sur le site officiel de
+                        l'organisateur. En cas de doute (horaires, inscriptions, annulation),
+                        <?php if (!empty($externalNoticeUrl)): ?>
+                            consultez <a href="<?= htmlspecialchars($externalNoticeUrl) ?>" target="_blank" rel="noopener noreferrer">la page officielle</a>.
+                        <?php else: ?>
+                            consultez la page officielle.
+                        <?php endif; ?>
+                    </span>
                 </div>
             <?php endif; ?>
 
@@ -355,7 +394,7 @@ function attrValue(mixed $value): string
                                                             <i class="bi bi-download"></i> GPX
                                                         </a>
                                                     <?php endif; ?>
-                                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="showTrackOnMap('<?= displayValue($gpx) ?>')">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick='showTrackOnMap(<?= json_encode((string)$gpx, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
                                                         <i class="bi bi-eye"></i> Voir
                                                     </button>
                                                 </div>
@@ -370,6 +409,7 @@ function attrValue(mixed $value): string
                             <section class="event-section">
                                 <h2><i class="bi bi-map"></i> Carte des parcours</h2>
                                 <div id="routeMap" class="route-map-canvas"></div>
+                                <div id="routeMapLegend" class="route-map-legend"></div>
                             </section>
                         <?php endif; ?>
                     </section>
@@ -426,7 +466,21 @@ function attrValue(mixed $value): string
                         <?php endif; ?>
 
                         <?php if (!empty($organizer['description'])): ?>
-                            <p><?= nl2br(displayValue($organizer['description'])) ?></p>
+                            <?php
+                                $orgDesc = trim($organizer['description']);
+                                $orgDescShort = $orgDesc;
+                                $orgDescTooLong = mb_strlen($orgDesc) > 100;
+                                if ($orgDescTooLong) {
+                                    $orgDescShort = rtrim(mb_substr($orgDesc, 0, 100)) . '…';
+                                }
+                            ?>
+                            <p class="organizer-description">
+                                <?= nl2br(displayValue($orgDescShort)) ?>
+                                <?php if ($orgDescTooLong): ?>
+                                    <button type="button" class="organizer-read-more"
+                                            data-bs-toggle="modal" data-bs-target="#organizerDescModal">Voir plus</button>
+                                <?php endif; ?>
+                            </p>
                         <?php endif; ?>
 
                         <div class="organizer-contact">
@@ -462,6 +516,25 @@ function attrValue(mixed $value): string
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
+                    </section>
+                <?php endif; ?>
+
+                <?php
+                    // Lien « Informations supplémentaires » — revalidé à l'affichage (http/https seulement)
+                    $infoUrl = function_exists('sanitizeExternalUrl')
+                        ? sanitizeExternalUrl($event['info_url'] ?? null)
+                        : ($event['info_url'] ?? null);
+                ?>
+                <?php if (!empty($infoUrl)): ?>
+                    <section class="event-section info-card">
+                        <h2><i class="bi bi-info-circle"></i> Informations supplémentaires</h2>
+                        <div class="info-item">
+                            <p>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                                <a href="<?= htmlspecialchars($infoUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                   target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($infoUrl, ENT_QUOTES, 'UTF-8') ?></a>
+                            </p>
+                        </div>
                     </section>
                 <?php endif; ?>
 
@@ -551,6 +624,21 @@ function attrValue(mixed $value): string
     </div>
 
 </article>
+
+<?php if (!empty($orgDescTooLong) && !empty($organizer['description'])): ?>
+<!-- Modal : description complète de l'organisateur -->
+<div class="modal fade" id="organizerDescModal" tabindex="-1" aria-labelledby="organizerDescModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="organizerDescModalLabel"><?= displayValue($organizer['name'] ?? 'Organisateur') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body"><?= nl2br(displayValue($organizer['description'])) ?></div>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
 
 <script src="/assets/js/events/event-display.js?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/js/events/event-display.js') ?: 1 ?>"></script>
 <script src="/assets/js/events/event-itinerary.js?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/js/events/event-itinerary.js') ?: 1 ?>"></script>

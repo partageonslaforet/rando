@@ -77,7 +77,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--primary-color, var(--primary-color));
+    background: var(--primary-color-background);
     color: var(--light-text);
     border: none;
     border-radius: 12px;
@@ -94,6 +94,7 @@
 .btn-create:focus {
     background: var(--primary-hover, var(--primary-hover));
     transform: translateY(-1px);
+    color: white;
 }
 
 .my-events-card {
@@ -488,7 +489,7 @@
 .btn-action i { font-size: 1.15rem; line-height: 1; }
 
 /* Voir: bg secondary + blanc */
-.btn-action.btn-view { background: var(--primary-color); color: var(--light-text); border-color: var(--primary-color); }
+.btn-action.btn-view { background: var(--primary-color-background); color: var(--light-text); border-color: var(--primary-color); }
 .btn-action.btn-view:hover { filter: brightness(0.95); }
 
 /* Modifier: bg remplacé par color-mix(in srgb, var(--primary-color) 12%, transparent) + blanc */

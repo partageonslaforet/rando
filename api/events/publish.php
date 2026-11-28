@@ -95,6 +95,14 @@ try {
             $origId = 0;
         }
 
+        // Un événement publié doit décrire au moins un parcours ou une activité.
+        // (Le brouillon peut rester vide, pas la publication.)
+        $parStmt = $pdo->prepare("SELECT COUNT(*) FROM draft_parcours WHERE event_id = ?");
+        $parStmt->execute([$draftId]);
+        if ((int)$parStmt->fetchColumn() === 0) {
+            throw new Exception("Publication impossible : l'événement doit comporter au moins un parcours ou une activité décrite.");
+        }
+
         // Créer le profil organisateur si un nom personnalisé a été saisi en brouillon
         $organizerId = $draftData['organizer_id'] ?? null;
         if (empty($organizerId) && !empty($draftData['organisation'])) {
@@ -110,6 +118,21 @@ try {
             ]);
             $pdo->prepare("UPDATE draft_events SET organizer_id = ? WHERE id = ?")->execute([$organizerId, $draftId]);
             $draftData['organizer_id'] = $organizerId;
+        }
+
+        // Filet de sécurité : organizer_id vide alors que l'utilisateur possède
+        // au moins un profil organisateur → assigner le premier profil
+        // (évite un événement publié sans profil, donc sans logo).
+        if (empty($organizerId)) {
+            $profStmt = $pdo->prepare("SELECT id FROM organizer_profiles WHERE user_id = ? ORDER BY id ASC");
+            $profStmt->execute([$_SESSION['user_id']]);
+            $profileIds = $profStmt->fetchAll(PDO::FETCH_COLUMN);
+            if (count($profileIds) >= 1) {
+                $organizerId = (int)$profileIds[0];
+                $pdo->prepare("UPDATE draft_events SET organizer_id = ? WHERE id = ?")->execute([$organizerId, $draftId]);
+                $draftData['organizer_id'] = $organizerId;
+                log_message("ℹ️ organizer_id vide → premier profil assigné automatiquement : $organizerId");
+            }
         }
 
         if ($origId) {
@@ -129,6 +152,7 @@ try {
                 meeting_coordinates = :m_coord,
                 organizer_id = :organizer_id,
                 organisation = :organisation,
+                info_url = :info_url,
                 status = 'pending'
                 WHERE id = :id");
             $upd->execute([
@@ -147,6 +171,7 @@ try {
                 ':m_coord' => $draftData['meeting_coordinates'] ?? null,
                 ':organizer_id' => $organizerId,
                 ':organisation' => $draftData['organisation'] ?? null,
+                ':info_url' => $draftData['info_url'] ?? null,
                 ':id' => $origId,
             ]);
             $eventId = $origId;
@@ -158,7 +183,7 @@ try {
                     start_time, end_time,
                     location, venue, coordinates,
                     meeting_name, meeting_address, meeting_city, meeting_coordinates,
-                    organizer_id, status, organisation
+                    organizer_id, status, organisation, info_url
                 )
                 SELECT
                     user_id, title, description, date,
@@ -167,7 +192,7 @@ try {
                     COALESCE(end_time, registration_closes),
                     location, venue, coordinates,
                     meeting_name, meeting_address, meeting_city, meeting_coordinates,
-                    ?, 'pending', organisation
+                    ?, 'pending', organisation, info_url
                 FROM draft_events WHERE id = ?
             ");
             try {

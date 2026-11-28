@@ -3,7 +3,7 @@
  * Mise à jour d'un événement publié par son propriétaire.
  * Modifie le contenu, les images et les parcours en base.
  *
- * Utilisé par : public/assets/js/event-edit.js, public/assets/js/event-validation.js, templates/events/event-edit.js
+ * Utilisé par : public/assets/js/event-validation.js
  */
 
 error_reporting(E_ALL);
@@ -68,11 +68,31 @@ try {
         'meeting_address' => $_POST['address'] ?? null,
         'meeting_city' => $meetingCity,
         'meeting_coordinates' => $_POST['coordinates'] ?? null,
-        'organisation' => $_POST['organizerId'] ?? $_POST['organisation'] ?? null,
+        'info_url' => sanitizeExternalUrl($_POST['info_url'] ?? null),
         'venue' => $_POST['address'] ?? null,
         'max_participants' => $_POST['max_participants'] ?? null,
         'category_id' => $_POST['category_id'] ?? null
     ];
+
+    // Organisateur : persister organizer_id (profil lié) — même logique que save_draft.php.
+    // Avant : organizerId (un entier) était écrit dans organisation (un nom) et organizer_id
+    // n'était jamais mis à jour → l'affichage retombait toujours sur le premier profil.
+    if (isset($_POST['organizerId']) && $_POST['organizerId'] !== '' && $_POST['organizerId'] !== 'new') {
+        $fieldsToUpdate['organizer_id'] = (int)$_POST['organizerId'];
+        $fieldsToUpdate['organisation'] = null;
+    } elseif (isset($_POST['organizerId'])) {
+        // « Moi-même / compte principal » ou « + Nouvel organisateur » (nom via organizerName)
+        $fieldsToUpdate['organizer_id'] = null;
+        $fieldsToUpdate['organisation'] = !empty($_POST['organizerName']) ? trim($_POST['organizerName']) : null;
+    }
+    if (function_exists('logError') && defined('DEBUG') && DEBUG) {
+        logError('api/events/update.php', 'Organizer posted', [
+            'event_id' => $eventId,
+            'organizerId' => $_POST['organizerId'] ?? 'NOT_POSTED',
+            'organizer_id' => $fieldsToUpdate['organizer_id'] ?? 'NOT_SET',
+            'organisation' => $fieldsToUpdate['organisation'] ?? 'NOT_SET',
+        ]);
+    }
 
     // Récupérer les anciennes valeurs
     $stmt = $db->prepare("SELECT * FROM events WHERE id = ?");
@@ -97,14 +117,18 @@ try {
         'venue' => 'Adresse de rendez-vous',
         'meeting_city' => 'Ville',
         'organisation' => 'Organisation',
+        'organizer_id' => 'Organisation',
+        'info_url' => 'Informations supplémentaires',
         'max_participants' => 'Nombre de places',
         'category_id' => 'Catégorie',
         'contacts' => 'Contacts',
         'parcours' => 'Parcours',
         'images' => 'Images',
     ];
+    // Champs pour lesquels NULL est une valeur à écrire (effacement explicite)
+    $nullableFields = ['organizer_id', 'organisation', 'info_url'];
     foreach ($fieldsToUpdate as $field => $value) {
-        if ($value !== null && $value !== $oldEvent[$field]) {
+        if (($value !== null || in_array($field, $nullableFields, true)) && $value !== $oldEvent[$field]) {
             $updateFields[] = "$field = ?";
             $updateValues[] = $value;
 
@@ -198,6 +222,38 @@ try {
                 $toTime = static function ($v) {
                     return !empty($v) ? date('H:i:s', strtotime($v)) : null;
                 };
+
+                // Les GPX ré-uploadés arrivent dans gpx/temp/ (upload-gpx.php) :
+                // on les déplace vers gpx/ et on réécrit la référence,
+                // même logique que publish.php, sinon temp/ n'est jamais vidé.
+                $gpxValue = $p['gpx'] ?? null;
+                if (is_string($gpxValue) && strpos($gpxValue, '/temp/') !== false) {
+                    $basename = basename($gpxValue);
+                    $srcPath = Storage::getStoragePath('gpx', 'temp/' . $basename);
+                    $dstPath = Storage::getStoragePath('gpx', $basename);
+                    if (is_file($srcPath)) {
+                        Storage::ensureDirectoryExists(dirname($dstPath));
+                        if (rename($srcPath, $dstPath)) {
+                            $gpxValue = Storage::getPublicUrl('gpx', $basename);
+                        } else {
+                            logError('api/events/update.php', 'Déplacement GPX impossible', [
+                                'file' => $basename,
+                                'event_id' => $eventId
+                            ]);
+                        }
+                    } elseif (is_file($dstPath)) {
+                        // Fichier déjà déplacé : corriger seulement la référence
+                        $gpxValue = Storage::getPublicUrl('gpx', $basename);
+                    } else {
+                        // Fichier temporaire perdu : la référence pointerait vers du HTML (rewrite)
+                        $gpxValue = null;
+                        logError('api/events/update.php', 'GPX temporaire introuvable, référence vidée', [
+                            'file' => $basename,
+                            'event_id' => $eventId
+                        ]);
+                    }
+                }
+
                 $stmt->execute([
                     $eventId,
                     $p['name'],
@@ -205,7 +261,7 @@ try {
                     $p['distance'],
                     $p['elevation'],
                     is_numeric($p['price'] ?? null) ? $p['price'] : null,
-                    $p['gpx'],
+                    $gpxValue,
                     !empty($p['gpx_downloadable']) ? 1 : 0,
                     $toTime($p['registration_opens'] ?? null),
                     $toTime($p['registration_closes'] ?? null),

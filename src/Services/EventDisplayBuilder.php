@@ -250,16 +250,10 @@ class EventDisplayBuilder
             ];
         }
 
-        // Fallback sur le profil utilisateur
+        // Fallback sur le compte utilisateur (« Moi-même / compte principal »)
+        // NB : pas de repli sur le « premier profil » organisateur — cela affichait
+        // un profil arbitraire (le plus ancien) au lieu du choix de l'utilisateur.
         if ($userId) {
-            $stmt = $this->pdo->prepare("SELECT * FROM organizer_profiles WHERE user_id = :user_id ORDER BY id ASC LIMIT 1");
-            $stmt->execute(['user_id' => $userId]);
-            $org = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($org) {
-                return $org;
-            }
-
-            // Dernier recours : informations du compte utilisateur
             $stmt = $this->pdo->prepare("SELECT id, first_name, last_name, name, email FROM users WHERE id = :user_id LIMIT 1");
             $stmt->execute(['user_id' => $userId]);
             $user = $stmt->fetch(PDO::FETCH_ASSOC);

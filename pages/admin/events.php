@@ -282,14 +282,14 @@ error_log("Header chargé avec succès dans events");
                 <?php endforeach; ?>
             </tbody>
         </table>
-    </d src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
-<scriptiv>
+    </div>
 </div>
 
+<script src="/assets/js/admin/subscriber-notifications-toggle.js"></script>
 <script src="/assets/js/admin/notify-organizer.js"></script>
 <script>
 function viewEvent(eventId) {
-    window.location.href = `/pages/admin/view_event.php?id=${eventId}`;
+    window.location.href = `/pages/admin/view_event.php?id=${eventId}#eventMap`;
 }
 
 function editEvent(eventId) {

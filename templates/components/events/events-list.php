@@ -241,7 +241,7 @@ if (!function_exists('render_events_list')) {
 
         if (typeof window.eventListFunctions === 'undefined') {
             window.eventListFunctions = {
-                updateEventsList: function(events) {
+                updateEventsList: function(events, total) {
                 const container = document.querySelector('#events-container .events-list-grid');
                 const template = document.getElementById('event-template');
                 const header = document.querySelector('.events-list-header');
@@ -262,7 +262,8 @@ if (!function_exists('render_events_list')) {
                         // Le texte de base reste dans le HTML; nous ajoutons seulement le résumé dynamique
                         renderFiltersSummary();
                     }
-                    count.textContent = `${events.length} événement${events.length > 1 ? 's' : ''}`;
+                    const shown = (typeof total === 'number') ? total : events.length;
+                    count.textContent = `${shown} événement${shown > 1 ? 's' : ''}`;
                 }
 
                 const difficultyLabels = {

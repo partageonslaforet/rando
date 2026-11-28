@@ -1,0 +1,942 @@
+[06-Nov-2026 08:43:01 UTC] Initialisation de la session
+[06-Nov-2026 08:43:01 UTC] Session initialisée avec ID: b5494cc0b92c8dfbd9b084225aa67ecf
+[06-Nov-2026 08:43:01 UTC] Session data: Array
+(
+    [csrf_token] => 2f8133a511e45612a574c06c95100d886610ee22e1b5669ba022bf95bf24c595
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1793954555
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[06-Nov-2026 08:43:01 UTC] Vérification de connexion
+[06-Nov-2026 08:43:01 UTC] SESSION_ID: b5494cc0b92c8dfbd9b084225aa67ecf
+[06-Nov-2026 08:43:01 UTC] SESSION: Array
+(
+    [csrf_token] => 2f8133a511e45612a574c06c95100d886610ee22e1b5669ba022bf95bf24c595
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1793954555
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[06-Nov-2026 08:43:01 UTC] Vérification de connexion
+[06-Nov-2026 08:43:01 UTC] SESSION_ID: b5494cc0b92c8dfbd9b084225aa67ecf
+[06-Nov-2026 08:43:01 UTC] SESSION: Array
+(
+    [csrf_token] => 2f8133a511e45612a574c06c95100d886610ee22e1b5669ba022bf95bf24c595
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1793954555
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[06-Nov-2026 08:43:01 UTC]  Récupération ID utilisateur: 1
+[06-Nov-2026 08:43:01 UTC]  Accès autorisé - Utilisateur: 1
+[06-Nov-2026 08:43:01 UTC]  Vérification admin: Admin
+[06-Nov-2026 08:43:01 UTC] Données reçues: Array
+(
+    [event_id] => 34
+    [status] => approved
+)
+
+[06-Nov-2026 08:43:01 UTC] Après filtrage - eventId: 34, status: 'approved'
+[06-Nov-2026 09:43:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 09:43:01 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 34
+    [status] => pending
+)
+
+[06-Nov-2026 09:43:01 Europe/Brussels] Mise à jour réussie pour l'événement 34 avec le statut approved
+[10-Nov-2026 13:39:31 UTC] Initialisation de la session
+[10-Nov-2026 13:39:31 UTC] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:39:31 UTC] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:39:31 UTC] Vérification de connexion
+[10-Nov-2026 13:39:31 UTC] SESSION_ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:39:31 UTC] SESSION: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:39:31 UTC] Vérification de connexion
+[10-Nov-2026 13:39:31 UTC] SESSION_ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:39:31 UTC] SESSION: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:39:31 UTC]  Récupération ID utilisateur: 1
+[10-Nov-2026 13:39:31 UTC]  Accès autorisé - Utilisateur: 1
+[10-Nov-2026 13:39:31 UTC]  Vérification admin: Admin
+[10-Nov-2026 13:39:31 UTC] Données reçues: Array
+(
+    [event_id] => 53
+    [status] => approved
+)
+
+[10-Nov-2026 13:39:31 UTC] Après filtrage - eventId: 53, status: 'approved'
+[10-Nov-2026 14:39:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 14:39:31 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 53
+    [status] => pending
+)
+
+[10-Nov-2026 14:39:31 Europe/Brussels] Mise à jour réussie pour l'événement 53 avec le statut approved
+[10-Nov-2026 14:40:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 14:40:45 Europe/Brussels] Initialisation de la session
+[10-Nov-2026 14:40:45 Europe/Brussels] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 14:40:45 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:58:24 UTC] Initialisation de la session
+[10-Nov-2026 13:58:24 UTC] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:58:24 UTC] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:58:24 UTC] Vérification de connexion
+[10-Nov-2026 13:58:24 UTC] SESSION_ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:58:24 UTC] SESSION: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:58:24 UTC] Vérification de connexion
+[10-Nov-2026 13:58:24 UTC] SESSION_ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 13:58:24 UTC] SESSION: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 13:58:24 UTC]  Récupération ID utilisateur: 1
+[10-Nov-2026 13:58:24 UTC]  Accès autorisé - Utilisateur: 1
+[10-Nov-2026 13:58:24 UTC]  Vérification admin: Admin
+[10-Nov-2026 13:58:24 UTC] Données reçues: Array
+(
+    [event_id] => 53
+    [status] => approved
+)
+
+[10-Nov-2026 13:58:24 UTC] Après filtrage - eventId: 53, status: 'approved'
+[10-Nov-2026 14:58:24 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 14:58:24 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 53
+    [status] => pending
+)
+
+[10-Nov-2026 14:58:24 Europe/Brussels] Mise à jour réussie pour l'événement 53 avec le statut approved
+[10-Nov-2026 14:58:47 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 14:58:47 Europe/Brussels] Initialisation de la session
+[10-Nov-2026 14:58:47 Europe/Brussels] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 14:58:47 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[10-Nov-2026 15:02:42 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 15:02:42 Europe/Brussels] Initialisation de la session
+[10-Nov-2026 15:02:42 Europe/Brussels] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[10-Nov-2026 15:02:42 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794317768
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 16:55:57 UTC] Initialisation de la session
+[14-Nov-2026 16:55:57 UTC] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 16:55:57 UTC] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+)
+
+[14-Nov-2026 16:55:57 UTC] Vérification de connexion
+[14-Nov-2026 16:55:57 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 16:55:57 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+)
+
+[14-Nov-2026 16:55:57 UTC] Vérification de connexion
+[14-Nov-2026 16:55:57 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 16:55:57 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+)
+
+[14-Nov-2026 16:55:57 UTC]  Récupération ID utilisateur: 1
+[14-Nov-2026 16:55:57 UTC]  Accès autorisé - Utilisateur: 1
+[14-Nov-2026 16:55:57 UTC]  Vérification admin: Admin
+[14-Nov-2026 16:55:57 UTC] Données reçues: Array
+(
+    [event_id] => 54
+    [status] => approved
+)
+
+[14-Nov-2026 16:55:57 UTC] Après filtrage - eventId: 54, status: 'approved'
+[14-Nov-2026 17:55:57 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 17:55:57 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 54
+    [status] => pending
+)
+
+[14-Nov-2026 17:55:57 Europe/Brussels] Mise à jour réussie pour l'événement 54 avec le statut approved
+[14-Nov-2026 17:58:02 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 17:58:02 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 17:58:02 Europe/Brussels] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:58:02 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:59:06 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 17:59:06 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 17:59:06 Europe/Brussels] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:59:06 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 18:01:29 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:01:29 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 18:01:29 Europe/Brussels] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 18:01:29 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:03:27 UTC] Initialisation de la session
+[14-Nov-2026 17:03:27 UTC] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:03:27 UTC] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:03:27 UTC] Vérification de connexion
+[14-Nov-2026 17:03:27 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:03:27 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:03:27 UTC] Vérification de connexion
+[14-Nov-2026 17:03:27 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:03:27 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:03:27 UTC]  Récupération ID utilisateur: 1
+[14-Nov-2026 17:03:27 UTC]  Accès autorisé - Utilisateur: 1
+[14-Nov-2026 17:03:27 UTC]  Vérification admin: Admin
+[14-Nov-2026 17:03:27 UTC] Données reçues: Array
+(
+    [event_id] => 54
+    [status] => approved
+)
+
+[14-Nov-2026 17:03:27 UTC] Après filtrage - eventId: 54, status: 'approved'
+[14-Nov-2026 18:03:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:03:27 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 54
+    [status] => pending
+)
+
+[14-Nov-2026 18:03:27 Europe/Brussels] Mise à jour réussie pour l'événement 54 avec le statut approved
+[14-Nov-2026 18:03:42 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:03:42 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 18:03:42 Europe/Brussels] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 18:03:42 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:06:27 UTC] Initialisation de la session
+[14-Nov-2026 17:06:27 UTC] Session initialisée avec ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:06:27 UTC] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:06:27 UTC] Vérification de connexion
+[14-Nov-2026 17:06:27 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:06:27 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:06:27 UTC] Vérification de connexion
+[14-Nov-2026 17:06:27 UTC] SESSION_ID: 80e64b087d49a737653ff0a5515bf9a0
+[14-Nov-2026 17:06:27 UTC] SESSION: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794675343
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:06:27 UTC]  Récupération ID utilisateur: 1
+[14-Nov-2026 17:06:27 UTC]  Accès autorisé - Utilisateur: 1
+[14-Nov-2026 17:06:27 UTC]  Vérification admin: Admin
+[14-Nov-2026 17:06:27 UTC] Données reçues: Array
+(
+    [event_id] => 54
+    [status] => approved
+)
+
+[14-Nov-2026 17:06:27 UTC] Après filtrage - eventId: 54, status: 'approved'
+[14-Nov-2026 18:06:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:06:27 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 54
+    [status] => pending
+)
+
+[14-Nov-2026 18:06:27 Europe/Brussels] Mise à jour réussie pour l'événement 54 avec le statut approved
+[14-Nov-2026 17:19:52 UTC] Initialisation de la session
+[14-Nov-2026 17:19:52 UTC] Session initialisée avec ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:19:52 UTC] Session data: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:19:52 UTC] Vérification de connexion
+[14-Nov-2026 17:19:52 UTC] SESSION_ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:19:52 UTC] SESSION: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:19:52 UTC] Vérification de connexion
+[14-Nov-2026 17:19:52 UTC] SESSION_ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:19:52 UTC] SESSION: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:19:52 UTC]  Récupération ID utilisateur: 1
+[14-Nov-2026 17:19:52 UTC]  Accès autorisé - Utilisateur: 1
+[14-Nov-2026 17:19:52 UTC]  Vérification admin: Admin
+[14-Nov-2026 17:19:52 UTC] Données reçues: Array
+(
+    [event_id] => 55
+    [status] => approved
+)
+
+[14-Nov-2026 17:19:52 UTC] Après filtrage - eventId: 55, status: 'approved'
+[14-Nov-2026 18:19:52 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:19:52 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 55
+    [status] => pending
+)
+
+[14-Nov-2026 18:19:52 Europe/Brussels] Mise à jour réussie pour l'événement 55 avec le statut approved
+[14-Nov-2026 18:20:11 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:20:11 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 18:20:11 Europe/Brussels] Session initialisée avec ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 18:20:11 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:39:16 UTC] Initialisation de la session
+[14-Nov-2026 17:39:16 UTC] Session initialisée avec ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:39:16 UTC] Session data: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:39:16 UTC] Vérification de connexion
+[14-Nov-2026 17:39:16 UTC] SESSION_ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:39:16 UTC] SESSION: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:39:16 UTC] Vérification de connexion
+[14-Nov-2026 17:39:16 UTC] SESSION_ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 17:39:16 UTC] SESSION: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+
+[14-Nov-2026 17:39:16 UTC]  Récupération ID utilisateur: 1
+[14-Nov-2026 17:39:16 UTC]  Accès autorisé - Utilisateur: 1
+[14-Nov-2026 17:39:16 UTC]  Vérification admin: Admin
+[14-Nov-2026 17:39:16 UTC] Données reçues: Array
+(
+    [event_id] => 56
+    [status] => approved
+)
+
+[14-Nov-2026 17:39:16 UTC] Après filtrage - eventId: 56, status: 'approved'
+[14-Nov-2026 18:39:16 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:39:16 Europe/Brussels] Événement trouvé: Array
+(
+    [id] => 56
+    [status] => pending
+)
+
+[14-Nov-2026 18:39:16 Europe/Brussels] Mise à jour réussie pour l'événement 56 avec le statut approved
+[14-Nov-2026 18:39:34 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 18:39:34 Europe/Brussels] Initialisation de la session
+[14-Nov-2026 18:39:34 Europe/Brussels] Session initialisée avec ID: 67c0499aff3a0188ae407d55f9adf4eb
+[14-Nov-2026 18:39:34 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1794645879
+        )
+
+    [user_id] => 1
+    [user_email] => rando@partageonslaforet.be
+    [user_role] => admin
+    [user] => Array
+        (
+            [id] => 1
+            [email] => rando@partageonslaforet.be
+            [role] => admin
+        )
+
+    [has_organizer_profile] => 
+)
+

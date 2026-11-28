@@ -73,7 +73,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, color-mix(in srgb, #000 45%, transparent), color-mix(in srgb, #000 35%, transparent) 40%, color-mix(in srgb, #000 55%, transparent));
+    /* Voile renforcé pour WCAG AA : le titre h1 blanc sur image atteignait 1,21:1 */
+    background: linear-gradient(180deg, color-mix(in srgb, #000 62%, transparent), color-mix(in srgb, #000 48%, transparent) 40%, color-mix(in srgb, #000 72%, transparent));
     z-index: 1;
     border-radius: inherit;
 }
@@ -217,6 +218,7 @@
 .route-card h3 {
     font-size: 1.2rem;
     margin-bottom: 0.75rem;
+    color: var(--green-dark); /* WCAG AA : le vert hérité atteignait 3,55:1 */
 }
 
 .route-details {
@@ -308,7 +310,7 @@
    --------------------------------------------------------------------------- */
 
 .organizer-card {
-    text-align: center;
+    
 }
 
 .organizer-logo {
@@ -339,7 +341,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .organizer-contact i,
@@ -426,6 +428,12 @@
         height: 300px;
     }
 
+    /* Avec bannière : laisser le hero grandir pour ne pas la couper */
+    .event-hero:has(.hero-notice) {
+        height: auto;
+        min-height: 300px;
+    }
+
     .event-detail-page .event-hero { top: 0; }
 
     .event-hero .event-title {
@@ -441,6 +449,12 @@
 @media (max-width: 768px) {
     .event-hero {
         height: 280px;
+    }
+
+    /* Avec bannière : laisser le hero grandir pour ne pas la couper */
+    .event-hero:has(.hero-notice) {
+        height: auto;
+        min-height: 280px;
     }
 
     .event-preview .event-hero {
@@ -598,6 +612,60 @@
 .ehm-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; margin-top:.5rem; }
 .ehm-chips .chip { display:inline-flex; align-items:center; gap:.35rem; background: color-mix(in srgb, var(--light-text) 14%, transparent); border:1px solid color-mix(in srgb, var(--light-text) 20%, transparent); color:var(--light-text); padding:.18rem .5rem; border-radius:999px; font-size:clamp(.72rem, 1.5vw, .82rem); }
 
+/* Bannière « géré sur le site officiel de l'organisateur » (flag admin) */
+.hero-notice {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    margin: .75rem auto 0;
+    padding: .55rem .9rem;
+    max-width: 620px;
+    border-radius: .6rem;
+    border: 1px solid rgba(255, 193, 7, .55);
+    background: rgba(255, 193, 7, .16);
+    color: var(--light-text);
+    font-size: clamp(.78rem, 1.6vw, .9rem);
+    text-align: left;
+}
+.hero-notice i {
+    color: #ffc107;
+    margin-top: .15rem;
+    flex-shrink: 0;
+}
+
+/* Vague jaune balayant la bannière de gauche à droite */
+.hero-notice::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 236, 150, .35) 42%,
+        rgba(255, 236, 150, .55) 50%,
+        rgba(255, 236, 150, .35) 58%,
+        transparent 100%
+    );
+    transform: translateX(-120%);
+    animation: hero-notice-wave 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes hero-notice-wave {
+    0%       { transform: translateX(-120%); }
+    65%, 100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-notice::after { animation: none; transform: none; }
+}
+.hero-notice a {
+    color: #ffe082;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.hero-notice a:hover { color: #fff3c4; }
+
 /* Bouton Partager: ancré au hero (et non au bloc titre), toujours en haut à droite */
 .hero-share-btn {
     position: absolute;
@@ -713,6 +781,7 @@
   background: var(--light-text);
   border: var(--border-subtle);
   border-radius: 14px;
+  scroll-margin-top: 90px;
   padding: 1.1rem 1rem;
   box-shadow: 0 6px 16px color-mix(in srgb, #000 4%, transparent);
   margin-top: 1rem;
@@ -754,18 +823,71 @@
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Map */
-.event-map-canvas { height: clamp(280px, 38vh, 460px); border-radius: 12px; overflow: hidden; }
-.route-map-canvas { height: clamp(280px, 38vh, 460px); border-radius: 12px; overflow: hidden; }
+.event-map-canvas { height: clamp(280px, 38vh, 460px); border-radius: 12px; overflow: hidden; scroll-margin-top: 90px; }
+.route-map-canvas { height: clamp(280px, 38vh, 460px); border-radius: 12px; overflow: hidden; scroll-margin-top: 90px; }
+
+/* Légende des parcours (carte) */
+.route-map-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.route-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .65rem;
+    background: var(--surface-green);
+    border: var(--border-subtle);
+    border-radius: 999px;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    color: inherit;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+.route-legend-item:hover:not(:disabled) { border-color: var(--primary-color); }
+.route-legend-item.is-loading { opacity: .5; cursor: wait; }
+.route-legend-item.is-off { opacity: .5; }
+.route-legend-item:disabled { cursor: not-allowed; }
+.route-legend-swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.route-legend-icon { font-size: .9rem; color: var(--primary-color); }
 
 /* Organizer / Contacts */
 .organizer-card h3 { font-size: 1.05rem; margin: .4rem 0 .25rem; font-weight: 800; }
-.contacts-card .contact-item {
+.contacts-card .contact-item,
+.info-card .info-item {
     padding: .6rem .7rem;
     background: var(--surface-green);
     border: var(--border-subtle);
     border-radius: 10px;
     margin-bottom: .6rem;
 }
+.info-card .info-item p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    overflow-wrap: anywhere;
+}
+.info-card .info-item i {
+    color: var(--primary-color);
+    width: 1.2rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Bouton « Voir plus » de la description organisateur */
+.organizer-read-more {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.organizer-read-more:hover { text-decoration: underline; }
+
+/* Modal description organisateur : padding confortable */
+#organizerDescModal .modal-body { padding: 1rem; }
 
 /* Description modernisée */
 .desc-card .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:.6rem; }
@@ -1064,12 +1186,21 @@ body.event-detail-page {
     border: var(--border-subtle);
 }
 
+/* Actions GPX : vert charte à l'état normal
+   (filtres.css n'est pas chargée partout, ex. admin view_event.php,
+   sinon .btn-outline-primary reste bleu Bootstrap) */
+.route-actions .btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    background-color: transparent !important;
+}
+
 /* Actions GPX : hover fond primaire + texte blanc
    (filtres.css impose background transparent sur .btn-outline-primary:hover) */
 .route-actions .btn-outline-primary:hover,
 .route-actions .btn-outline-primary:focus,
 .route-actions .btn-outline-primary:active {
-    background-color: var(--primary-color) !important;
+    background: var(--primary-color-background) !important;
     border-color: var(--primary-color) !important;
     color: #fff !important;
 }
@@ -1091,7 +1222,7 @@ body.event-detail-page {
 }
 .itinerary-geoloc:hover,
 .itinerary-geoloc.loading {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     color: var(--light-text);
 }
 .itinerary-geoloc.loading i {
@@ -1138,7 +1269,7 @@ body.event-detail-page {
     border-color: var(--primary-color);
 }
 .itinerary-profile.active {
-    background: var(--primary-color);
+    background: var(--primary-color-background);
     border-color: var(--primary-color);
     color: var(--light-text);
 }

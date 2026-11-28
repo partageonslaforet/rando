@@ -190,7 +190,11 @@ try {
     }
 
     $edCssV = @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/css/pages/events/event-display.css') ?: time();
-    $additionalStyles = '<link rel="stylesheet" href="/assets/css/pages/events/event-display.css?v=' . $edCssV . '">';
+    // Preload de l'image hero (LCP) : téléchargée dès le <head>, sans attendre
+    // le parsing CSS. Même source que $mainImage dans event-display.php.
+    $edHeroImage = htmlspecialchars($event['main_image'] ?? '/assets/images/events/default-event.jpg', ENT_QUOTES);
+    $additionalStyles = '<link rel="stylesheet" href="/assets/css/pages/events/event-display.css?v=' . $edCssV . '">'
+        . '<link rel="preload" as="image" href="' . $edHeroImage . '" fetchpriority="high">';
     $bodyClass = 'event-detail-page';
 
     render_header();

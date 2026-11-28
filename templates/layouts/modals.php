@@ -13,6 +13,7 @@ $modalFiles = [
     'register' => __DIR__ . '/../modals/register.php',
     'reset-password' => __DIR__ . '/../modals/reset-password.php',
     'subscribers' => __DIR__ . '/../modals/subscribers.php',
+    'subscribe-reminder' => __DIR__ . '/../modals/subscribe-reminder.php',
     'manage-subscribers' => __DIR__ . '/../modals/manage-subscribers.php',
     'subscriber-verified' => __DIR__ . '/../modals/subscriber-verified.php',
     'guide' => __DIR__ . '/../modals/guide.php',

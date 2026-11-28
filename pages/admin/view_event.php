@@ -216,6 +216,14 @@ include __DIR__ . '/../../templates/layouts/header.php';
                             title="Couper/activer les emails envoyés aux abonnés newsletter lors d'une approbation ou modification">
                         <i class="bi bi-bell"></i> Notifs abonnés : …
                     </button>
+                    <hr class="my-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="externallyManaged" <?= !empty($event['externally_managed']) ? 'checked' : '' ?>>
+                        <label class="form-check-label small" for="externallyManaged"
+                               title="Affiche une bannière dans le bandeau de la page publique, renvoyant vers le site officiel (info_url)">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Géré sur le site officiel
+                        </label>
+                    </div>
                 </div>
             </div>
         </aside>
@@ -356,6 +364,35 @@ function openRejectModal(eventId) {
     };
     modal.show();
 }
+
+// Bascule le flag « géré sur le site officiel de l'organisateur ».
+// Endpoint dédié : aucune notification ni e-mail n'est déclenché.
+document.getElementById('externallyManaged')?.addEventListener('change', function () {
+    const checkbox = this;
+    const checked = checkbox.checked;
+    checkbox.disabled = true;
+    fetch('/api/admin/events/toggle_external.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+            event_id: <?php echo (int)$event['id']; ?>,
+            externally_managed: checked ? 1 : 0
+        })
+    })
+    .then(response => response.json().then(data => ({ ok: response.ok, data })))
+    .then(({ ok, data }) => {
+        checkbox.disabled = false;
+        if (!(ok && data.success)) {
+            checkbox.checked = !checked;
+            alert(data.message || 'Erreur lors de la mise à jour');
+        }
+    })
+    .catch(() => {
+        checkbox.disabled = false;
+        checkbox.checked = !checked;
+        alert('Erreur réseau lors de la mise à jour');
+    });
+});
 
 // Éditer l'événement via un brouillon (formulaire moderne, même flux que les utilisateurs)
 async function editViaModal(eventId) {

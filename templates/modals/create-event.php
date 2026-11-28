@@ -139,34 +139,8 @@ try {
                     if (empty($draft['organisation']) && !empty($row['organisation'])) {
                         $draft['organisation'] = $row['organisation'];
                     }
-                    // Fallback via le premier profil organisateur du propriétaire de l'événement
-                    if (empty($draft['organizer_id']) && !empty($row['user_id'])) {
-                        try {
-                            $pst = $db->prepare("SELECT id, name, email FROM organizer_profiles WHERE user_id = ? ORDER BY id ASC LIMIT 1");
-                            $pst->execute([(int)$row['user_id']]);
-                            if ($prof = $pst->fetch(PDO::FETCH_ASSOC)) {
-                                $draft['organizer_id'] = (int)$prof['id'];
-                                if (empty($draft['organisation']) && !empty($prof['name'])) {
-                                    $draft['organisation'] = $prof['name'];
-                                }
-                                if (function_exists('logError')) {
-                                    logError('create-event.php', 'Organizer fallback from owner profile', [
-                                        'draft_id' => $draft_id,
-                                        'event_user_id' => (int)$row['user_id'],
-                                        'fallback_organizer_id' => (int)$prof['id'],
-                                        'fallback_organizer_name' => $prof['name'] ?? null,
-                                    ]);
-                                }
-                            }
-                        } catch (Throwable $e) {
-                            if (function_exists('logError')) {
-                                logError('create-event.php', 'Owner profile fallback failed', [
-                                    'draft_id' => $draft_id,
-                                    'error' => $e->getMessage()
-                                ]);
-                            }
-                        }
-                    }
+                    // NB : pas de repli sur le « premier profil » du propriétaire — cela
+                    // pré-sélectionnait un profil arbitraire (le plus ancien) dans le select.
                     if (function_exists('logError')) {
                         logError('create-event.php', 'Organizer backfilled from original event', [
                             'draft_id' => $draft_id,
@@ -223,8 +197,9 @@ if (!empty($draft['meeting_coordinates'])) {
 
 <!-- Dépendances CSS -->
 <link rel="stylesheet" href="/assets/css/pages/events/create-event.css">
+<link rel="stylesheet" href="/assets/css/components/organizer-modal.css?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/css/components/organizer-modal.css') ?: 1 ?>">
 <link rel="stylesheet" href="/assets/css/pages/events/event-display.css?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/css/pages/events/event-display.css') ?: 1 ?>">
-<link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder@2.4.0/dist/Control.Geocoder.css" integrity="sha384-gOibXC9S5JpMrpEP0ee6wCSVHjFSEuOzLLzTUmg58qM+mJ1rI8h/aY3lS9YUmo55" crossorigin="anonymous" referrerpolicy="no-referrer">
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <!-- Dépendances JavaScript -->
@@ -583,7 +558,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <h3 class="card-title">Aperçu des parcours</h3>
                                 <div class="mb-2">
                                     <div id="gpxMap"></div>
-                                </div>   
+                                    <div id="gpx-legend" style="display:none;">
+                                        <div id="gpx-legend-content"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -649,7 +627,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <div>
                                             Vous n'avez pas encore de profil organisateur.
                                             Créez-en un pour afficher le <strong>nom et le logo de votre club ou association</strong> sur vos événements.
-                                            <a href="/pages/user/profile.php?tab=organizer&new=1" target="_blank">Créer mon profil organisateur</a>
+                                            <a href="#" data-open-organizer-modal>Créer mon profil organisateur</a>
                                         </div>
                                     </div>
                                 <?php endif; ?>
@@ -661,6 +639,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <?php
                                         // Si le brouillon référence un organizer_id qui n'appartient pas au user courant, l'afficher quand même
                                         $selectedOrganizerId = isset($draft['organizer_id']) ? (int)$draft['organizer_id'] : 0;
+                                        // Pré-sélection UX : au moins un profil et aucun choix enregistré
+                                        // (ni organizer_id, ni nom personnalisé) → proposer le premier
+                                        // profil. L'option « Moi-même / compte principal » reste
+                                        // sélectionnable manuellement.
+                                        if (!$selectedOrganizerId && empty($draft['organisation']) && count($organizerProfiles ?? []) >= 1) {
+                                            $selectedOrganizerId = (int)$organizerProfiles[0]['id'];
+                                        }
                                         $ownedIds = array_map(function($p){ return (int)($p['id'] ?? 0); }, $organizerProfiles ?? []);
                                         $externalOrganizer = null;
                                         if ($selectedOrganizerId && !in_array($selectedOrganizerId, $ownedIds, true)) {
@@ -677,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </option>
                                         <?php endif; ?>
                                         <?php foreach ($organizerProfiles as $profile): ?>
-                                            <option value="<?= (int) $profile['id'] ?>" <?= (!empty($draft['organizer_id']) && (int) $draft['organizer_id'] === (int) $profile['id']) ? 'selected' : '' ?>>
+                                            <option value="<?= (int) $profile['id'] ?>" <?= ($selectedOrganizerId === (int) $profile['id']) ? 'selected' : '' ?>>
                                                 <?= htmlspecialchars($profile['name']) ?>
                                                 <?= !empty($profile['email']) ? '(' . htmlspecialchars($profile['email']) . ')' : '' ?>
                                             </option>
@@ -686,6 +671,8 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <input type="text" class="form-control mt-2 <?= (empty($draft['organizer_id']) && !empty($draft['organisation'])) ? '' : 'd-none' ?>" id="organizerName" name="organizerName" placeholder="Nom du nouvel organisateur" value="<?= empty($draft['organizer_id']) && !empty($draft['organisation']) ? htmlspecialchars($draft['organisation']) : '' ?>">
                                     <div class="form-text">
                                         <a href="/pages/user/profile.php?tab=organizer" target="_blank">Gérer mes profils organisateur</a>
+                                        <span aria-hidden="true">·</span>
+                                        <a href="#" data-open-organizer-modal>Créer un nouveau profil</a>
                                     </div>
                                     <?php if (function_exists('logError') && defined('DEBUG') && DEBUG) { logError('create-event.php', 'Organizer select rendered', [ 'draft_id' => $draft_id ?? null, 'selected_organizer_id' => $draft['organizer_id'] ?? null, 'organisation' => $draft['organisation'] ?? null ]); } ?>
                                 </div>
@@ -723,6 +710,19 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <button type="button" class="btn btn-outline-primary" onclick="addContactField()">
                                     <i class="bi bi-plus-circle"></i> Ajouter un contact
                                 </button>
+                            </div>
+                        </div>
+                        <!-- Lien d'informations supplémentaires -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h3 class="card-title">Informations supplémentaires</h3>
+                                <div class="mb-0">
+                                    <label for="infoUrl" class="form-label">Lien vers une page web (optionnel)</label>
+                                    <input type="url" class="form-control" id="infoUrl" name="info_url"
+                                           placeholder="https://exemple.be/infos"
+                                           value="<?= htmlspecialchars($draft['info_url'] ?? '') ?>">
+                                    <small class="text-muted">Ce lien sera affiché dans la barre latérale de l'événement et s'ouvrira dans un nouvel onglet.</small>
+                                </div>
                             </div>
                         </div>
                         <div class="card mb-4">
@@ -935,3 +935,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+
+<!-- Modale profil organisateur partagée (page profil + wizard) -->
+<?php require_once __DIR__ . '/organizer.php'; ?>
+<script src="/assets/js/user/organizer-modal.js?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/js/user/organizer-modal.js') ?: 1 ?>"></script>
+<script src="/assets/js/events/organizer-wizard.js?v=<?= @filemtime((defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2)) . '/public/assets/js/events/organizer-wizard.js') ?: 1 ?>"></script>

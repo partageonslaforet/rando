@@ -1,0 +1,495 @@
+[25-Oct-2026 09:41:33 UTC] Initialisation de la session
+[25-Oct-2026 09:41:33 UTC] Session initialisée avec ID: a16b80b4fa8323900566090fa2f183d3
+[25-Oct-2026 09:41:33 UTC] Session data: Array
+(
+    [csrf_token] => cc740bc2bd774a4ff16dd02af17ea4d97d0a22dfaee704829ea8827efd13513f
+)
+
+[25-Oct-2026 10:41:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[25-Oct-2026 15:05:17 UTC] Initialisation de la session
+[25-Oct-2026 15:05:17 UTC] Session initialisée avec ID: 5275867a295ae2c0f5ad2bef6ac0b4c8
+[25-Oct-2026 15:05:17 UTC] Session data: Array
+(
+    [csrf_token] => e6c02e0848d9b4d0e6213edcbb9b9a10a8ed850ebc1737ebadf027e339115850
+)
+
+[25-Oct-2026 16:05:17 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 12:41:35 UTC] Initialisation de la session
+[26-Oct-2026 12:41:35 UTC] Session initialisée avec ID: 8bfcda62327ab37bd00de826c0601961
+[26-Oct-2026 12:41:35 UTC] Session data: Array
+(
+    [csrf_token] => 0d50364fd46a37e16a3be94ff2e7e761edd017d64d9e6078fc098413e7365883
+)
+
+[26-Oct-2026 13:41:35 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 17:11:57 UTC] Initialisation de la session
+[26-Oct-2026 17:11:57 UTC] Session initialisée avec ID: 5efd70b6787b44bc4a3a1d2c7c0975fd
+[26-Oct-2026 17:11:57 UTC] Session data: Array
+(
+    [csrf_token] => ec3ef5d89be668503b4ff8e91b78803ee13117a7a6cf915d812fa094825dbfe8
+)
+
+[26-Oct-2026 18:11:57 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 17:12:31 UTC] Initialisation de la session
+[26-Oct-2026 17:12:31 UTC] Session initialisée avec ID: 5efd70b6787b44bc4a3a1d2c7c0975fd
+[26-Oct-2026 17:12:31 UTC] Session data: Array
+(
+    [csrf_token] => ec3ef5d89be668503b4ff8e91b78803ee13117a7a6cf915d812fa094825dbfe8
+    [rate_limit_login] => Array
+        (
+            [count] => 1
+            [first] => 1793034717
+        )
+
+)
+
+[26-Oct-2026 18:12:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[26-Oct-2026 17:12:33 UTC] Initialisation de la session
+[26-Oct-2026 17:12:33 UTC] Session initialisée avec ID: 5efd70b6787b44bc4a3a1d2c7c0975fd
+[26-Oct-2026 17:12:33 UTC] Session data: Array
+(
+    [csrf_token] => ec3ef5d89be668503b4ff8e91b78803ee13117a7a6cf915d812fa094825dbfe8
+    [rate_limit_login] => Array
+        (
+            [count] => 2
+            [first] => 1793034717
+        )
+
+)
+
+[26-Oct-2026 18:12:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[27-Oct-2026 17:01:03 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[27-Oct-2026 17:20:25 UTC] Initialisation de la session
+[27-Oct-2026 17:20:25 UTC] Session initialisée avec ID: 3ea54f505c91fcaf2d3f503b7324df74
+[27-Oct-2026 17:20:25 UTC] Session data: Array
+(
+    [csrf_token] => 6049e9985ac4d44a231d6102a70fd2a384c5c12c9f2f38f3936edf8260a2c125
+)
+
+[27-Oct-2026 18:20:25 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[27-Oct-2026 22:37:39 UTC] Initialisation de la session
+[27-Oct-2026 22:37:39 UTC] Session initialisée avec ID: a81412c9efd117281045e2315ba3e94b
+[27-Oct-2026 22:37:39 UTC] Session data: Array
+(
+    [csrf_token] => c8283ba4dc328ddd77fff856690acf0be9c34fd97256d3e8f5634ea03f766e32
+)
+
+[27-Oct-2026 23:37:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[28-Oct-2026 17:27:17 UTC] Initialisation de la session
+[28-Oct-2026 17:27:17 UTC] Session initialisée avec ID: 86ed072621c033e397f47e490c06f618
+[28-Oct-2026 17:27:17 UTC] Session data: Array
+(
+    [csrf_token] => dedfcce4e521d453f834d08dbbf07c1e4af6f07da9402d2d02e6633196cda6c7
+)
+
+[28-Oct-2026 18:27:17 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 11:00:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 11:00:33 Europe/Brussels] Initialisation de la session
+[29-Oct-2026 11:00:33 Europe/Brussels] Session initialisée avec ID: d0dcf41342bd5f9313abf3b65189d341
+[29-Oct-2026 11:00:33 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 831b3ee20e8aa6cd2ff88d52068f23b1caed4dcb2ecda44a7a4641ec692fd81d
+)
+
+[29-Oct-2026 11:13:39 UTC] Initialisation de la session
+[29-Oct-2026 11:13:39 UTC] Session initialisée avec ID: 1b264d4015bbaa9505197d5125616fb7
+[29-Oct-2026 11:13:39 UTC] Session data: Array
+(
+)
+
+[29-Oct-2026 12:13:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[29-Oct-2026 11:13:58 UTC] Initialisation de la session
+[29-Oct-2026 11:13:58 UTC] Session initialisée avec ID: 1b264d4015bbaa9505197d5125616fb7
+[29-Oct-2026 11:13:58 UTC] Session data: Array
+(
+    [csrf_token] => 54d05b6cf51431d9e5cf897b27d8df18fdc026a140f6eb1517b8b2628339e89a
+)
+
+[29-Oct-2026 12:13:58 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[30-Oct-2026 08:03:12 UTC] Initialisation de la session
+[30-Oct-2026 08:03:12 UTC] Session initialisée avec ID: 8b0fc9e2b7021302ad5a5004040ded6a
+[30-Oct-2026 08:03:12 UTC] Session data: Array
+(
+    [csrf_token] => 5c09048dee9b123d7dfcbd2ec490965b41827da507e7d5f6009c299f05f9ce2c
+)
+
+[30-Oct-2026 09:03:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[30-Oct-2026 10:27:24 UTC] Initialisation de la session
+[30-Oct-2026 10:27:24 UTC] Session initialisée avec ID: 074bccf0e5a2079e9a0fc100f0fc8a0d
+[30-Oct-2026 10:27:24 UTC] Session data: Array
+(
+    [csrf_token] => e6face982c66d8ee5c0a23657ac005fb16aa5c4978aaf62809335d7638af3aef
+)
+
+[30-Oct-2026 11:27:24 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[31-Oct-2026 17:47:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[31-Oct-2026 17:47:01 Europe/Brussels] Initialisation de la session
+[31-Oct-2026 17:47:01 Europe/Brussels] Session initialisée avec ID: dc730c35be5409a2ca42ce404c234226
+[31-Oct-2026 17:47:01 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 74381abc9f9ccab7594282e9d60b084562f424449ec946d54fbcff7d9cf3e089
+)
+
+[31-Oct-2026 17:19:26 UTC] Initialisation de la session
+[31-Oct-2026 17:19:26 UTC] Session initialisée avec ID: b425ba9460ca0cd33bc439fe544aaed8
+[31-Oct-2026 17:19:26 UTC] Session data: Array
+(
+)
+
+[31-Oct-2026 18:19:26 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[31-Oct-2026 17:19:37 UTC] Initialisation de la session
+[31-Oct-2026 17:19:37 UTC] Session initialisée avec ID: b425ba9460ca0cd33bc439fe544aaed8
+[31-Oct-2026 17:19:37 UTC] Session data: Array
+(
+    [csrf_token] => 23601aa4dd5b66392666e8abbc810ee8d2bd09c35d17d30465f48c10668b2f20
+)
+
+[31-Oct-2026 18:19:37 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[01-Nov-2026 07:23:34 UTC] Initialisation de la session
+[01-Nov-2026 07:23:34 UTC] Session initialisée avec ID: 112267508b196eef74429c1bf96db6d5
+[01-Nov-2026 07:23:34 UTC] Session data: Array
+(
+    [csrf_token] => 5bb7f22c90c60d80e84248703a2e9c145fa18b9e041e15bf545ed94e97119721
+)
+
+[01-Nov-2026 08:23:34 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[01-Nov-2026 08:30:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[01-Nov-2026 11:05:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[01-Nov-2026 11:05:27 Europe/Brussels] Initialisation de la session
+[01-Nov-2026 11:05:27 Europe/Brussels] Session initialisée avec ID: ab7b67cf337f5052617de687adc515cb
+[01-Nov-2026 11:05:27 Europe/Brussels] Session data: Array
+(
+)
+
+[01-Nov-2026 18:24:31 UTC] Initialisation de la session
+[01-Nov-2026 18:24:31 UTC] Session initialisée avec ID: 2e52c897151afd42b5a58f7311b965ea
+[01-Nov-2026 18:24:31 UTC] Session data: Array
+(
+    [csrf_token] => 595c9f7c4f559fd952f77553e29754a9435afd0a06c9bc9b39876fdae434f5d0
+)
+
+[01-Nov-2026 19:24:31 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 08:26:02 UTC] Initialisation de la session
+[02-Nov-2026 08:26:02 UTC] Session initialisée avec ID: 0e289815ef7789e7bb6b83c34737207c
+[02-Nov-2026 08:26:02 UTC] Session data: Array
+(
+    [csrf_token] => bc977616c043081ec6f78fcf0e9a83f7c159f4002ba9630d0bd3327b2f5a3426
+)
+
+[02-Nov-2026 09:26:02 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 09:26:06 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 08:26:17 UTC] Initialisation de la session
+[02-Nov-2026 08:26:17 UTC] Session initialisée avec ID: 3373e5f0b1d6399fd8c39f1436b883a6
+[02-Nov-2026 08:26:17 UTC] Session data: Array
+(
+    [csrf_token] => c7b0ea134d09a463ba7dea2f2819dfe1e1f77cec062880eb39408747af285164
+)
+
+[02-Nov-2026 09:26:17 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 16:13:05 UTC] Initialisation de la session
+[02-Nov-2026 16:13:05 UTC] Session initialisée avec ID: f7f814964cd2b715f36822a80e88150d
+[02-Nov-2026 16:13:05 UTC] Session data: Array
+(
+    [csrf_token] => 9c6b917f8009170187067cfc4100f56cb4b5d60b8bf54711f95e4137510a4800
+)
+
+[02-Nov-2026 17:13:05 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:40:24 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 16:40:29 UTC] Initialisation de la session
+[02-Nov-2026 16:40:29 UTC] Session initialisée avec ID: 9c34a7a559c0d44d4a5cfed1297df7f6
+[02-Nov-2026 16:40:29 UTC] Session data: Array
+(
+    [csrf_token] => 89bef478369bc7eee1c05ed2f3729ec73ea7d199eaac1b580922732b74e37b7d
+)
+
+[02-Nov-2026 17:40:29 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:41:12 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 16:41:19 UTC] Initialisation de la session
+[02-Nov-2026 16:41:19 UTC] Session initialisée avec ID: b1ec299e977e1a3436a3cb94854efa83
+[02-Nov-2026 16:41:19 UTC] Session data: Array
+(
+    [csrf_token] => 4b6a15cfe1c25cf0b321969dccf9817fd4341cae488de7d4a04429ec67293553
+)
+
+[02-Nov-2026 17:41:19 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:45:03 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 16:45:08 UTC] Initialisation de la session
+[02-Nov-2026 16:45:08 UTC] Session initialisée avec ID: 2e12ecc709087df7f4f4ddd4ad816e10
+[02-Nov-2026 16:45:08 UTC] Session data: Array
+(
+    [csrf_token] => 15a70b50b2014ba8b391b4a7a4f2071d636780f3c551d941e9671c85bfcd8285
+)
+
+[02-Nov-2026 17:45:08 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:46:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 16:48:01 UTC] Initialisation de la session
+[02-Nov-2026 16:48:01 UTC] Session initialisée avec ID: 830e036c8785990fdc6d4fd2f1c7c9ea
+[02-Nov-2026 16:48:01 UTC] Session data: Array
+(
+)
+
+[02-Nov-2026 17:48:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:13:34 UTC] Initialisation de la session
+[02-Nov-2026 17:13:34 UTC] Session initialisée avec ID: 2c3229d1338721fe352e4a9467d406cd
+[02-Nov-2026 17:13:34 UTC] Session data: Array
+(
+    [csrf_token] => 8f72f622eeaabef3ec76c9dd76ccc30cfc1a0aae6166ea515c9e091696123758
+)
+
+[02-Nov-2026 18:13:34 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[02-Nov-2026 17:34:30 UTC] Initialisation de la session
+[02-Nov-2026 17:34:30 UTC] Session initialisée avec ID: 5e6bb9d70de20ac05815bf360f74d79e
+[02-Nov-2026 17:34:30 UTC] Session data: Array
+(
+    [csrf_token] => 9d490884402e1dbec68dc1bf47c67e3c7c4c88dbb788297628cf5cc47dbea9d3
+)
+
+[02-Nov-2026 18:34:30 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 18:15:26 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[03-Nov-2026 17:15:34 UTC] Initialisation de la session
+[03-Nov-2026 17:15:34 UTC] Session initialisée avec ID: 8df29169ee6070043c3b6848269a856b
+[03-Nov-2026 17:15:34 UTC] Session data: Array
+(
+    [csrf_token] => 3ed985a714ae80d741f9ee0e1e3ba9eeac9f58761af42026a6b07406a59275c4
+)
+
+[03-Nov-2026 18:15:34 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[04-Nov-2026 22:23:11 UTC] Initialisation de la session
+[04-Nov-2026 22:23:11 UTC] Session initialisée avec ID: 5c334a109c01fa609d1485beb3b7e601
+[04-Nov-2026 22:23:11 UTC] Session data: Array
+(
+    [csrf_token] => 5409aeee2dafba5bc64348d523311d3b81e39ffc35e8ef3682ddce28e11de864
+)
+
+[04-Nov-2026 23:23:11 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 08:28:33 UTC] Initialisation de la session
+[06-Nov-2026 08:28:33 UTC] Session initialisée avec ID: 770b9cecbdac24366a45ff9440e42a52
+[06-Nov-2026 08:28:33 UTC] Session data: Array
+(
+    [csrf_token] => 4d35c8d665f1616f9782904c802ea872720e0ec71ef6b6f505d5546fc87e1e3a
+)
+
+[06-Nov-2026 09:28:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[06-Nov-2026 08:42:35 UTC] Initialisation de la session
+[06-Nov-2026 08:42:35 UTC] Session initialisée avec ID: 4d4b3942ab6ddc4e71585eca53b6dfb4
+[06-Nov-2026 08:42:35 UTC] Session data: Array
+(
+    [csrf_token] => 2f8133a511e45612a574c06c95100d886610ee22e1b5669ba022bf95bf24c595
+)
+
+[06-Nov-2026 09:42:35 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 07:32:33 UTC] Initialisation de la session
+[08-Nov-2026 07:32:33 UTC] Session initialisée avec ID: b5494cc0b92c8dfbd9b084225aa67ecf
+[08-Nov-2026 07:32:33 UTC] Session data: Array
+(
+    [csrf_token] => e484d5c4ef4024e3ba1368d7d10acd399f68c44a2a36ae0f35e1ee4064cd596e
+)
+
+[08-Nov-2026 08:32:33 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 14:14:48 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 14:14:48 Europe/Brussels] Initialisation de la session
+[08-Nov-2026 14:14:48 Europe/Brussels] Session initialisée avec ID: bae90e0b85e7717c7470214bc6136268
+[08-Nov-2026 14:14:48 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => 571c092be550b3a6528d396d12879ba6ca8bf60f0be702f246b5bbcf18a1e808
+)
+
+[08-Nov-2026 16:34:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[08-Nov-2026 16:34:39 Europe/Brussels] Initialisation de la session
+[08-Nov-2026 16:34:39 Europe/Brussels] Session initialisée avec ID: df905e7b5258e834ed01fa3d8a8c9247
+[08-Nov-2026 16:34:39 Europe/Brussels] Session data: Array
+(
+    [csrf_token] => e4ce8ce3dc675670e5e6832475276c526988756b896ec82edab779c496fe8a5c
+)
+
+[08-Nov-2026 15:39:09 UTC] Initialisation de la session
+[08-Nov-2026 15:39:09 UTC] Session initialisée avec ID: 0f842980dac7b473f18f34444c5a520b
+[08-Nov-2026 15:39:09 UTC] Session data: Array
+(
+    [csrf_token] => f087a39e351c07abe20580d159616f451df244a1e8808104e0e044aff2d8aae3
+)
+
+[08-Nov-2026 16:39:09 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 13:17:28 UTC] Initialisation de la session
+[10-Nov-2026 13:17:28 UTC] Session initialisée avec ID: 7cd18777e6aeec5ce1d38f133cf9a050
+[10-Nov-2026 13:17:28 UTC] Session data: Array
+(
+)
+
+[10-Nov-2026 14:17:28 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 13:17:38 UTC] Initialisation de la session
+[10-Nov-2026 13:17:38 UTC] Session initialisée avec ID: 7cd18777e6aeec5ce1d38f133cf9a050
+[10-Nov-2026 13:17:38 UTC] Session data: Array
+(
+    [csrf_token] => a3345844edd8d540bf17ee2beebd175efd41070aa932e3d758ef395b8f869f14
+)
+
+[10-Nov-2026 14:17:38 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[10-Nov-2026 13:36:08 UTC] Initialisation de la session
+[10-Nov-2026 13:36:08 UTC] Session initialisée avec ID: f8fee359c0deae0a2bd37215f21553ab
+[10-Nov-2026 13:36:08 UTC] Session data: Array
+(
+    [csrf_token] => 24cd01ee22144bee5e077c1ce439599210bac40520f942c6f6d4f47a57e2b41d
+)
+
+[10-Nov-2026 14:36:08 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 07:48:35 UTC] Initialisation de la session
+[11-Nov-2026 07:48:35 UTC] Session initialisée avec ID: f208a6d73ae7cbdc69b8bad8e91bf6b8
+[11-Nov-2026 07:48:35 UTC] Session data: Array
+(
+    [csrf_token] => a946b522190109a2d015ab7719fe453ebedb91ff554d3e5320c635a6e92fb54e
+)
+
+[11-Nov-2026 08:48:35 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[11-Nov-2026 08:36:41 UTC] Initialisation de la session
+[11-Nov-2026 08:36:41 UTC] Session initialisée avec ID: f1a3a4f50bfc08325911b4e469f4d20e
+[11-Nov-2026 08:36:41 UTC] Session data: Array
+(
+    [csrf_token] => 22d93c6b711cb036e18f0e02b2bb11a1abadee670279fc8ee977fca3f180dbd3
+)
+
+[11-Nov-2026 09:36:41 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[12-Nov-2026 16:46:22 UTC] Initialisation de la session
+[12-Nov-2026 16:46:22 UTC] Session initialisée avec ID: 25da9770d3465aa06dc38dabf07e4626
+[12-Nov-2026 16:46:22 UTC] Session data: Array
+(
+    [csrf_token] => 882dd60b13adb49b7e9b11b3401dd0b1ecf6083742ace8ccee5156f7234f0483
+)
+
+[12-Nov-2026 17:46:22 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[13-Nov-2026 07:58:39 UTC] Initialisation de la session
+[13-Nov-2026 07:58:39 UTC] Session initialisée avec ID: 299b20b98882fd0b7c09683240c958be
+[13-Nov-2026 07:58:39 UTC] Session data: Array
+(
+    [csrf_token] => 0d6a6cc5d4b0b8ae21ab986dc27e6cdf64ba1252f4e0e76160a20c4238fcefa4
+)
+
+[13-Nov-2026 08:58:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 08:44:39 UTC] Initialisation de la session
+[14-Nov-2026 08:44:39 UTC] Session initialisée avec ID: c7d4e1274b4ae2bc8c54909bf8580966
+[14-Nov-2026 08:44:39 UTC] Session data: Array
+(
+    [csrf_token] => 8be09516a291cce6453071cb95cbbcd276d1574cc095bb557c6b790e0f582973
+)
+
+[14-Nov-2026 09:44:39 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 16:41:18 UTC] Initialisation de la session
+[14-Nov-2026 16:41:18 UTC] Session initialisée avec ID: bd91afd594a3dfd1767bd5aac8b74342
+[14-Nov-2026 16:41:18 UTC] Session data: Array
+(
+    [csrf_token] => e1982c2da9d27232a84dde1634c1f356ab30bd1107e46897ff2d99a214b9f3a7
+)
+
+[14-Nov-2026 17:41:18 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[14-Nov-2026 16:55:43 UTC] Initialisation de la session
+[14-Nov-2026 16:55:43 UTC] Session initialisée avec ID: 9c0dec737b5118cf0aabadd7e837839b
+[14-Nov-2026 16:55:43 UTC] Session data: Array
+(
+    [csrf_token] => 044ef9e792d0a8fcdae0076b560628874f152e7effd5590c0ac8b21fd7ffac4b
+)
+
+[14-Nov-2026 17:55:43 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[15-Nov-2026 07:38:23 UTC] Initialisation de la session
+[15-Nov-2026 07:38:24 UTC] Session initialisée avec ID: 400f78fc97a64437674e62a44c0945fc
+[15-Nov-2026 07:38:24 UTC] Session data: Array
+(
+)
+
+[15-Nov-2026 08:38:24 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[15-Nov-2026 07:38:32 UTC] Initialisation de la session
+[15-Nov-2026 07:38:32 UTC] Session initialisée avec ID: 400f78fc97a64437674e62a44c0945fc
+[15-Nov-2026 07:38:32 UTC] Session data: Array
+(
+    [csrf_token] => ccfe8b426e1af95869540df9a3d82c6cc234757702a6ad65ce813f7d67ed8fd1
+)
+
+[15-Nov-2026 08:38:32 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[15-Nov-2026 16:19:38 UTC] Initialisation de la session
+[15-Nov-2026 16:19:38 UTC] Session initialisée avec ID: 46e1443bc320fcef3caa95ad8d623c17
+[15-Nov-2026 16:19:38 UTC] Session data: Array
+(
+    [csrf_token] => 459fab1faca0f8055ac92df5c35cc871bfbfe48636144e70be39dab44736e6e5
+)
+
+[15-Nov-2026 17:19:38 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[16-Nov-2026 18:23:51 UTC] Initialisation de la session
+[16-Nov-2026 18:23:51 UTC] Session initialisée avec ID: d41f90829c30601824f7bac29021c405
+[16-Nov-2026 18:23:51 UTC] Session data: Array
+(
+    [csrf_token] => 2f24e78bd95dc15db7ab1277ce0c1df9588c79e30a3d262afb53806f8544c687
+)
+
+[16-Nov-2026 19:23:51 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 11:28:30 UTC] Initialisation de la session
+[17-Nov-2026 11:28:30 UTC] Session initialisée avec ID: 765848a4d8cca787a1a5732a7e7590ad
+[17-Nov-2026 11:28:30 UTC] Session data: Array
+(
+    [csrf_token] => d45e8c97aab51354809258abcae3f943ef2d371c5c7ff8e68a3eec1c40196728
+)
+
+[17-Nov-2026 12:28:30 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 22:09:25 UTC] Initialisation de la session
+[17-Nov-2026 22:09:25 UTC] Session initialisée avec ID: 3e667ced3747ef4bd7cf219c8ea7dbf3
+[17-Nov-2026 22:09:25 UTC] Session data: Array
+(
+    [csrf_token] => 2f5337be5cac72b433e58193ac57102f4beff5a2473091b9e968ccdc39751f66
+)
+
+[17-Nov-2026 23:09:25 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 23:59:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[17-Nov-2026 23:03:50 UTC] Initialisation de la session
+[17-Nov-2026 23:03:50 UTC] Session initialisée avec ID: 6e9e019db39ce0560103b67cec623acd
+[17-Nov-2026 23:03:50 UTC] Session data: Array
+(
+    [csrf_token] => 3eb6b07f2dd2c5f69251767f65f30ea78c3f1934239a455691e4142831935d16
+)
+
+[18-Nov-2026 00:03:50 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 08:21:01 UTC] Initialisation de la session
+[18-Nov-2026 08:21:01 UTC] Session initialisée avec ID: e00920b10a1f2b57cd52ac0a007c316b
+[18-Nov-2026 08:21:01 UTC] Session data: Array
+(
+)
+
+[18-Nov-2026 09:21:01 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 08:21:08 UTC] Initialisation de la session
+[18-Nov-2026 08:21:08 UTC] Session initialisée avec ID: e00920b10a1f2b57cd52ac0a007c316b
+[18-Nov-2026 08:21:08 UTC] Session data: Array
+(
+    [csrf_token] => ebae9378bdfe85720161a2f8c52d8d7b585d5eef15afba88642bd94b60879f46
+)
+
+[18-Nov-2026 09:21:08 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 17:46:39 UTC] Initialisation de la session
+[18-Nov-2026 17:46:40 UTC] Session initialisée avec ID: e7b3104cbf76aa2c0d792f40539c5642
+[18-Nov-2026 17:46:40 UTC] Session data: Array
+(
+    [csrf_token] => 0058614bcd62e6be1240633a211cb226d26223127848444c7d81dd3890d36790
+)
+
+[18-Nov-2026 18:46:40 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 18:47:02 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 17:47:27 UTC] Initialisation de la session
+[18-Nov-2026 17:47:27 UTC] Session initialisée avec ID: a93ad8ac4f93d3aac1a04030e57bf4f9
+[18-Nov-2026 17:47:27 UTC] Session data: Array
+(
+    [csrf_token] => c7b4f8ef8f5946d80b0a5a06e9a7b54f6f013904f72a15ab5167fb70d80b6481
+)
+
+[18-Nov-2026 18:47:27 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[18-Nov-2026 22:18:17 UTC] Initialisation de la session
+[18-Nov-2026 22:18:17 UTC] Session initialisée avec ID: 3ec6666c34aefe60ce138821c9434632
+[18-Nov-2026 22:18:17 UTC] Session data: Array
+(
+    [csrf_token] => 579e0e83d37dff122ac34b244c176aac880dac8177d764c4b358928a5bbbab6c
+)
+
+[18-Nov-2026 23:18:17 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)
+[22-Nov-2026 18:01:45 UTC] Initialisation de la session
+[22-Nov-2026 18:01:45 UTC] Session initialisée avec ID: 5da72f006c2ae6fdbe77dd5d40a3e6d6
+[22-Nov-2026 18:01:45 UTC] Session data: Array
+(
+    [csrf_token] => 37fdb0fa120e8dd46dc14b22fd7368e1b5b52ba494bcbbf5753775ae88c19473
+)
+
+[22-Nov-2026 19:01:45 Europe/Brussels] Connexion à la base de données réussie (cool5792_sports_events)

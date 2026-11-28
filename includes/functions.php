@@ -592,5 +592,24 @@ function postEventToFacebook(array $eventData, int $eventId, ?PDO $pdo = null): 
     }
 }
 
+/**
+ * Normalise une URL externe saisie par un utilisateur.
+ * Préfixe https:// si aucun schéma, n'accepte que http/https,
+ * retourne null pour une valeur vide ou invalide.
+ */
+function sanitizeExternalUrl(?string $url): ?string {
+    if ($url === null) {
+        return null;
+    }
+    $url = trim($url);
+    if ($url === '') {
+        return null;
+    }
+    if (!preg_match('#^https?://#i', $url)) {
+        $url = 'https://' . ltrim($url, '/');
+    }
+    return filter_var($url, FILTER_VALIDATE_URL) ? $url : null;
+}
+
 // Initialiser la session au chargement du fichier
 initSession();

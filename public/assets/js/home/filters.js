@@ -46,6 +46,13 @@ function dateFilterRange(key) {
     }
 }
 
+// Parse "YYYY-MM-DD" ou "YYYY-MM-DD HH:MM:SS" — iOS Safari refuse
+// new Date('2026-11-29 08:00:00') (Invalid Date) : forcer le format ISO avec 'T'.
+function parseEventDate(dateStr) {
+    if (!dateStr) return new Date(NaN);
+    return new Date(String(dateStr).replace(' ', 'T'));
+}
+
 // Chargement des événements depuis l'API
 async function loadEvents() {
     try {
@@ -55,7 +62,7 @@ async function loadEvents() {
         return data.data || [];
     } catch (error) {
         console.error('❌ Erreur lors du chargement des événements:', error);
-        return [];
+        return null; // échec réseau/API : distinct d'un résultat vide légitime
     }
 }
 
@@ -63,7 +70,10 @@ async function loadEvents() {
 async function filterEvents() {
     try {
         const events = await loadEvents();
-        
+
+        // Échec de l'API : ne pas vider la carte ni la liste, garder l'état précédent
+        if (!events) return [];
+
         // 1. D'abord, filtrer par recherche si elle existe
         let filteredEvents = events;
         if (currentFilters.search) {
@@ -137,7 +147,7 @@ async function filterEvents() {
 // Application des filtres
 function applyFilters(event, filters) {
     
-    const eventDate = new Date(event.date);
+    const eventDate = parseEventDate(event.date);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -217,7 +227,7 @@ function updateCounters(allEvents) {
     };
 
     allEvents.forEach(event => {
-        const eventDate = new Date(event.date);
+        const eventDate = parseEventDate(event.date);
         if (eventDate >= today) temporalCounts.upcoming++;
         if (eventDate.toDateString() === today.toDateString()) temporalCounts.today++;
         if (eventDate < today) temporalCounts.past++;
@@ -235,7 +245,7 @@ function updateCounters(allEvents) {
 
     // 2. Compteurs de catégories (basés sur les événements de la période sélectionnée)
     const eventsInPeriod = allEvents.filter(event => {
-        const eventDate = new Date(event.date);
+        const eventDate = parseEventDate(event.date);
         switch(currentFilters.period) {
             case 'upcoming': return eventDate >= today;
             case 'today': return eventDate.toDateString() === today.toDateString();
@@ -276,7 +286,7 @@ function updateCounters(allEvents) {
     document.querySelectorAll('[data-datefilter]').forEach(button => {
         const range = dateFilterRange(button.dataset.datefilter);
         const count = range ? eventsForDateFilter.reduce((n, event) => {
-            const d = new Date(event.date);
+            const d = parseEventDate(event.date);
             const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
             return n + (day >= range[0] && day <= range[1] ? 1 : 0);
         }, 0) : 0;
@@ -292,9 +302,14 @@ function updateCounters(allEvents) {
 // Mise à jour de l'interface
 // eventsForMap : événements pour la carte (sans critère distance — hors rayon grisés)
 async function updateUI(filteredEvents, eventsForMap) {
-    
+
+    // Mémorise le dataset destiné à la carte : si map.js est lazy-chargé
+    // après cet updateUI (mobile), initMap repeindra avec ce jeu filtré
+    // au lieu du dataset brut (bug 57 marqueurs vs 23).
+    window.lastMapEvents = eventsForMap || filteredEvents;
+
     if (window.mapFunctions && window.mapFunctions.updateMapMarkers) {
-        window.mapFunctions.updateMapMarkers(eventsForMap || filteredEvents);
+        window.mapFunctions.updateMapMarkers(window.lastMapEvents);
     }
 
     // Rendu de la liste: utiliser l'API paginée avec les filtres courants
@@ -332,7 +347,7 @@ async function updateUI(filteredEvents, eventsForMap) {
         }
         return window.EventsAPI.getAllEventsPaged(apiFilters, page, limit).then(({ data, pagination }) => {
             if (window.eventListFunctions && typeof window.eventListFunctions.updateEventsList === 'function') {
-                window.eventListFunctions.updateEventsList(data || []);
+                window.eventListFunctions.updateEventsList(data || [], pagination && pagination.total);
             }
             if (window.eventListFunctions && typeof window.eventListFunctions.renderPagination === 'function') {
                 window.eventListFunctions.renderPagination(pagination, (newPage) => loadPaged(newPage, limit));
@@ -523,4 +538,77 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 6. Premier chargement
     filterEvents();
 
+});
+
+// ============================================================
+// Bouton « Filtres » mobile : replie/déplie le panneau de filtres
+// (catégories, dates, distance) et la colonne calendrier.
+// Affiche aussi les tags des filtres actifs (hors période, déjà
+// visible au-dessus) et un bouton de réinitialisation globale.
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.filters-toggle');
+    const panel = document.getElementById('filtersPanel');
+    const collapsibles = document.querySelectorAll('.filters-collapsible');
+    if (!toggle || !panel || !collapsibles.length) return;
+
+    const tagsEl = toggle.querySelector('.filters-tags');
+    const resetEl = document.querySelector('.filters-reset');
+
+    toggle.addEventListener('click', () => {
+        const open = !panel.classList.contains('open');
+        collapsibles.forEach(el => el.classList.toggle('open', open));
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // Libellé d'un bouton de filtre sans son badge compteur
+    const labelOf = (btn) => {
+        const badge = btn.querySelector('.badge');
+        return btn.textContent.replace(badge ? badge.textContent : '', '').trim();
+    };
+
+    // Tags des filtres actifs : catégories, dates, distance, recherche
+    function updateTags() {
+        if (!tagsEl) return;
+        const labels = [];
+        document.querySelectorAll('[data-datefilter].active, [data-category].active:not([data-category="all"])')
+            .forEach(btn => labels.push(labelOf(btn)));
+        if (currentFilters.search) labels.push('« ' + currentFilters.search + ' »');
+        if (currentFilters.distance) labels.push('≤ ' + currentFilters.distance.radius + ' km');
+        tagsEl.replaceChildren(...labels.map(t => {
+            const s = document.createElement('span');
+            s.className = 'filters-tag';
+            s.textContent = t;
+            return s;
+        }));
+        // Le bouton reset n'apparaît que si un filtre diffère du défaut
+        if (resetEl) {
+            resetEl.hidden = labels.length === 0 && currentFilters.period === 'upcoming';
+        }
+    }
+
+    // Reset global : distance via son bouton dédié (remet aussi le
+    // marqueur/cercle carte), puis retour à l'état initial.
+    if (resetEl) {
+        resetEl.addEventListener('click', () => {
+            document.getElementById('distanceClear')?.click();
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            currentFilters.period = 'upcoming';
+            currentFilters.category = 'all';
+            currentFilters.dateFilter = null;
+            currentFilters.search = null;
+            filterEvents();
+        });
+    }
+
+    // Rafraîchir les tags après chaque filtrage, quelle qu'en soit
+    // la source (clics filtres, recherche, slider de distance).
+    const origFilterEvents = filterEvents;
+    window.filterEvents = async function () {
+        const r = await origFilterEvents.apply(this, arguments);
+        updateTags();
+        return r;
+    };
+    updateTags();
 });

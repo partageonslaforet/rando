@@ -86,7 +86,7 @@
   border-radius: 999px;
   padding: .5rem 1rem;
   font-weight: 600;
-  background-color: var(--primary-color) !important;
+  background: var(--primary-color-background) !important;
   color: var(--light-text) !important;
 }
 
@@ -106,7 +106,7 @@
 
 .footer-top .btn.btn-outline-success.btn-sm:hover,
 .footer-top .btn.btn-outline-success.btn-sm:focus {
-  background-color: var(--primary-color);
+  background: var(--primary-color-background);
   border-color: var(--primary-color);
   color: var(--light-text);
 }

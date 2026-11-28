@@ -4,6 +4,19 @@
  * Utilisation: expose `window.EventsAPI` consommé par carte, filtres, init, calendrier.
  * Dépendances: Fetch API, endpoints /api/events/events-counts.php, /api/events/categories.php.
  */
+// Polyfill minimal : Object.groupBy est absent sur iOS Safari < 17.4
+// (utilisé par events-list.php updateEventsList et calendar.js).
+if (typeof Object.groupBy !== 'function') {
+    Object.groupBy = function (items, callback) {
+        const result = {};
+        for (const item of items) {
+            const key = callback(item);
+            (result[key] = result[key] || []).push(item);
+        }
+        return result;
+    };
+}
+
 // Définition de l'API des événements
 const EventsAPI = {
     // URL de base de l'API
